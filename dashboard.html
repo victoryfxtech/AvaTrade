@@ -1,0 +1,1867 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Ava_ai powered automated Trade - automated account dashboard and live crypto asset workspace">
+<title>Ava_ai powered automated Trade — Trading Platform</title>
+<style>
+:root{--bg:#07111f;--panel:#0d1b2d;--panel2:#11243b;--text:#edf5ff;--muted:#8ea3bb;--line:#203650;--green:#25d695;--red:#ff647c;--blue:#5b8cff}
+*{box-sizing:border-box}html{overflow-x:hidden}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
+button,input,select{font:inherit}.app{min-height:100vh;overflow-x:hidden}.top{height:68px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 24px;background:#091626;position:sticky;top:0;z-index:20;gap:14px}
+.logo{display:flex;align-items:center;color:#fff;text-decoration:none;font-weight:800;font-size:20px;white-space:nowrap}.top-right{display:flex;gap:12px;align-items:center;min-width:0}.badge{background:#10243a;border:1px solid var(--line);padding:8px 12px;border-radius:10px;color:#b8c9db;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:260px}
+.auth-hydrating{visibility:hidden;pointer-events:none}.auth-ready{visibility:visible;pointer-events:auto}.mobile-menu-toggle{display:none;border:1px solid var(--line);background:#10243a;color:#fff;border-radius:10px;width:42px;height:42px;align-items:center;justify-content:center;cursor:pointer;font-size:20px;flex:0 0 auto}.mobile-nav{display:none}
+.layout{display:grid;grid-template-columns:220px minmax(0,1fr);min-height:calc(100vh - 68px)}aside{border-right:1px solid var(--line);padding:22px 14px;background:#091626}
+nav a{display:block;padding:12px 14px;margin:5px 0;border-radius:10px;color:var(--muted);text-decoration:none;font-size:14px;cursor:pointer}nav a.active,nav a:hover{background:#10243a;color:white}
+main{padding:24px;max-width:1500px;width:100%;min-width:0;margin:auto}.hero{display:flex;justify-content:space-between;gap:20px;align-items:center;margin-bottom:22px;min-width:0}.hero h1{margin:0 0 6px;font-size:30px}.hero p{margin:0;color:var(--muted)}
+.btn{border:0;border-radius:10px;padding:11px 16px;font-weight:700;cursor:pointer}.primary{background:var(--green);color:#04130d}.secondary{background:#10243a;color:white;border:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0}.label{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.8px}.value{font-size:24px;font-weight:750;margin-top:7px}.up{color:var(--green)}.down{color:var(--red)}
+.content{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,340px);gap:16px;margin-top:16px;min-width:0}.chart-card{min-height:420px}.chart{height:320px;position:relative;overflow:hidden;margin-top:18px;border-top:1px solid var(--line);background:linear-gradient(180deg,rgba(37,214,149,.06),transparent)}
+.chart svg{width:100%;height:100%;display:block}.candle-grid{stroke:#203650;stroke-width:1}.candle-wick{stroke-width:1.25}.candle-body{stroke-width:1}.candle-up{color:#25d695}.candle-down{color:#ff647c}.candle-axis{fill:#8ea3bb;font-size:10px}.mini-candle{width:100%;height:58px;display:block;margin:8px 0 2px}.mini-candle .candle-wick{stroke-width:1}.mini-candle .candle-body{stroke-width:.5}.tabs{display:flex;gap:8px;margin-bottom:16px;overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}.tab{padding:9px 13px;border-radius:9px;background:#0b192a;color:var(--muted);cursor:pointer;white-space:nowrap}.tab.active{background:#16304b;color:white}.order{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.order input,.order select{width:100%;min-width:0;padding:12px;border-radius:9px;border:1px solid var(--line);background:#091626;color:white;outline:none}.order .full{grid-column:1/-1}
+.assets{margin-top:16px;min-width:0}.asset-row{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:12px;padding:14px 4px;border-top:1px solid var(--line);align-items:center;min-width:0}.asset-row>div{min-width:0;overflow:hidden;text-overflow:ellipsis}.coin{font-weight:700}.coin small{display:block;color:var(--muted);font-weight:400;margin-top:3px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;align-items:center;justify-content:center;padding:20px;z-index:30}.modal.show{display:flex}.modal-box{width:min(430px,100%);background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px}.modal-box h2{margin-top:0}.modal-box input{width:100%;margin:7px 0;padding:12px;background:#091626;border:1px solid var(--line);border-radius:9px;color:white}.close{float:right;background:none;border:0;color:var(--muted);font-size:22px;cursor:pointer}
+.notice{margin-top:16px;color:var(--muted);font-size:12px;line-height:1.5}.site-footer{padding:24px;text-align:center;color:var(--muted);font-size:12px}.site-footer a{color:var(--blue)}
+.position-row,.history-row{display:grid;grid-template-columns:1.4fr 1fr 1.2fr 1fr;gap:10px;padding:11px 4px;border-top:1px solid var(--line);align-items:center;font-size:13px;min-width:0}.trade-pill{display:inline-block;padding:4px 8px;border-radius:999px;background:#10243a;border:1px solid var(--line);font-size:11px}
+.order-estimate{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.025)}.order-estimate div{display:flex;flex-direction:column;gap:4px;min-width:0}.order-estimate span{font-size:11px;color:var(--muted)}.order-estimate strong{font-size:14px;overflow:hidden;text-overflow:ellipsis}.mobile-quick-actions{display:none}.order-card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.order-card-head p{margin:4px 0 0;color:var(--muted);font-size:11px}.trade-status{font-size:11px;padding:5px 8px;border:1px solid var(--line);border-radius:999px;color:var(--muted);background:#0b192a;white-space:nowrap}
+@media(max-width:1100px){.layout{grid-template-columns:190px minmax(0,1fr)}main{padding:20px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.content{grid-template-columns:1fr}.chart-card{min-height:390px}}
+@media(max-width:900px){.top{padding:0 14px;height:62px}.logo{font-size:18px}.top-right{gap:7px}.top-right .badge{max-width:150px;font-size:11px;padding:7px 9px}.top-right .btn{padding:9px 11px;font-size:12px}.mobile-menu-toggle{display:flex}.layout{display:block;min-height:0}aside{display:none}.mobile-nav{position:sticky;top:62px;z-index:19;background:#091626;border-bottom:1px solid var(--line);padding:8px 10px;box-shadow:0 8px 22px rgba(0,0,0,.2)}.mobile-nav.open{display:block}.mobile-nav nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.mobile-nav nav a{margin:0;padding:11px 12px;font-size:13px}.mobile-nav nav a.support-link{grid-column:1/-1}.hero{align-items:flex-start;gap:14px}.hero h1{font-size:26px}.hero .primary{flex:0 0 auto}.content{grid-template-columns:1fr}.asset-row{grid-template-columns:1.5fr 1fr 1fr}.asset-row div:last-child{display:none}.position-row,.history-row{grid-template-columns:1.2fr 1fr 1fr}.position-row div:last-child,.history-row div:last-child{display:none}}
+@media(max-width:620px){main{padding:12px}.grid{grid-template-columns:1fr;gap:10px}.card{padding:15px}.hero{flex-direction:column;margin-bottom:10px}.hero .primary{width:100%}.hero h1{font-size:24px}.hero p{font-size:13px}.mobile-quick-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 12px}.quick-action{min-height:42px;display:flex;align-items:center;justify-content:space-between;gap:5px;padding:10px 11px;border:1px solid var(--line);border-radius:10px;background:#0d1b2d;color:#dce9f7;text-decoration:none;font-size:12px;font-weight:700;cursor:pointer}.quick-action span{color:var(--green);font-size:15px}.chart-card{min-height:0}.chart{height:250px;margin-top:12px}.order-card{scroll-margin-top:76px}.order-card-head{align-items:flex-start}.order-card-head h3{font-size:18px}.order{grid-template-columns:1fr}.order .full{grid-column:auto;min-height:50px}.order input,.order select{min-height:48px;font-size:16px}.order-estimate{grid-template-columns:1fr}.order-estimate div{padding:2px 0}.order-estimate strong{font-size:15px}.asset-row{grid-template-columns:1.4fr 1fr}.asset-row div:nth-child(3){display:none}.tabs{margin-bottom:12px}.site-footer{padding:18px 12px}.mobile-nav nav{grid-template-columns:1fr 1fr}.modal{padding:12px}.modal-box{padding:18px}}
+@media(max-width:390px){.top-right .badge{max-width:105px}.logo{font-size:16px}.top-right .btn{font-size:11px;padding:8px 9px}.mobile-menu-toggle{width:38px;height:38px}.value{font-size:22px}.chart{height:220px}}
+
+.market-detail{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:end;margin-top:4px}.market-detail-main{min-width:0}.market-price-line{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.market-change{font-weight:800}.market-meta{display:flex;gap:16px;flex-wrap:wrap;margin-top:8px}.market-meta span{font-size:12px;color:var(--muted)}.market-meta strong{color:var(--text);margin-left:4px}.watchlist-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.watch-item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:12px;background:#0b192a}.watch-item strong{display:block}.watch-item small{display:block;color:var(--muted);margin-top:3px}.watch-actions{display:flex;gap:6px}.icon-btn{width:36px;height:36px;border:1px solid var(--line);border-radius:9px;background:#10243a;color:#dce9f7;cursor:pointer}.icon-btn:hover{background:#16304b}.section-anchor{scroll-margin-top:82px}
+@media(max-width:620px){.market-detail{grid-template-columns:1fr}.market-detail .btn{width:100%}.watchlist-grid{grid-template-columns:1fr}.market-meta{gap:10px 14px}.icon-btn{width:40px;height:40px}}
+
+
+/* Phase 20 — Professional trading ticket. Presentation + client-side convenience only; RPC/backend untouched. */
+.trade-ticket-market{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 13px;margin-bottom:12px;border:1px solid var(--line);border-radius:11px;background:#0b192a}.trade-ticket-market strong{display:block;font-size:18px;margin-top:3px}.ticket-live{display:flex;align-items:center;gap:6px;color:var(--green);font-size:11px;font-weight:800}.ticket-dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(37,214,149,.08)}.trade-side-tabs{margin-bottom:12px;background:#091626;padding:4px;border:1px solid var(--line);border-radius:11px}.trade-side-tabs .tab{flex:1;text-align:center;padding:10px}.trade-side-tabs .buy-tab.active{background:rgba(37,214,149,.14);color:var(--green);border:1px solid rgba(37,214,149,.25)}.trade-side-tabs .sell-tab.active{background:rgba(255,100,124,.12);color:var(--red);border:1px solid rgba(255,100,124,.25)}.input-wrap{min-width:0}.input-wrap label{display:block;font-size:10px;color:var(--muted);margin:0 0 5px}.input-wrap input{width:100%;min-width:0;padding:12px;border-radius:9px;border:1px solid var(--line);background:#091626;color:white;outline:none}.input-wrap input:disabled{opacity:.5;cursor:not-allowed}.order-max{grid-column:1/-1;width:100%;padding:10px}.order-summary-title{display:flex;justify-content:space-between;align-items:center;margin-top:13px;margin-bottom:-3px;color:var(--muted);font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.6px}.summary-side{font-size:10px;padding:4px 7px;border-radius:999px}.summary-side.buy{color:var(--green);background:rgba(37,214,149,.08)}.summary-side.sell{color:var(--red);background:rgba(255,100,124,.08)}.order-protection{display:flex;gap:8px;align-items:flex-start;margin-top:10px;padding:9px 10px;border-radius:9px;background:rgba(66,173,255,.055);border:1px solid rgba(66,173,255,.13);color:var(--muted);font-size:10px;line-height:1.45}.order-protection span:first-child{color:var(--green);font-weight:900}.order-card .notice{min-height:18px}
+@media(max-width:620px){.trade-ticket-market{padding:11px 12px}.trade-ticket-market strong{font-size:17px}.order-max{min-height:44px}.order-protection{font-size:10px}.trade-side-tabs .tab{min-height:44px;display:flex;align-items:center;justify-content:center}}
+/* Phase 19 — portfolio analytics. Derived from existing account/transaction data; backend untouched. */
+.analytics-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.analytics-stat{padding:13px;border:1px solid var(--line);border-radius:12px;background:#0b192a}.analytics-stat span{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.7px}.analytics-stat strong{display:block;margin-top:6px;font-size:18px}.analytics-stat small{display:block;margin-top:4px;color:var(--muted);font-size:10px}
+.analytics-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr);gap:14px;margin-top:14px}.analytics-panel{border:1px solid var(--line);border-radius:12px;background:#0b192a;padding:14px;min-width:0}.analytics-panel h4{margin:0}.allocation-list{display:grid;gap:10px;margin-top:12px}.allocation-row{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:9px;align-items:center}.allocation-label{font-weight:800;font-size:12px}.allocation-track{height:8px;border-radius:999px;background:#16263a;overflow:hidden}.allocation-fill{height:100%;border-radius:999px;background:var(--blue)}.allocation-value{text-align:right;font-size:11px;color:var(--muted)}.activity-chart{height:150px;display:flex;align-items:end;gap:6px;margin-top:14px;padding-top:8px;border-top:1px solid var(--line)}.activity-bar-wrap{height:100%;flex:1;display:flex;align-items:end;justify-content:center;min-width:0}.activity-bar{width:100%;max-width:22px;min-height:3px;border-radius:5px 5px 2px 2px;background:var(--green)}.activity-axis{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:7px;color:var(--muted);font-size:9px;text-align:center}.analytics-note{margin-top:11px;padding:10px 11px;border-radius:9px;background:rgba(66,173,255,.06);border:1px solid rgba(66,173,255,.14);color:#9eb0c2;font-size:10px;line-height:1.45}
+@media(max-width:900px){.analytics-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.analytics-layout{grid-template-columns:1fr}}
+@media(max-width:620px){.analytics-grid{grid-template-columns:1fr 1fr}.analytics-stat strong{font-size:16px}.allocation-row{grid-template-columns:58px minmax(0,1fr) auto}.analytics-panel{padding:12px}.activity-chart{height:125px}}
+
+/* Phase 11 — portfolio, positions and orders polish */
+.activity-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}.activity-filters{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none}.activity-filters::-webkit-scrollbar{display:none}.filter-btn{border:1px solid var(--line);background:#0b192a;color:var(--muted);border-radius:9px;padding:8px 11px;cursor:pointer;white-space:nowrap;font-size:12px;font-weight:700}.filter-btn.active{background:#16304b;color:#fff}.activity-search{min-width:190px;flex:1;max-width:290px;padding:10px 12px;border-radius:9px;border:1px solid var(--line);background:#091626;color:#fff;outline:none}.activity-list{display:grid;gap:0}.activity-row{display:grid;grid-template-columns:1.45fr .8fr 1fr 1fr;padding:13px 4px;border-top:1px solid var(--line);gap:10px;align-items:center;min-width:0}.activity-row>div{min-width:0}.activity-main strong{display:block}.activity-main small{display:block;color:var(--muted);margin-top:3px}.status-pill{display:inline-flex;align-items:center;gap:5px;padding:5px 8px;border-radius:999px;border:1px solid var(--line);background:#0b192a;color:#b8c9db;font-size:10px;font-weight:800;text-transform:uppercase}.status-pill.completed{color:var(--green)}.status-pill.pending{color:#f4c66a}.status-pill.failed{color:var(--red)}.position-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.position-card{border:1px solid var(--line);border-radius:12px;padding:14px;background:#0b192a;min-width:0}.position-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}.position-symbol{font-size:16px;font-weight:800}.position-side{font-size:10px;text-transform:uppercase;font-weight:800;padding:4px 7px;border-radius:999px;background:#10243a;border:1px solid var(--line)}.position-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:14px}.metric span{display:block;color:var(--muted);font-size:10px}.metric strong{display:block;margin-top:4px;font-size:13px;overflow:hidden;text-overflow:ellipsis}.position-footer{display:flex;justify-content:space-between;gap:8px;margin-top:13px;padding-top:10px;border-top:1px solid var(--line);color:var(--muted);font-size:11px}.activity-empty{padding:22px 8px;text-align:center;color:var(--muted)}.section-kicker{font-size:11px;color:var(--blue);text-transform:uppercase;letter-spacing:.9px;font-weight:800}.panel-subtitle{color:var(--muted);font-size:12px;margin:4px 0 0}
+@media(max-width:620px){.activity-toolbar{align-items:stretch}.activity-search{max-width:none;min-width:0;width:100%;order:-1}.activity-row{grid-template-columns:1fr auto;gap:7px;padding:13px 2px}.activity-row .activity-value{justify-self:end;text-align:right}.activity-row .activity-extra{grid-column:1/-1}.activity-row .desktop-only{display:none}.position-grid{grid-template-columns:1fr}.position-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.position-footer{flex-direction:column}.activity-filters{width:100%}}
+
+/* Phase 12 — final mobile navigation polish. UI-only; backend untouched. */
+.mobile-bottom-nav{display:none}
+/* Binance-style mobile faces: one screen per bottom tab */
+@media(max-width:700px){
+  body[data-mobile-face] main{min-height:calc(100svh - 130px)}
+  body[data-mobile-face] .mobile-face-hidden{display:none!important}
+  .mobile-bottom-nav a.active,.mobile-bottom-nav button.active{
+    background:#102b43;color:#fff
+  }
+  .mobile-bottom-nav a.active .nav-icon,.mobile-bottom-nav button.active .nav-icon{color:#25d695}
+}
+
+@media(max-width:700px){
+  body{padding-bottom:70px}
+  .mobile-bottom-nav{position:fixed;display:grid;grid-template-columns:repeat(5,1fr);left:0;right:0;bottom:0;z-index:50;background:rgba(6,16,28,.97);border-top:1px solid #1b3852;backdrop-filter:blur(16px);padding:7px 6px max(7px,env(safe-area-inset-bottom));box-shadow:0 -12px 35px rgba(0,0,0,.28)}
+  .mobile-bottom-nav a,.mobile-bottom-nav button{min-width:0;border:0;background:transparent;color:#8297ad;text-decoration:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:50px;border-radius:10px;font:inherit;font-size:9px;font-weight:800;cursor:pointer}
+  .mobile-bottom-nav .nav-icon{font-size:16px;line-height:1}
+  .mobile-bottom-nav a.active,.mobile-bottom-nav button.active{background:#102b43;color:#fff}
+  .mobile-bottom-nav a.active .nav-icon,.mobile-bottom-nav button.active .nav-icon{color:#25d695}
+  main{padding-bottom:18px}
+  .site-footer{padding-bottom:8px}
+  .section-anchor{scroll-margin-top:76px}
+}
+@media(max-width:390px){
+  .mobile-bottom-nav{padding-left:3px;padding-right:3px}
+  .mobile-bottom-nav a,.mobile-bottom-nav button{font-size:8px;min-height:48px}
+  .mobile-bottom-nav .nav-icon{font-size:15px}
+}
+
+
+/* Phase 13 — final visual/UX audit. Presentation-only; backend/auth/data logic untouched. */
+:focus-visible{outline:2px solid var(--blue,#42adff);outline-offset:2px}
+::selection{background:rgba(66,173,255,.25);color:#fff}
+button,.btn,.tab,.filter-btn,.icon-btn,.quick-action{transition:transform .16s ease,background .16s ease,border-color .16s ease,opacity .16s ease}
+button:not(:disabled):hover,.btn:hover,.tab:hover,.filter-btn:hover,.icon-btn:hover,.quick-action:hover{transform:translateY(-1px)}
+button:active,.btn:active,.tab:active,.filter-btn:active,.icon-btn:active,.quick-action:active{transform:translateY(0)}
+input,select,textarea{transition:border-color .16s ease,box-shadow .16s ease,background .16s ease}
+input:focus,select:focus,textarea:focus{border-color:var(--blue,#42adff)!important;box-shadow:0 0 0 3px rgba(66,173,255,.10);outline:none}
+.card,.chart-card,.order-card,.activity-card,.position-card{box-shadow:0 10px 32px rgba(0,0,0,.12)}
+@media(max-width:620px){
+  .top{padding-left:12px;padding-right:12px}
+  .top-right{min-width:0}
+  .top-right .badge{max-width:132px}
+  .top-right .btn{white-space:nowrap}
+  .grid .card{min-height:104px}
+  .value{line-height:1.08}
+  .chart-card{overflow:hidden}
+  .chart{border-radius:10px}
+  .order-card,.activity-card,.position-card{box-shadow:0 8px 24px rgba(0,0,0,.12)}
+  .activity-row{border-radius:8px}
+  .mobile-bottom-nav{padding-top:8px}
+}
+
+body.compact-mode .card{padding:13px} body.compact-mode .settings-row{padding:9px 0}
+/* Phase 16 — Account & Settings */
+.settings-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}
+.settings-card{background:#0d1b2d;border:1px solid var(--line);border-radius:16px;padding:18px}
+.settings-card h3{margin:0 0 5px}.settings-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.07)}.settings-row:last-child{border-bottom:0}.settings-label{font-weight:800;font-size:13px}.settings-help{color:var(--muted);font-size:11px;margin-top:3px}.settings-value{color:#dce9f7;font-size:13px;text-align:right;word-break:break-word}.toggle{position:relative;width:44px;height:24px;border-radius:999px;background:#233a52;border:1px solid var(--line);cursor:pointer;flex:0 0 auto}.toggle:after{content:'';position:absolute;width:18px;height:18px;left:2px;top:2px;border-radius:50%;background:#fff;transition:.18s}.toggle.on{background:var(--blue)}.toggle.on:after{left:22px}.security-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}.settings-note{margin-top:12px;padding:11px 12px;border-radius:10px;background:rgba(66,173,255,.06);border:1px solid rgba(66,173,255,.16);color:#9eb0c2;font-size:11px;line-height:1.5}
+@media(max-width:760px){.settings-grid{grid-template-columns:1fr}.settings-card{padding:15px}.settings-row{align-items:flex-start}.settings-value{max-width:58%}}
+/* Phase 14.2 — always-visible client notifications */
+.notification-trigger{position:relative;width:42px;height:42px;border:1px solid var(--line);border-radius:10px;background:#10243a;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:20px;flex:0 0 auto}
+.notification-trigger:hover{background:#16304b}
+.notification-badge{position:absolute;top:-5px;right:-5px;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:#ef5b67;color:#fff;font-size:10px;font-weight:900;display:none;align-items:center;justify-content:center;border:2px solid #091626}
+.notification-panel{position:fixed;top:76px;right:18px;width:min(390px,calc(100vw - 24px));max-height:min(560px,calc(100vh - 96px));overflow:auto;background:#0d1b2d;border:1px solid var(--line);border-radius:16px;box-shadow:0 20px 55px rgba(0,0,0,.45);z-index:80;display:none}
+.notification-panel.show{display:block}
+.notification-head{position:sticky;top:0;background:#0d1b2d;border-bottom:1px solid var(--line);padding:15px;display:flex;align-items:center;justify-content:space-between;gap:10px;z-index:1}
+.notification-head h3{margin:0;font-size:16px}
+.notification-head button{border:0;background:transparent;color:var(--blue);font-size:12px;font-weight:800;cursor:pointer}
+.notification-item{padding:14px 15px;border-bottom:1px solid rgba(255,255,255,.06);display:flex;gap:11px;cursor:pointer}
+.notification-item.unread{background:rgba(66,173,255,.07)}
+.notification-dot{width:8px;height:8px;border-radius:50%;background:var(--blue);margin-top:6px;flex:0 0 auto}
+.notification-item.read .notification-dot{background:#3b5268}
+.notification-item strong{display:block;font-size:13px}.notification-item p{margin:4px 0;color:#9eb0c2;font-size:12px;line-height:1.45}.notification-item time{font-size:10px;color:#71879b}
+.notification-empty{padding:36px 18px;text-align:center;color:#8297ad;font-size:13px}.notification-tools{padding:10px 15px;border-bottom:1px solid rgba(255,255,255,.06);display:flex;gap:7px;align-items:center;flex-wrap:wrap}.notification-filter{border:1px solid var(--line);background:#10243a;color:#9eb0c2;border-radius:999px;padding:7px 10px;font-size:11px;font-weight:800;cursor:pointer}.notification-filter.active{background:rgba(66,173,255,.14);color:#fff;border-color:rgba(66,173,255,.45)}.notification-clear{margin-left:auto;border:0;background:transparent;color:#ef8f98;font-size:11px;font-weight:800;cursor:pointer}.notification-meta{margin-left:auto;font-size:10px;color:#71879b}.notification-icon{width:30px;height:30px;border-radius:9px;background:#10243a;display:flex;align-items:center;justify-content:center;flex:0 0 auto}.notification-item{align-items:flex-start}.notification-item p{word-break:break-word}.notification-item time{display:block;margin-top:5px}@media(max-width:620px){.notification-tools{padding:9px 12px}.notification-filter{padding:8px 10px}.notification-clear{margin-left:0}.notification-meta{width:100%;margin-left:0}}
+@media(max-width:620px){.notification-panel{top:68px;right:12px;width:calc(100vw - 24px);max-height:calc(100vh - 82px)}.notification-trigger{width:40px;height:40px}.top-right .badge{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+
+.transaction-detail-btn{border:1px solid var(--line);background:#10243a;color:#dce9f7;border-radius:8px;padding:6px 8px;font-size:10px;font-weight:800;cursor:pointer;margin-top:7px}.transaction-detail-btn:hover{background:#16304b}
+@media(max-width:620px){.activity-toolbar .activity-search{max-width:none!important}.transaction-detail-btn{min-height:38px;padding:8px 10px}}
+
+/* Phase 22 — Client Dashboard 2.0: presentation-only command center. */
+.dashboard22{display:grid;gap:14px;margin:0 0 18px}.dashboard22-hero{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(280px,.8fr);gap:14px}.dashboard22-card{background:linear-gradient(145deg,#10243a,#0b192a);border:1px solid var(--line);border-radius:16px;padding:18px;min-width:0}.dashboard22-kicker{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);font-weight:800}.dashboard22 h2,.dashboard22 h3{margin:5px 0}.dashboard22-value{font-size:30px;font-weight:850;letter-spacing:-.5px}.dashboard22-sub{color:var(--muted);font-size:12px;margin-top:6px}.dashboard22-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.dashboard22-actions a{display:inline-flex;align-items:center;justify-content:center;padding:10px 13px;border-radius:10px;text-decoration:none;font-size:12px;font-weight:800;background:#16304b;color:#fff;border:1px solid var(--line)}.dashboard22-actions a.primary22{background:var(--green);color:#04130d;border-color:transparent}.dashboard22-mini{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.dashboard22-mini .metric22{padding:12px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.025)}.metric22 span{display:block;color:var(--muted);font-size:11px}.metric22 strong{display:block;margin-top:5px;font-size:17px}.dashboard22-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:14px}.mover22{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:11px 0;border-top:1px solid var(--line)}.mover22:first-child{border-top:0}.mover22 small{display:block;color:var(--muted);margin-top:3px}.mover22-right{text-align:right}.dashboard22-list{margin-top:10px}.recent22{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line);font-size:12px}.recent22:first-child{border-top:0}.recent22 small{display:block;color:var(--muted);margin-top:3px}.dashboard22-empty{padding:16px 0;color:var(--muted);font-size:12px}.dashboard22-refresh{float:right;background:none;border:1px solid var(--line);color:#dce9f7;border-radius:8px;padding:6px 9px;font-size:11px;cursor:pointer}.dashboard22-refresh:hover{background:#16304b}
+@media(max-width:900px){.dashboard22-hero,.dashboard22-grid{grid-template-columns:1fr}}
+@media(max-width:620px){.dashboard22-card{padding:15px}.dashboard22-value{font-size:25px}.dashboard22-mini{grid-template-columns:1fr 1fr}.dashboard22-actions{display:grid;grid-template-columns:1fr 1fr}.dashboard22-actions a{width:100%}.recent22{grid-template-columns:minmax(0,1fr) auto}.recent22 .recent22-value{display:none}}
+
+
+/* Phase 23 — Mobile & Responsive Excellence. UI-only; backend, auth and RLS untouched. */
+@media (max-width:700px){
+  html{scroll-padding-top:72px}
+  body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+  .top{height:60px;padding:0 10px;gap:8px}
+  .top-right{gap:6px}
+  .top-right .badge{max-width:125px;min-width:0}
+  .top-right .btn{min-height:42px}
+  .mobile-menu-toggle{width:42px;height:42px}
+  .mobile-nav{top:60px;max-height:calc(100svh - 72px);overflow:auto;-webkit-overflow-scrolling:touch}
+  .mobile-nav nav a{min-height:46px;display:flex;align-items:center}
+  main{padding:10px}
+  .hero{gap:10px}
+  .hero h1{line-height:1.15}
+  .hero p{line-height:1.45}
+  .card{border-radius:13px}
+  .content{gap:10px}
+  .chart-card,.order-card,.panel{scroll-margin-top:74px}
+  .chart{height:230px}
+  .tabs{padding-bottom:2px}
+  .tab{min-height:42px;display:flex;align-items:center}
+  .asset-row,.position-row,.history-row{grid-template-columns:1fr 1fr!important;gap:8px 12px;padding:13px 2px}
+  .asset-row>div,.position-row>div,.history-row>div{display:block!important;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  .asset-row>div:nth-child(1),.position-row>div:nth-child(1),.history-row>div:nth-child(1){grid-column:1/-1}
+  .asset-row .coin,.position-row strong,.history-row strong{white-space:normal}
+  .order{gap:9px}
+  .order input,.order select,.order button{min-height:48px}
+  .order-estimate{gap:8px}
+  .mobile-quick-actions{position:relative;z-index:1}
+  .quick-action{min-height:48px;justify-content:center}
+  .notification-panel{right:10px!important;width:calc(100vw - 20px)!important}
+  .modal{padding:10px}
+  .modal-box{max-height:calc(100svh - 20px);overflow:auto}
+  .site-footer{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+  .mobile-bottom-nav{padding-bottom:max(7px,env(safe-area-inset-bottom));min-height:68px}
+  .mobile-bottom-nav a,.mobile-bottom-nav button{min-height:52px}
+}
+@media (max-width:420px){
+  .top-right .badge{display:none}
+  .hero .primary{font-size:13px}
+  .grid{gap:8px}
+  .analytics-grid{gap:8px}
+  .analytics-stat{padding:11px}
+  .analytics-stat strong{font-size:16px}
+  .dashboard22-grid{gap:9px}
+  .dashboard22-card{padding:13px}
+  .mobile-bottom-nav a,.mobile-bottom-nav button{font-size:8px}
+}
+@media (max-width:340px){
+  .mobile-bottom-nav{grid-template-columns:repeat(5,1fr)}
+  .mobile-bottom-nav a:nth-child(6){display:none}
+  .mobile-quick-actions{grid-template-columns:1fr}
+}
+
+
+
+/* Mobile face slide animation on swipe / tab change */
+@media (max-width:700px){
+  main.face-slide-left{animation:faceInFromRight .26s ease-out}
+  main.face-slide-right{animation:faceInFromLeft .26s ease-out}
+}
+@keyframes faceInFromRight{
+  from{opacity:.55;transform:translateX(18px)}
+  to{opacity:1;transform:translateX(0)}
+}
+@keyframes faceInFromLeft{
+  from{opacity:.55;transform:translateX(-18px)}
+  to{opacity:1;transform:translateX(0)}
+}
+@media (prefers-reduced-motion:reduce){
+  main.face-slide-left,main.face-slide-right{animation:none}
+}
+/* ===== Unified dashboard faces — desktop and mobile use the same focused screen model ===== */
+.face-hidden,
+[data-face].face-hidden,
+[hidden][data-face]{display:none!important;visibility:hidden!important;height:0!important;overflow:hidden!important;margin:0!important;padding:0!important;border:0!important}
+
+body[data-mobile-face="dashboard"] [data-face="dashboard"]:not(.face-hidden),
+body[data-mobile-face="markets"] [data-face="markets"]:not(.face-hidden),
+body[data-mobile-face="portfolio"] [data-face="portfolio"]:not(.face-hidden),
+body[data-mobile-face="orders"] [data-face="orders"]:not(.face-hidden){display:revert!important;visibility:visible!important;height:auto!important}
+
+body[data-mobile-face="dashboard"] .mobile-quick-actions[data-face="dashboard"]:not(.face-hidden){display:grid!important}
+body[data-mobile-face="dashboard"] #settings-panel{display:none!important}
+
+/* AI Automated Trade Dashboard — client presentation */
+#dashboard-command-center + .grid{ }
+.ai-dashboard + .grid{display:none!important}
+
+.ai-dashboard{display:grid;gap:16px;margin:0 0 20px}.ai-hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,.65fr);gap:16px}.ai-hero-main,.ai-engine-card,.ai-panel,.ai-metric{background:linear-gradient(145deg,#10253d,#0a1728);border:1px solid #23415f;border-radius:18px}.ai-hero-main{padding:25px;position:relative;overflow:hidden}.ai-hero-main:after{content:"";position:absolute;width:260px;height:260px;right:-100px;top:-120px;border-radius:50%;background:radial-gradient(circle,rgba(37,214,149,.15),transparent 68%);pointer-events:none}.ai-eyebrow,.ai-section-label{font-size:10px;font-weight:850;letter-spacing:1.1px;text-transform:uppercase;color:#7f9ab5}.ai-eyebrow{display:flex;align-items:center;gap:8px}.ai-pulse,.ai-status-dot{width:8px;height:8px;border-radius:50%;background:#25d695;box-shadow:0 0 0 5px rgba(37,214,149,.08);display:inline-block}.ai-hero h2{font-size:32px;line-height:1.1;margin:10px 0 8px;letter-spacing:-.7px}.ai-hero p{max-width:680px;color:#91a8bf;line-height:1.6;margin:0}.ai-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px}.ai-btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;padding:11px 14px;border-radius:10px;background:#122d49;border:1px solid #294966;color:#e9f3fc;font-size:12px;font-weight:800}.ai-btn-primary{background:#25d695;color:#04130d;border-color:transparent}.ai-engine-card{padding:20px}.ai-engine-top{display:flex;align-items:center;gap:8px;color:#7f9ab5;font-size:10px;font-weight:850;letter-spacing:1px}.ai-live-pill{margin-left:auto;padding:5px 8px;border-radius:999px;background:rgba(37,214,149,.1);border:1px solid rgba(37,214,149,.25);color:#25d695;font-size:9px}.ai-engine-title{font-size:20px;font-weight:800;margin-top:18px}.ai-engine-copy{font-size:12px;color:#8ea3bb;line-height:1.55;margin-top:6px}.ai-engine-row{display:flex;justify-content:space-between;gap:12px;padding-top:13px;margin-top:13px;border-top:1px solid #203650;font-size:11px;color:#7f95ab}.ai-engine-row strong{color:#dfeaf5}.ai-metric-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.ai-metric{padding:17px}.ai-metric span{display:block;font-size:11px;color:#8ea3bb;font-weight:750}.ai-metric strong{display:block;font-size:25px;letter-spacing:-.4px;margin-top:7px}.ai-metric small{display:block;color:#627b94;font-size:10px;margin-top:5px}.ai-metric-primary{border-color:#2a526f;background:linear-gradient(145deg,#12334b,#0b192a)}.ai-main-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:16px}.ai-panel{padding:19px}.ai-panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:15px}.ai-panel-head h3{margin:5px 0 3px;font-size:18px}.ai-panel-head p{margin:0;color:#728ba3;font-size:11px}.ai-panel-head a{color:#67a8e8;text-decoration:none;font-size:11px;font-weight:800;white-space:nowrap}.ai-refresh{background:#112a43;border:1px solid #294762;color:#dbe8f5;border-radius:9px;padding:7px 10px;font-size:10px;font-weight:800;cursor:pointer}.ai-allocation{margin-top:17px}.ai-allocation-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:12px 0;border-top:1px solid #203650}.ai-allocation-row:first-child{border-top:0}.ai-allocation-name{font-weight:800;font-size:12px}.ai-allocation-bar{height:5px;border-radius:99px;background:#172c42;margin-top:7px;overflow:hidden}.ai-allocation-bar i{display:block;height:100%;background:#25d695;border-radius:99px}.ai-allocation-value{text-align:right}.ai-allocation-value strong{display:block;font-size:12px}.ai-allocation-value small{color:#70879d;font-size:10px}.ai-list{margin-top:12px}.ai-list-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;padding:12px 0;border-top:1px solid #203650}.ai-list-row:first-child{border-top:0}.ai-list-row strong{font-size:12px}.ai-list-row small{display:block;color:#7189a0;font-size:10px;margin-top:4px}.ai-change-up{color:#25d695}.ai-change-down{color:#ff647c}.ai-activity-panel{padding-bottom:9px}.ai-activity-list{margin-top:10px}.ai-activity-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:14px;align-items:center;padding:13px 0;border-top:1px solid #203650}.ai-activity-row:first-child{border-top:0}.ai-activity-main strong{font-size:12px}.ai-activity-main small{display:block;color:#7189a0;font-size:10px;margin-top:4px}.ai-activity-value{font-weight:800;font-size:12px}.ai-status-pill{padding:5px 8px;border-radius:999px;background:#112a43;border:1px solid #294762;color:#9db2c7;font-size:9px;font-weight:800}.ai-empty{padding:20px 0;color:#6f879e;font-size:11px}.ai-summary-note{margin-top:12px;color:#607a93;font-size:10px;line-height:1.5}
+@media(max-width:1000px){.ai-hero,.ai-main-grid{grid-template-columns:1fr}.ai-metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.ai-hero-main,.ai-engine-card,.ai-panel,.ai-metric{border-radius:14px}.ai-hero-main{padding:18px}.ai-hero h2{font-size:25px}.ai-engine-card{padding:16px}.ai-metric-grid{gap:8px}.ai-metric{padding:14px}.ai-metric strong{font-size:20px}.ai-panel{padding:15px}.ai-activity-row{grid-template-columns:minmax(0,1fr) auto}.ai-activity-row .ai-activity-value{display:none}.ai-actions{display:grid;grid-template-columns:1fr}.ai-btn{width:100%}}
+</style>
+  <link rel="stylesheet" href="assets/phase50-safe-ui.css">
+  <link rel="stylesheet" href="assets/phase51-sidebar-fix.css">
+  <link rel="stylesheet" href="assets/phase52-ui-polish.css">
+  <link rel="stylesheet" href="assets/mobile-complete.css">
+  <link rel="stylesheet" href="assets/phase55-market-ux.css">
+  <link rel="stylesheet" href="assets/phase56-dashboard-workspace.css">
+<link rel="stylesheet" href="assets/phase57-dashboard-intelligence.css">
+<link rel="stylesheet" href="assets/phase58-dashboard-visuals.css">
+<link rel="stylesheet" href="assets/phase59-workflow.css">
+  <link rel="stylesheet" href="assets/phase60-platform-quality.css">
+  <link rel="stylesheet" href="assets/phase61-conversion.css">
+  <link rel="stylesheet" href="assets/phase62-production-audit.css">
+  <link rel="stylesheet" href="assets/phase63-security-hardening.css">
+  <link rel="stylesheet" href="assets/phase64-journey-validation.css">
+<link rel="stylesheet" href="assets/phase71-client-workspace.css">
+<style id="smarttrade-mobile-layout-all-screens">
+/* Ava_ai powered automated Trade: keep the client dashboard presentation consistent across desktop, tablet and mobile. */
+@media (min-width: 901px){
+  .top{height:62px;padding:0 14px}
+  .logo{font-size:18px}
+  .top-right{gap:7px}
+  .top-right .badge{max-width:150px;font-size:11px;padding:7px 9px}
+  .top-right .btn{padding:9px 11px;font-size:12px}
+  .mobile-menu-toggle{display:flex}
+  .layout{display:block;min-height:0}
+  aside{display:none}
+  .mobile-nav{position:sticky;top:62px;z-index:19;background:#091626;border-bottom:1px solid var(--line);padding:8px 10px;box-shadow:0 8px 22px rgba(0,0,0,.2)}
+  .mobile-nav.open{display:block}
+  .mobile-nav nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .mobile-nav nav a{margin:0;padding:11px 12px;font-size:13px}
+  .mobile-nav nav a.support-link{grid-column:1/-1}
+  main{padding:12px;max-width:900px}
+  .hero{flex-direction:column;align-items:flex-start;gap:14px;margin-bottom:10px}
+  .hero h1{font-size:24px}
+  .hero p{font-size:13px}
+  .hero .primary{width:100%}
+  .grid,.content,.ai-hero,.ai-main-grid,.ai-metric-grid,.analytics-grid,.analytics-layout,.watchlist-grid{grid-template-columns:1fr!important}
+  .grid{gap:10px}
+  .mobile-quick-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 12px}
+  .chart-card{min-height:0}
+  .chart{height:250px;margin-top:12px}
+  .order{grid-template-columns:1fr!important}
+  .order .full{grid-column:auto}
+  .order-estimate{grid-template-columns:1fr}
+  .asset-row,.position-row,.history-row{grid-template-columns:1fr 1fr!important;gap:8px 12px;padding:13px 2px}
+  .asset-row div:nth-child(3),.asset-row div:last-child,.position-row div:last-child,.history-row div:last-child{display:none}
+  .tabs{margin-bottom:12px}
+  .ai-hero-main,.ai-engine-card,.ai-panel,.ai-metric{border-radius:14px}
+  .ai-hero-main{padding:18px}
+  .ai-hero h2{font-size:25px}
+  .ai-engine-card,.ai-panel,.ai-metric{padding:15px}
+  .ai-metric-grid{gap:8px}
+  .ai-metric strong{font-size:20px}
+  .ai-activity-row{grid-template-columns:minmax(0,1fr) auto}
+  .ai-activity-row .ai-activity-value{display:none}
+  .ai-actions{display:grid;grid-template-columns:1fr}
+  .ai-btn{width:100%}
+}
+</style>
+</head>
+<body data-mobile-face="dashboard" data-responsive-mode="desktop-ready">
+<div class="app">
+<header class="top">
+  <a class="logo" href="index.html" aria-label="Ava_ai powered automated Trade home">Ava_ai powered automated Trade</a>
+  <div class="top-right"><span class="badge">● Markets Open</span><button class="notification-trigger" id="notification-trigger" onclick="window.location.href='notifications.html'; return false;" type="button" aria-label="Open notifications" aria-expanded="false" title="Notifications"><svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg><span class="notification-badge" id="notification-badge">0</span></button><button class="mobile-menu-toggle" id="mobile-menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false">☰</button><button class="btn primary auth-hydrating" id="auth-button" type="button" onclick="openModal()">Sign In</button></div>
+</header>
+<div class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
+<nav>
+<a class="active" href="dashboard.html" data-section="dashboard">Dashboard</a>
+<a href="markets.html" data-section="markets">Markets</a>
+<a href="trade.html">Trade</a>
+<a href="wallet.html">Assets</a>
+<a href="portfolio.html">Portfolio</a>
+<a href="orders.html">Orders</a>
+<a href="watchlist.html">Watchlist</a>
+<a href="settings.html">Settings</a>
+<a href="deposit.html">Deposit</a>
+<a class="support-link" href="support.html">Support Center</a>
+</nav>
+</div>
+<section class="notification-panel" id="notification-panel" aria-label="Notifications" aria-hidden="true">
+<div class="notification-head"><h3>Notifications</h3><button type="button" id="mark-all-read">Mark all read</button></div>
+<div class="notification-tools"><button class="notification-filter active" type="button" data-notification-filter="all">All</button><button class="notification-filter" type="button" data-notification-filter="unread">Unread</button><button class="notification-filter" type="button" data-notification-filter="orders">Orders</button><button class="notification-filter" type="button" data-notification-filter="support">Support</button><button class="notification-clear" type="button" id="clear-all-notifications">Clear all</button><span class="notification-meta" id="notification-meta"></span></div>
+<div id="notification-list"><div class="notification-empty">No notifications yet.</div></div>
+</section>
+<div class="layout">
+<aside>
+<nav>
+<a class="active" href="dashboard.html" data-section="dashboard">Dashboard</a>
+<a href="markets.html" data-section="markets">Markets</a>
+<a href="trade.html">Trade</a>
+<a href="wallet.html">Assets</a>
+<a href="portfolio.html">Portfolio</a>
+<a href="orders.html">Orders</a>
+<a href="watchlist.html">Watchlist</a>
+<a href="settings.html">Settings</a>
+<a href="support.html">Support Center</a>
+</nav>
+<div class="notice"><strong>Live Asset Workspace</strong> Verified crypto assets are valued in USD using current market quotes. Deposits, withdrawals and settlement remain subject to account controls.</div>
+</aside>
+<main>
+<section id="dashboard">
+<div class="hero" data-face="dashboard"><div><h1>Welcome to Ava_ai powered automated Trade</h1><p>Monitor your live portfolio, and current market conditions from one workspace.</p></div></div>
+<section class="live-account-summary" aria-label="Live account summary">
+  <div class="live-account-head"><div><div class="live-account-kicker">Live Asset Workspace</div><h2>Account value in USD</h2><p id="live-asset-state">Loading live asset balances and market quotes…</p></div><div class="live-account-actions"><a class="primary" href="deposit.html">Deposit</a><a href="wallet.html">Assets & Withdraw</a></div></div>
+  <div class="live-account-stats">
+    <div class="live-account-stat"><span>Total balance</span><strong id="live-total-usd">$0.00</strong><small>Current USD value of live crypto wallets</small></div>
+    <div class="live-account-stat"><span>Assets</span><strong id="live-asset-count">—</strong><small>Live crypto wallets</small></div>
+  </div>
+  <div id="live-asset-grid" class="live-asset-grid"><div class="live-asset-empty">Loading live assets…</div></div>
+  <div class="live-asset-meta"><span>USD values refresh automatically from current market quotes.</span><span id="live-asset-updated">Waiting for quote</span></div>
+</section>
+<div class="dashboard-demo-banner" id="dashboard-demo-banner" data-face="dashboard"><strong>AI Trade Workspace</strong><span>automated trade activity is displayed according to your account status and execution controls. Verified assets are shown separately below.</span><a href="trade.html">Open investment workspace</a></div>
+<div class="phase71-live-panel" data-face="dashboard" id="phase71-live-panel" aria-label="Live asset workspace">
+  <div class="phase71-live-head"><div><div class="phase71-kicker">Live Asset Workspace</div><h2>Verified crypto assets</h2><p id="phase71-wallet-state">Loading live asset balances…</p></div><div class="phase71-live-actions"><a class="primary" href="deposit.html">Deposit</a><a href="wallet.html">Assets & Withdraw</a></div></div>
+  <div class="phase71-wallet-grid" id="phase71-wallet-grid"><div class="phase71-wallet-empty">Loading verified live assets…</div></div>
+</div>
+<div class="phase71-mode-grid" data-face="dashboard" aria-label="Workspace modes"><a class="phase71-mode-card" href="trade.html"><div class="mode-title">AI Automated Investing →</div><div class="mode-copy">Review automated strategies, portfolio allocation and account activity.</div></a><a class="phase71-mode-card live" href="wallet.html"><div class="mode-title">Portfolio Assets →</div><div class="mode-copy">View verified crypto balances, deposit status and withdrawal requests. Blockchain settlement remains separately controlled.</div></a></div>
+<div class="mobile-quick-actions" data-face="dashboard" aria-label="Quick actions"><a href="markets.html" class="quick-action">Markets <span>→</span></a><a href="trade.html" class="quick-action">Trade <span>→</span></a><a href="support.html" class="quick-action">Support <span>→</span></a></div>
+<div class="workspace-toolbar" data-face="dashboard" id="workspace-toolbar" aria-label="Trading workspace status">
+  <div class="workspace-status">
+    <span id="workspace-status-dot" class="workspace-status-dot"></span>
+    <div class="workspace-status-copy"><strong id="workspace-status-title">Workspace ready</strong><span id="workspace-status-detail">Checking account and market connections…</span></div>
+  </div>
+  <div class="workspace-actions">
+    <button class="workspace-btn" id="workspace-refresh" type="button">↻ Refresh workspace</button>
+    <a class="workspace-btn primary-workspace" id="workspace-focus-trade" href="trade.html">Trade selected market</a>
+  </div>
+</div>
+<div class="workspace-strip" aria-label="Trading workspace summary">
+  <div class="workspace-stat"><span>Account</span><strong id="workspace-account-state">Checking…</strong><small id="workspace-account-detail">AI Trade</small></div>
+  <div class="workspace-stat"><span>Open exposure</span><strong id="workspace-exposure-state">—</strong><small id="workspace-exposure-detail">No open positions loaded</small></div>
+  <div class="workspace-stat"><span>Order readiness</span><strong id="workspace-order-state">Waiting</strong><small id="workspace-order-detail">Select quantity to calculate</small></div>
+</div>
+<section class="ai-dashboard" id="dashboard-command-center" data-face="dashboard" aria-label="AI automated trade dashboard">
+  <div class="ai-hero">
+    <div class="ai-hero-main">
+      <div class="ai-eyebrow"><span class="ai-pulse"></span> AVA_AI POWERED AUTOMATED TRADE AI · automated trade</div>
+      <h2>Your investment command center</h2>
+      <p>Monitor your USD portfolio, asset allocation and AI-assisted automated trade activity in one place.</p>
+      <div class="ai-actions"><a class="ai-btn ai-btn-primary" href="trade.html">Open AI trade workspace</a><a class="ai-btn" href="portfolio.html">View portfolio</a></div>
+    </div>
+    <div class="ai-engine-card">
+      <div class="ai-engine-top"><span class="ai-status-dot"></span><span>AI WORKSPACE</span><span class="ai-live-pill">READY</span></div>
+      <div class="ai-engine-title">Automation overview</div>
+      <div class="ai-engine-copy">Your dashboard is ready to monitor account balances, market conditions and configured investment activity.</div>
+      <div class="ai-engine-row"><span>Account connection</span><strong id="ai-account-state">Checking…</strong></div>
+      <div class="ai-engine-row"><span>Market data</span><strong id="ai-market-state">Checking…</strong></div>
+    </div>
+  </div>
+
+  <div class="ai-metric-grid">
+    <article class="ai-metric ai-metric-primary"><span>Total Assets (USD)</span><strong id="dash22-total">—</strong><small>Current portfolio value</small></article>
+    <article class="ai-metric"><span>Investment Positions</span><strong id="dash22-positions">—</strong><small>Open asset positions</small></article>
+    <article class="ai-metric"><span>Unrealized P/L</span><strong id="dash22-pnl">—</strong><small>Current open-position result</small></article>
+  </div>
+
+  <div class="ai-main-grid">
+    <section class="ai-panel ai-allocation-panel">
+      <div class="ai-panel-head"><div><span class="ai-section-label">Portfolio intelligence</span><h3>Asset allocation</h3><p>Current position value by asset.</p></div><a href="portfolio.html">View details →</a></div>
+      <div id="ai-allocation" class="ai-allocation"><div class="ai-empty">Loading portfolio allocation…</div></div>
+    </section>
+    <section class="ai-panel">
+      <div class="ai-panel-head"><div><span class="ai-section-label">Market intelligence</span><h3>Market pulse</h3><p>Current supported market movement.</p></div><button class="ai-refresh" id="dash22-refresh" type="button">Refresh</button></div>
+      <div id="dash22-movers" class="ai-list"><div class="ai-empty">Loading market pulse…</div></div>
+    </section>
+  </div>
+
+  <div class="ai-panel ai-activity-panel">
+    <div class="ai-panel-head"><div><span class="ai-section-label">Account activity</span><h3>Recent investment activity</h3><p>Latest account transactions and their current status.</p></div><a href="orders.html">View all →</a></div>
+    <div id="dash22-recent" class="ai-activity-list"><div class="ai-empty">Loading activity…</div></div>
+  </div>
+</section>
+<div class="grid">
+<div class="card section-anchor" id="portfolio-panel" data-face="dashboard"><div class="label">Portfolio Value</div><div id="portfolio-value" class="value">—</div><div id="portfolio-sub" class="label" style="margin-top:6px">Cash + open positions</div></div>
+<div class="card"><div class="label">Unrealized P/L</div><div id="unrealized-pnl" class="value">—</div><div id="unrealized-pnl-pct" class="label" style="margin-top:6px">Open positions</div></div>
+<div class="card"><div class="label">Open Positions</div><div id="open-position-count" class="value">—</div><div id="open-position-assets" class="label" style="margin-top:6px">Across 0 assets</div></div>
+</div>
+<div class="content">
+<div class="card chart-card section-anchor" id="markets-panel" data-face="markets">
+<div class="tabs" id="market-tabs"><div class="tab active" data-symbol="BTC/USD">BTC/USD</div><div class="tab" data-symbol="ETH/USD">ETH/USD</div><div class="tab" data-symbol="AAPL">AAPL</div><div class="tab" data-symbol="TSLA">TSLA</div></div>
+<div class="market-detail"><div class="market-detail-main"><div class="label" id="detail-market-name">Bitcoin / US Dollar</div><div class="market-price-line"><div class="value" id="detail-market-price">Loading…</div><div id="detail-market-change" class="market-change up">—</div></div><div class="market-meta"><span>High <strong id="detail-market-high">—</strong></span><span>Low <strong id="detail-market-low">—</strong></span><span>Volume <strong id="detail-market-volume">—</strong></span></div><div class="market-data-strip"><span id="dashboard-market-state" class="market-data-state"><span class="market-data-dot"></span><span>Checking market data…</span></span><span id="dashboard-market-updated" class="refresh-indicator">Waiting for quote</span></div></div><a class="btn secondary" id="detail-trade-btn" href="trade.html">Trade this asset</a></div>
+<div class="chart" id="dashboard-price-chart" aria-label="Candlestick market chart"></div>
+<div class="chart-toolbar">
+  <span class="chart-toolbar-copy" id="chart-toolbar-copy">45 recent candles · client-side view</span>
+  <div class="chart-view-buttons" role="group" aria-label="Chart candle density">
+    <button class="chart-view-btn" type="button" data-chart-count="12">12</button>
+    <button class="chart-view-btn" type="button" data-chart-count="24">24</button>
+    <button class="chart-view-btn active" type="button" data-chart-count="45">45</button>
+  </div>
+</div>
+</div>
+<div class="card order-card section-anchor" id="order-card" data-face="markets">
+  <div class="order-card-head"><div><div class="section-kicker">Trade ticket</div><h3 style="margin:3px 0 0">Place an order</h3><p>automated trade activity</p></div><span class="trade-status">AI · Secure</span></div>
+  <div class="trade-ticket-market"><div><span class="label">Selected market</span><strong id="ticket-symbol">BTC/USD</strong></div><div class="ticket-live" id="ticket-quote-status"><span class="ticket-dot" id="ticket-quote-dot"></span><span id="ticket-quote-text">Checking quote…</span></div></div>
+  <div class="tabs trade-side-tabs" id="order-side-tabs"><div class="tab active buy-tab" data-side="buy">Buy</div><div class="tab sell-tab" data-side="sell">Sell</div></div>
+  <div class="order">
+    <select id="order-symbol" aria-label="Trading symbol"><option>BTC/USD</option><option>ETH/USD</option><option>AAPL</option><option>TSLA</option></select>
+    <select id="order-type" aria-label="Order type"><option>Market</option><option>Limit</option><option>Stop</option></select>
+    <div class="input-wrap"><label for="order-quantity">Quantity</label><input id="order-quantity" placeholder="0.00" type="number" min="0" step="any" inputmode="decimal" aria-label="Order quantity"></div>
+    <div class="input-wrap" id="price-wrap"><label for="order-price">Trigger / limit price</label><input id="order-price" placeholder="Enter price" type="number" min="0" step="any" inputmode="decimal" disabled aria-label="Order price"></div>
+    <button id="order-max" class="btn secondary order-max" type="button">Use max</button>
+    <button id="submit-order" class="btn primary full" type="button">Place Buy Order</button>
+  </div>
+  <div class="order-summary-title"><span>Order summary</span><span id="order-side-label" class="summary-side buy">BUY</span></div>
+  <div id="order-estimate" class="order-estimate" aria-live="polite">
+    <div><span>Market price</span><strong id="order-market-price">—</strong></div>
+    <div><span>Estimated value</span><strong id="order-estimated-value">—</strong></div>
+  </div>
+  <div class="order-protection"><span>✓</span><span>Review the quantity and estimated value before submitting. The server remains the final authorization check.</span></div>
+  <div class="ticket-readiness" id="ticket-readiness" aria-live="polite"><span class="readiness-icon">•</span><span id="ticket-readiness-text">Enter a quantity to validate this order.</span></div>
+  <div id="order-message" class="notice" aria-live="polite"></div>
+</div>
+</div>
+<div class="card assets section-anchor" id="markets-list" data-face="markets"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><h3 style="margin-top:0">Live Markets</h3><a href="markets.html" style="color:var(--blue);font-size:13px">View all</a></div>
+<div class="asset-row"><div class="coin">Bitcoin <small>BTC/USD</small></div><div id="dash-btc-price">Loading…</div><div id="dash-btc-change" class="up">—</div><div id="dash-btc-status" class="market-row-status">Checking…</div></div>
+<div class="asset-row"><div class="coin">Ethereum <small>ETH/USD</small></div><div id="dash-eth-price">Loading…</div><div id="dash-eth-change" class="up">—</div><div id="dash-eth-status" class="market-row-status">Checking…</div></div>
+<div class="asset-row"><div class="coin">Apple <small>AAPL</small></div><div id="dash-aapl-price">Loading…</div><div id="dash-aapl-change" class="up">—</div><div id="dash-aapl-status" class="market-row-status">Checking…</div></div>
+<div class="asset-row"><div class="coin">Tesla <small>TSLA</small></div><div id="dash-tsla-price">Loading…</div><div id="dash-tsla-change" class="up">—</div><div id="dash-tsla-status" class="market-row-status">Checking…</div></div>
+</div>
+<div class="card assets section-anchor" id="watchlist-panel" data-face="markets">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+    <div><h3 style="margin:0">Watchlist</h3><div class="label" style="margin-top:5px">Your saved markets on this device</div></div>
+    <button type="button" class="btn secondary" id="add-watch-btn">+ Add</button>
+  </div>
+  <div class="workflow-toolbar" aria-label="Watchlist controls">
+    <input id="watchlist-search" class="workflow-search" type="search" placeholder="Search saved markets…" aria-label="Search watchlist">
+    <select id="watchlist-sort" class="workflow-select" aria-label="Sort watchlist">
+      <option value="default">Sort: Saved order</option>
+      <option value="symbol">Sort: Symbol</option>
+      <option value="change">Sort: 24h change</option>
+    </select>
+    <span id="watchlist-count" class="workflow-count">0 markets</span>
+  </div>
+  <div id="watchlist-grid" class="watchlist-grid" style="margin-top:12px"></div>
+</div>
+<div class="content" style="margin-top:16px">
+  <div class="card assets section-anchor" id="positions-panel" data-face="portfolio">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+      <div><div class="section-kicker">Portfolio</div><h3 style="margin:3px 0 0">Open Positions</h3><p class="panel-subtitle">Live value and unrealized performance across your active assets.</p></div>
+      <span id="positions-status" class="label">—</span>
+    </div>
+    <div class="intel-toolbar" aria-label="Position intelligence controls">
+      <div class="intel-toolbar-copy"><span class="intel-dot"></span><span id="positions-snapshot">Derived from account activity and latest available quotes.</span></div>
+      <div class="intel-actions"><select id="position-sort" class="intel-select" aria-label="Sort positions"><option value="value">Sort: Market value</option><option value="pnl">Sort: P/L</option><option value="pnlpct">Sort: P/L %</option><option value="symbol">Sort: Symbol</option></select><button id="positions-refresh" class="intel-btn" type="button">↻ Refresh</button></div>
+    </div>
+    <div class="intel-grid" aria-label="Position intelligence summary">
+      <div class="intel-stat"><span>Total exposure</span><strong id="intel-total-exposure">—</strong><small id="intel-total-exposure-note">Open market value</small></div>
+      <div class="intel-stat"><span>Best position</span><strong id="intel-best-position">—</strong><small id="intel-best-position-note">Unrealized P/L</small></div>
+      <div class="intel-stat"><span>Weakest position</span><strong id="intel-worst-position">—</strong><small id="intel-worst-position-note">Unrealized P/L</small></div>
+      <div class="intel-stat"><span>Largest allocation</span><strong id="intel-largest-allocation">—</strong><small id="intel-largest-allocation-note">Share of open exposure</small></div>
+    </div>
+    <div id="positions-list" class="position-grid" style="margin-top:14px"><div class="activity-empty">Loading positions…</div></div>
+    <div class="snapshot-line"><span>Position snapshot</span><strong id="positions-updated">Waiting for data</strong></div>
+  </div>
+  <div class="card assets section-anchor" id="orders-panel" data-face="orders">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+      <div><div class="section-kicker">Orders</div><h3 style="margin:3px 0 0">Order activity</h3><p class="panel-subtitle">Review recent investment orders and transaction status.</p></div>
+      <span id="transaction-status" class="label">—</span>
+    </div>
+    <div class="activity-toolbar" style="margin-top:14px">
+      <div class="activity-filters" id="order-filters" role="tablist" aria-label="Order filters">
+        <button class="filter-btn active" type="button" data-order-filter="all">All</button>
+        <button class="filter-btn" type="button" data-order-filter="buy">Buys</button>
+        <button class="filter-btn" type="button" data-order-filter="sell">Sells</button>
+      </div>
+      <input id="order-search" class="activity-search" type="search" placeholder="Search symbol or status…" aria-label="Search orders">
+      <select id="order-date-filter" class="activity-search" aria-label="Filter orders by date" style="max-width:180px">
+        <option value="all">All dates</option>
+        <option value="7">Last 7 days</option>
+        <option value="30">Last 30 days</option>
+      </select>
+      <button id="order-clear-filters" class="filter-btn" type="button">Reset</button>
+    </div>
+    <div class="order-intel" aria-label="Order intelligence summary">
+      <div class="order-intel-stat"><span>Completed</span><strong id="order-intel-completed">—</strong></div>
+      <div class="order-intel-stat"><span>Pending / other</span><strong id="order-intel-pending">—</strong></div>
+      <div class="order-intel-stat"><span>Buy / Sell</span><strong id="order-intel-mix">—</strong></div>
+      <div class="order-intel-stat"><span>Avg completed value</span><strong id="order-intel-average">—</strong></div>
+    </div>
+    <div class="snapshot-line"><span>Order snapshot</span><strong id="orders-updated">Waiting for data</strong></div>
+    <div id="transaction-list" class="activity-list"><div class="activity-empty">Sign in to view your order activity.</div></div>
+  </div>
+</div>
+<div class="card assets section-anchor" id="history-panel" data-face="orders" style="margin-top:16px">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+    <div><div class="section-kicker">History</div><h3 style="margin:3px 0 0">Trade history</h3><p class="panel-subtitle">Completed investment activity, newest first.</p></div>
+    <span id="history-status" class="label">—</span>
+  </div>
+  <div id="history-list" class="activity-list" style="margin-top:12px"><div class="activity-empty">Loading trade history…</div></div>
+</div>
+
+<div class="card assets section-anchor" id="analytics-panel" data-face="portfolio" style="margin-top:16px">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">
+    <div><div class="section-kicker">Portfolio Analytics</div><h3 style="margin:3px 0 0">Performance & allocation</h3><p class="panel-subtitle">A live snapshot derived from your account, open positions and investment activity.</p></div>
+    <span id="analytics-status" class="label">—</span>
+  </div>
+  <div class="analytics-grid" style="margin-top:14px">
+    <div class="analytics-stat"><span>Position value</span><strong id="analytics-position-value">—</strong><small>Current open positions</small></div>
+    <div class="analytics-stat"><span>Unrealized P/L</span><strong id="analytics-pnl">—</strong><small id="analytics-pnl-pct">Open-position basis</small></div>
+    <div class="analytics-stat"><span>Invested cost</span><strong id="analytics-cost">—</strong><small>Open-position cost basis</small></div>
+    <div class="analytics-stat"><span>Completed trades</span><strong id="analytics-trade-count">—</strong><small id="analytics-trade-mix">Buy / Sell activity</small></div>
+  </div>
+  <div class="analytics-layout">
+    <div class="analytics-panel">
+      <h4>Asset allocation</h4>
+      <div id="analytics-allocation" class="allocation-list"><div class="activity-empty">Loading allocation…</div></div>
+    </div>
+    <div class="analytics-panel">
+      <h4>Trading activity</h4>
+      <div id="analytics-activity-chart" class="activity-chart" aria-label="Recent completed trades by day"></div>
+      <div id="analytics-activity-axis" class="activity-axis"></div>
+      <div class="analytics-note">This activity chart counts completed investment orders. It is not a historical account-equity curve; historical performance requires a stored balance/equity time series.</div>
+    </div>
+  </div>
+
+  <div class="visual-command-grid" aria-label="Portfolio visualization">
+    <div class="analytics-panel visual-panel">
+      <div class="visual-heading"><div><span class="section-kicker">Portfolio map</span><h4>Allocation at a glance</h4></div><span id="visual-allocation-total" class="visual-meta">—</span></div>
+      <div class="allocation-visual">
+        <div id="allocation-donut" class="allocation-donut" role="img" aria-label="Portfolio allocation visualization"><span id="allocation-donut-label">No positions</span></div>
+        <div id="allocation-legend" class="allocation-legend"><div class="activity-empty">Loading allocation…</div></div>
+      </div>
+    </div>
+    <div class="analytics-panel visual-panel">
+      <div class="visual-heading"><div><span class="section-kicker">Activity pulse</span><h4>Trading activity</h4></div><span id="visual-activity-total" class="visual-meta">—</span></div>
+      <div id="activity-heatmap" class="activity-heatmap" aria-label="Recent trading activity heatmap"></div>
+      <div class="heatmap-scale"><span>Less</span><i></i><i></i><i></i><i></i><span>More</span></div>
+      <p class="visual-note">Shows completed investment orders by day. It does not represent account-equity performance.</p>
+    </div>
+  </div>
+
+  <div class="insight-grid" aria-label="Portfolio insights">
+    <div class="insight-card" id="insight-concentration"><div class="kicker">Concentration</div><strong id="insight-concentration-title">—</strong><p id="insight-concentration-copy">Waiting for position data.</p></div>
+    <div class="insight-card" id="insight-activity"><div class="kicker">Trading cadence</div><strong id="insight-activity-title">—</strong><p id="insight-activity-copy">Waiting for completed trade history.</p></div>
+    <div class="insight-card" id="insight-bias"><div class="kicker">Trade mix</div><strong id="insight-bias-title">—</strong><p id="insight-bias-copy">Buy and sell counts are derived from completed investment orders.</p></div>
+  </div>
+  <div class="snapshot-line"><span>Analytics snapshot</span><strong id="analytics-updated">Waiting for data</strong></div>
+</div>
+
+</section>
+</main>
+</div>
+<section class="card assets section-anchor" id="settings-panel" data-face="orders" style="margin-top:16px">
+  <div class="section-kicker">Account</div>
+  <h2 style="margin:4px 0 4px">Account & Settings</h2>
+  <p class="panel-subtitle">Manage your profile, security and client preferences.</p>
+  <div class="settings-grid" style="margin-top:14px">
+    <div class="settings-card">
+      <h3>Profile & account</h3><p class="panel-subtitle">Manage the information shown in your Ava_ai powered automated Trade workspace.</p>
+      <div class="settings-row"><div><div class="settings-label">Display name</div><div class="settings-help">Optional name for your client profile</div></div><div class="settings-value"><input id="settings-display-name" type="text" maxlength="60" placeholder="Your name" style="width:min(190px,58vw);background:#091626;border:1px solid var(--line);color:#fff;border-radius:9px;padding:9px 10px" aria-label="Display name"></div></div>
+      <div class="security-actions"><button class="btn secondary" id="save-profile-btn" type="button">Save profile</button></div><div class="security-actions"><a class="btn secondary" href="client-profile.html">Open Identity Center</a></div><div class="security-actions"><a class="btn secondary" href="client-verification.html">Open Verification Center</a></div>
+      <div class="settings-row"><div><div class="settings-label">Email</div><div class="settings-help">Primary login email</div></div><div class="settings-value" id="settings-email">—</div></div>
+      <div class="settings-row"><div><div class="settings-label">Account type</div><div class="settings-help">Account environment</div></div><div class="settings-value" id="settings-account-type">Crypto Asset Account</div></div>
+      <div class="settings-row"><div><div class="settings-label">Account status</div><div class="settings-help">Current account state</div></div><div class="settings-value" id="settings-account-status">—</div></div>
+      <div class="settings-row"><div><div class="settings-label">Currency</div><div class="settings-help">Account reporting currency</div></div><div class="settings-value" id="settings-currency">USD</div></div>
+      <div class="settings-row"><div><div class="settings-label">Last sign-in</div><div class="settings-help">Most recent authenticated session</div></div><div class="settings-value" id="settings-last-signin">—</div></div>
+    </div>
+    <div class="settings-card">
+      <h3>Preferences & security</h3><p class="panel-subtitle">Personalize notifications and protect your account.</p>
+      <div class="settings-row"><div><div class="settings-label">Order notifications</div><div class="settings-help">Show trading and account updates</div></div><button class="toggle on" id="pref-order-notifications" type="button" aria-label="Toggle order notifications" aria-pressed="true"></button></div>
+      <div class="settings-row"><div><div class="settings-label">Support notifications</div><div class="settings-help">Show support and chat updates</div></div><button class="toggle on" id="pref-support-notifications" type="button" aria-label="Toggle support notifications" aria-pressed="true"></button></div>
+      <div class="settings-row"><div><div class="settings-label">Security notifications</div><div class="settings-help">Show account and security alerts</div></div><button class="toggle on" id="pref-security-notifications" type="button" aria-label="Toggle security notifications" aria-pressed="true"></button></div>
+      <div class="settings-row"><div><div class="settings-label">System notifications</div><div class="settings-help">Show important Ava_ai powered automated Trade system notices</div></div><button class="toggle on" id="pref-system-notifications" type="button" aria-label="Toggle system notifications" aria-pressed="true"></button></div>
+      <div class="settings-row"><div><div class="settings-label">Market notifications</div><div class="settings-help">Show market and trading-condition alerts</div></div><button class="toggle on" id="pref-market-notifications" type="button" aria-label="Toggle market notifications" aria-pressed="true"></button></div>
+      <div class="settings-row"><div><div class="settings-label">General notifications</div><div class="settings-help">Show general Ava_ai powered automated Trade announcements</div></div><button class="toggle on" id="pref-general-notifications" type="button" aria-label="Toggle general notifications" aria-pressed="true"></button></div>
+      <div class="settings-row"><div><div class="settings-label">Compact mode</div><div class="settings-help">Use tighter dashboard spacing</div></div><button class="toggle" id="pref-compact" type="button" aria-label="Toggle compact mode" aria-pressed="false"></button></div>
+      <div class="security-actions"><button class="btn secondary" id="reset-password-btn" type="button">Reset password</button><button class="btn secondary" id="settings-logout-btn" type="button">Sign out</button></div>
+      <div class="settings-note">Authentication remains handled by Supabase. This page does not store passwords. Notification preferences are securely synchronized to your account; compact mode remains device-local.</div>
+      <div class="security-actions"><a class="btn" href="client-security.html">Open Security & Session Center</a></div>
+    </div>
+  </div>
+</section>
+<nav class="mobile-bottom-nav" id="mobile-bottom-nav" aria-label="Primary mobile navigation">
+  <a href="dashboard.html" class="active"><span class="nav-icon">⌂</span><span>Dashboard</span></a>
+  <a href="markets.html"><span class="nav-icon">◈</span><span>Markets</span></a>
+  <a href="portfolio.html"><span class="nav-icon">▣</span><span>Portfolio</span></a>
+  <a href="orders.html"><span class="nav-icon">≡</span><span>Orders</span></a>
+  <a href="deposit.html"><span class="nav-icon">₿</span><span>Deposit</span></a>
+</nav>
+
+<footer class="site-footer"><div>© 2026 Ava_ai powered automated Trade. Precision. Power. Profit.</div><div>Support: <a href="mailto:"></a></div></footer>
+</div>
+<div class="modal" id="modal"><div class="modal-box"><button class="close" onclick="closeModal()">×</button><h2>Sign in to Ava_ai powered automated Trade</h2><p style="color:var(--muted)">Sign in to your trading workspace.</p><input id="email" type="email" placeholder="Email address" aria-label="Email address"><input type="password" placeholder="Password" aria-label="Password"><button class="btn primary" style="width:100%;margin-top:10px" onclick="demoLogin()">Sign In</button><p class="notice">Secure account sign-in.</p></div></div>
+<script type="module">
+import { supabase, getStableSession } from "./assets/js/supabase-client.js";
+import { getMarketData, formatPrice, formatChange } from "./assets/js/market-data.js";
+
+const modal = document.getElementById('modal');
+const portfolioValue = document.getElementById('portfolio-value');
+const settingsEmail = document.getElementById('settings-email');
+const settingsAccountType = document.getElementById('settings-account-type');
+const settingsAccountStatus = document.getElementById('settings-account-status');
+const settingsLastSignin = document.getElementById('settings-last-signin');
+const settingsDisplayName = document.getElementById('settings-display-name');
+const saveProfileBtn = document.getElementById('save-profile-btn');
+const settingsCurrency = document.getElementById('settings-currency');
+
+function preferenceKey(name){ return `smarttrade_pref_${name}`; }
+const notificationPreferenceKeys=['order_notifications','support_notifications','security_notifications','system_notifications','market_notifications','general_notifications'];
+const preferenceIds={order_notifications:'pref-order-notifications',support_notifications:'pref-support-notifications',security_notifications:'pref-security-notifications',system_notifications:'pref-system-notifications',market_notifications:'pref-market-notifications',general_notifications:'pref-general-notifications'};
+let activeNotificationUserId=null;
+function setToggle(id, enabled, key){ const el=document.getElementById(id); if(!el)return; el.classList.toggle('on',!!enabled); el.setAttribute('aria-pressed',String(!!enabled)); localStorage.setItem(preferenceKey(key),enabled?'1':'0'); }
+function getToggle(key, fallback=true){ const v=localStorage.getItem(preferenceKey(key)); return v===null?fallback:v==='1'; }
+function applyPreferences(){
+  notificationPreferenceKeys.forEach(key=>setToggle(preferenceIds[key],getToggle(key,true),key));
+  const compact=getToggle('compact_mode',false); setToggle('pref-compact',compact,'compact_mode'); document.body.classList.toggle('compact-mode',compact);
+}
+applyPreferences();
+async function loadServerNotificationPreferences(userId){
+  activeNotificationUserId=userId||null;
+  if(!userId){applyPreferences();return;}
+  try{
+    const {data,error}=await supabase.rpc('client_get_notification_preferences');
+    if(error)throw error;
+    notificationPreferenceKeys.forEach(key=>{if(data&&typeof data[key]==='boolean')setToggle(preferenceIds[key],data[key],key);});
+    renderNotifications();
+  }catch(e){console.warn('Notification preferences unavailable',e);applyPreferences();}
+}
+async function saveServerNotificationPreference(key,enabled){
+  if(!activeNotificationUserId)return;
+  try{
+    const payload={[key]:!!enabled};
+    const {data,error}=await supabase.rpc('client_update_notification_preferences',{p_preferences:payload});
+    if(error)throw error;
+    if(data&&typeof data[key]==='boolean')setToggle(preferenceIds[key],data[key],key);
+    renderNotifications();
+  }catch(e){console.warn('Unable to save notification preference',e);}
+}
+[...notificationPreferenceKeys.map(key=>preferenceIds[key]),'pref-compact'].forEach(id=>document.getElementById(id)?.addEventListener('click',()=>{
+  const map={}; notificationPreferenceKeys.forEach(key=>map[preferenceIds[key]]=key); map['pref-compact']='compact_mode';
+  const key=map[id]; const next=!getToggle(key,key==='compact_mode'?false:true); setToggle(id,next,key);
+  if(key==='compact_mode')document.body.classList.toggle('compact-mode',next); else saveServerNotificationPreference(key,next);
+}));
+
+const portfolioSub = document.getElementById('portfolio-sub');
+const availableCash = document.getElementById('available-cash');
+const unrealizedPnl = document.getElementById('unrealized-pnl');
+const unrealizedPnlPct = document.getElementById('unrealized-pnl-pct');
+const openPositionCount = document.getElementById('open-position-count');
+const openPositionAssets = document.getElementById('open-position-assets');
+let latestAccountBalance = null;
+let latestAccountCurrency = 'USD';
+const topRight = document.querySelector('.top-right');
+const orderSymbol = document.getElementById('order-symbol');
+const orderQuantity = document.getElementById('order-quantity');
+const orderPrice = document.getElementById('order-price');
+const orderType = document.getElementById('order-type');
+const submitOrder = document.getElementById('submit-order');
+const orderMessage = document.getElementById('order-message');
+const orderMarketPrice = document.getElementById('order-market-price');
+const orderEstimatedValue = document.getElementById('order-estimated-value');
+const orderAvailableBalance = document.getElementById('order-available-balance');
+let latestOrderQuote = null;
+let latestAvailableBalance = null;
+const transactionList = document.getElementById('transaction-list');
+const transactionStatus = document.getElementById('transaction-status');
+const positionsList=document.getElementById('positions-list');
+const positionsStatus=document.getElementById('positions-status');
+const historyList=document.getElementById('history-list');
+const historyStatus=document.getElementById('history-status');
+
+// Phase 24 — professional notification center. Device-local and user-scoped; no backend changes.
+const notificationTrigger=document.getElementById('notification-trigger');
+const notificationPanel=document.getElementById('notification-panel');
+const notificationBadge=document.getElementById('notification-badge');
+const notificationList=document.getElementById('notification-list');
+const notificationMeta=document.getElementById('notification-meta');
+const clearAllNotificationsBtn=document.getElementById('clear-all-notifications');
+const markAllReadBtn=document.getElementById('mark-all-read');
+const notificationFilterButtons=[...document.querySelectorAll('[data-notification-filter]')];
+let currentNotificationUser='guest';
+let notificationFilter='all';
+let notificationChannel=null;
+let serverNotificationBusy=false;
+function notificationKey(){return `smarttrade_notifications_v2_${currentNotificationUser}`;}
+function readNotifications(){try{const a=JSON.parse(localStorage.getItem(notificationKey())||'[]');return Array.isArray(a)?a:[]}catch{return []}}
+function saveNotifications(a){localStorage.setItem(notificationKey(),JSON.stringify(a.slice(0,50)));}
+function notificationType(n){if(n.type)return n.type;if(/support|message|reply|chat/i.test(`${n.title} ${n.message}`))return 'support';if(/order|trade|buy|sell|filled|pending|cancel/i.test(`${n.title} ${n.message}`))return 'orders';return 'general'}
+function notificationEnabled(type){const key={orders:'order_notifications',support:'support_notifications',security:'security_notifications',system:'system_notifications',market:'market_notifications',general:'general_notifications'}[type]||'general_notifications';return getToggle(key,true)}
+function renderNotifications(){
+ const items=readNotifications(); const unread=items.filter(x=>!x.read).length;
+ const visible=items.filter(n=>notificationEnabled(notificationType(n))).filter(n=>notificationFilter==='all'||(notificationFilter==='unread'&&!n.read)||(notificationFilter==='orders'&&notificationType(n)==='orders')||(notificationFilter==='support'&&notificationType(n)==='support'));
+ if(notificationBadge){notificationBadge.textContent=unread>99?'99+':String(unread);notificationBadge.style.display=unread?'flex':'none';}
+ if(notificationMeta)notificationMeta.textContent=unread?`${unread} unread`:`${items.length} total`;
+ notificationFilterButtons.forEach(b=>b.classList.toggle('active',b.dataset.notificationFilter===notificationFilter));
+ if(!notificationList)return;
+ if(!visible.length){notificationList.innerHTML='<div class="notification-empty">No notifications in this view.</div>';return;}
+ notificationList.innerHTML=visible.map(n=>{const original=items.indexOf(n);const type=notificationType(n);const icon=type==='support'?'💬':type==='orders'?'↗':'🔔';return `<article class="notification-item ${n.read?'read':'unread'}" data-notification-index="${original}"><span class="notification-icon" aria-hidden="true">${icon}</span><div><strong>${esc(n.title||'Ava_ai powered automated Trade update')}</strong><p>${esc(n.message||'')}</p><time>${new Date(n.createdAt||Date.now()).toLocaleString()}</time></div></article>`}).join('');
+}
+function addNotification(title,message,type='general'){
+ if(!notificationEnabled(type))return;
+ const items=readNotifications(); items.unshift({id:`${Date.now()}_${Math.random().toString(36).slice(2)}`,title,message,type,createdAt:new Date().toISOString(),read:false,source:'local'}); saveNotifications(items); renderNotifications();
+}
+function setNotificationUser(email){currentNotificationUser=(email||'guest').toLowerCase().replace(/[^a-z0-9@._-]/g,'_');renderNotifications();}
+async function syncServerNotifications(userId){
+ if(!userId||serverNotificationBusy)return;serverNotificationBusy=true;
+ try{
+  const {data,error}=await supabase.rpc('client_list_notifications',{p_limit:50});
+  if(error){console.warn('Server notifications unavailable',error);return;}
+  const server=Array.isArray(data)?data:[];
+  const local=readNotifications().filter(n=>n.source!=='server');
+  const mapped=server.map(n=>({id:n.id,title:n.title,message:n.message,type:n.type||'general',createdAt:n.created_at,read:Boolean(n.read_at),source:'server',serverId:n.id}));
+  saveNotifications([...mapped,...local]);renderNotifications();
+ }catch(e){console.warn('Server notification sync failed',e)}finally{serverNotificationBusy=false;}
+}
+async function markServerNotificationRead(id){if(!id)return;const {error}=await supabase.rpc('client_mark_notification_read',{p_notification_id:id});if(error)console.warn('Mark notification read failed',error);}
+async function setupNotificationRealtime(userId){
+ if(notificationChannel){try{await supabase.removeChannel(notificationChannel)}catch{}}
+ if(!userId)return;
+ notificationChannel=supabase.channel(`client-notifications-${userId}`).on('postgres_changes',{event:'*',schema:'public',table:'user_notifications',filter:`user_id=eq.${userId}`},()=>syncServerNotifications(userId)).subscribe();
+}
+notificationTrigger?.addEventListener('click',e=>{e.stopPropagation();const show=!notificationPanel.classList.contains('show');notificationPanel.classList.toggle('show',show);notificationPanel.setAttribute('aria-hidden',String(!show));notificationTrigger.setAttribute('aria-expanded',String(show));});
+notificationPanel?.addEventListener('click',async e=>{const item=e.target.closest('[data-notification-index]');if(!item)return;const i=Number(item.dataset.notificationIndex);const a=readNotifications();if(a[i]){a[i].read=true;saveNotifications(a);renderNotifications();if(a[i].source==='server')await markServerNotificationRead(a[i].serverId||a[i].id);}});
+markAllReadBtn?.addEventListener('click',async()=>{const a=readNotifications().map(x=>({...x,read:true}));saveNotifications(a);renderNotifications();const {error}=await supabase.rpc('client_mark_all_notifications_read');if(error)console.warn('Mark all notifications read failed',error);});
+clearAllNotificationsBtn?.addEventListener('click',async()=>{if(!readNotifications().length)return;if(confirm('Clear all notifications for this account?')){saveNotifications([]);renderNotifications();const {error}=await supabase.rpc('client_clear_notifications');if(error)console.warn('Clear server notifications failed',error);}});
+notificationFilterButtons.forEach(btn=>btn.addEventListener('click',()=>{notificationFilter=btn.dataset.notificationFilter||'all';renderNotifications();}));
+document.addEventListener('click',e=>{if(notificationPanel?.classList.contains('show')&&!notificationPanel.contains(e.target)&&!notificationTrigger.contains(e.target)){notificationPanel.classList.remove('show');notificationPanel.setAttribute('aria-hidden','true');notificationTrigger?.setAttribute('aria-expanded','false');}});
+
+
+let orderSide = 'buy';
+
+function openModal() { modal.classList.add('show'); }
+function closeModal() { modal.classList.remove('show'); }
+window.openModal = openModal;
+window.closeModal = closeModal;
+
+function setOrderMessage(message, isError = false) {
+  if (!orderMessage) return;
+  orderMessage.textContent = message;
+  orderMessage.className = `notice ${isError ? 'down' : 'up'}`;
+}
+
+function syncOrderTicketUI(){
+  const sideLabel=document.getElementById('order-side-label');
+  const ticketSymbol=document.getElementById('ticket-symbol');
+  const priceWrap=document.getElementById('price-wrap');
+  const priceInput=document.getElementById('order-price');
+  const maxBtn=document.getElementById('order-max');
+  if(sideLabel){sideLabel.textContent=orderSide.toUpperCase();sideLabel.className=`summary-side ${orderSide}`;}
+  if(ticketSymbol && orderSymbol) ticketSymbol.textContent=orderSymbol.value;
+  if(submitOrder) submitOrder.textContent=`Place ${orderSide==='buy'?'Buy':'Sell'} Investment Order`;
+  const needsPrice=orderType?.value!=='Market';
+  if(priceInput){priceInput.disabled=!needsPrice;priceInput.placeholder=needsPrice?(orderType.value==='Stop'?'Stop price':'Limit price'):'Market price';if(!needsPrice)priceInput.value='';}
+  if(priceWrap)priceWrap.style.opacity=needsPrice?'1':'.72';
+  if(maxBtn)maxBtn.textContent=orderSide==='buy'?'Use max balance':'Use max position';
+}
+
+function money(value, currency = 'USD') {
+  return new Intl.NumberFormat('en-US', {
+    style: 'currency',
+    currency
+  }).format(Number(value || 0));
+}
+
+async function demoLogin() {
+  const email = document.getElementById('email').value.trim().toLowerCase();
+  const password = document.querySelector('#modal input[type=password]').value;
+
+  if (!email || !password) {
+    alert('Enter your email and password.');
+    return;
+  }
+
+  const { error } = await supabase.auth.signInWithPassword({ email, password });
+
+  if (error) {
+    alert(error.message);
+    return;
+  }
+
+  closeModal();
+  await loadAccount();
+  await loadTransactions();
+}
+
+window.demoLogin = demoLogin;
+
+function markAuthReady(){
+  const authButton=document.getElementById('auth-button');
+  if(authButton){authButton.classList.remove('auth-hydrating');authButton.classList.add('auth-ready');}
+}
+
+async function loadAccount() {
+  // Wait for persisted auth to finish restoring before rendering account state.
+  const session = await getStableSession();
+
+  if (!session) {
+    if(notificationChannel){try{await supabase.removeChannel(notificationChannel)}catch{} notificationChannel=null;}
+    activeNotificationUserId=null;
+    setNotificationUser('guest');
+    if(settingsEmail) settingsEmail.textContent='Not signed in';
+    if(settingsDisplayName) settingsDisplayName.value='';
+    if(settingsLastSignin) settingsLastSignin.textContent='—';
+    if(settingsAccountStatus) settingsAccountStatus.textContent='Signed out';
+    if (portfolioValue) portfolioValue.textContent = '—';
+    if (availableCash) availableCash.textContent = '—';
+    if (unrealizedPnl) unrealizedPnl.textContent = '—';
+    if (unrealizedPnlPct) unrealizedPnlPct.textContent = 'Sign in to view';
+    if (openPositionCount) openPositionCount.textContent = '—';
+    if (openPositionAssets) openPositionAssets.textContent = 'Sign in to view';
+    latestAccountBalance = null;
+    markAuthReady();
+    return;
+  }
+
+  setNotificationUser(session.user.email || session.user.id);
+  await loadServerNotificationPreferences(session.user.id);
+  await syncServerNotifications(session.user.id);
+  await setupNotificationRealtime(session.user.id);
+  if(settingsEmail) settingsEmail.textContent=session.user.email || 'Authenticated user';
+  if(settingsDisplayName) settingsDisplayName.value=session.user.user_metadata?.display_name || '';
+  if(settingsLastSignin) settingsLastSignin.textContent=session.user.last_sign_in_at ? new Date(session.user.last_sign_in_at).toLocaleString() : '—';
+
+  const { data: account, error } = await supabase
+    .from('accounts')
+    .select('account_type,currency,balance,available_balance,status')
+    .eq('user_id', session.user.id)
+    .eq('account_type', 'demo')
+    .maybeSingle();
+
+  if (error) {
+    console.error(error);
+    setOrderMessage(`Unable to load account: ${error.message}`, true);
+    markAuthReady();
+    return;
+  }
+
+  if (account) {
+    if(settingsAccountType) settingsAccountType.textContent='Crypto Asset Account';
+    if(settingsAccountStatus) settingsAccountStatus.textContent=account.status||'Active';
+    if(settingsCurrency) settingsCurrency.textContent=account.currency||'USD';
+    latestAvailableBalance = Number(account.available_balance);
+    latestAccountBalance = Number(account.balance);
+    latestAccountCurrency = account.currency || 'USD';
+    if (portfolioValue) portfolioValue.textContent = money(account.balance, account.currency || 'USD');
+    if (portfolioSub) portfolioSub.textContent = 'Cash + open positions';
+    if (availableCash) availableCash.textContent = money(account.available_balance, account.currency || 'USD');
+    if (orderAvailableBalance) orderAvailableBalance.textContent = money(account.available_balance, account.currency || 'USD');
+  }
+
+  const old = topRight.querySelector('[data-auth]');
+  if (old) old.remove();
+
+  const box = document.createElement('span');
+  box.dataset.auth = 'true';
+  box.className = 'badge';
+  box.textContent = session.user.email || 'Signed in';
+  topRight.prepend(box);
+
+  const sign = document.getElementById('auth-button');
+  if (sign) {
+    sign.textContent = 'Sign Out';
+    sign.onclick = async () => {
+      await supabase.auth.signOut();
+      location.href = 'login.html';
+    };
+  }
+  markAuthReady();
+}
+
+
+async function refreshOrderEstimate() {
+  if (!orderSymbol || !orderQuantity) return;
+  const symbol = orderSymbol.value;
+  const quantity = Number(orderQuantity.value);
+  const isMarket = orderType?.value === 'Market';
+  const enteredPrice = Number(orderPrice?.value);
+  let quotePrice = isMarket ? null : enteredPrice;
+
+  if (isMarket) {
+    if(ticketQuoteStatus)ticketQuoteStatus.className='ticket-live busy';
+    if(ticketQuoteText)ticketQuoteText.textContent='Updating quote…';
+    try {
+      const market = await getMarketData(symbol);
+      quotePrice = Number(market.latest);
+      latestOrderQuote = quotePrice;
+      if (orderMarketPrice) orderMarketPrice.textContent = formatPrice(quotePrice, symbol);
+      if(ticketQuoteStatus)ticketQuoteStatus.className='ticket-live';
+      if(ticketQuoteText)ticketQuoteText.textContent='Live quote';
+      if(ticketQuoteDot)ticketQuoteDot.className='ticket-dot';
+    } catch (error) {
+      latestOrderQuote = null;
+      if (orderMarketPrice) orderMarketPrice.textContent = 'Unavailable';
+      if(ticketQuoteStatus)ticketQuoteStatus.className='ticket-live unavailable';
+      if(ticketQuoteText)ticketQuoteText.textContent='Quote unavailable';
+      if(ticketQuoteDot)ticketQuoteDot.className='ticket-dot';
+    }
+  } else {
+    latestOrderQuote = Number.isFinite(quotePrice) && quotePrice > 0 ? quotePrice : null;
+    if (orderMarketPrice) orderMarketPrice.textContent = latestOrderQuote ? formatPrice(latestOrderQuote, symbol) : 'Enter price';
+  }
+
+  const estimated = Number.isFinite(quantity) && quantity > 0 && Number.isFinite(quotePrice) && quotePrice > 0
+    ? quantity * quotePrice
+    : null;
+
+  if (orderEstimatedValue) {
+    orderEstimatedValue.textContent =
+      estimated !== null ? money(estimated) : 'Enter quantity';
+  }
+  if (orderAvailableBalance && Number.isFinite(latestAvailableBalance)) {
+    orderAvailableBalance.textContent = money(latestAvailableBalance);
+  }
+
+  const buyOverBalance = orderSide === 'buy' && estimated !== null &&
+    Number.isFinite(latestAvailableBalance) && estimated > latestAvailableBalance;
+
+  if (buyOverBalance) {
+    setOrderMessage(
+      `Insufficient balance. Estimated cost: ${money(estimated)}. Available: ${money(latestAvailableBalance)}.`,
+      true
+    );
+    if (submitOrder) submitOrder.disabled = true;
+  } else if (submitOrder && !submitOrder.dataset.submitting) {
+    submitOrder.disabled = false;
+  }
+}
+
+function scheduleOrderEstimate() {
+  clearTimeout(scheduleOrderEstimate.timer);
+  scheduleOrderEstimate.timer = setTimeout(refreshOrderEstimate, 180);
+}
+
+async function loadTransactions() {
+  if (!transactionList) return;
+  const { data: { session } } = await supabase.auth.getSession();
+  if (!session) {
+    transactionList.innerHTML = '<div class="activity-empty">Sign in to view your order activity.</div>';
+    if (transactionStatus) transactionStatus.textContent = 'Signed out';
+    window.__smarttradeOrders = [];
+    return;
+  }
+  const { data, error } = await supabase.from('transactions')
+    .select('id,transaction_type,amount,currency,symbol,quantity,status,description,created_at')
+    .eq('user_id', session.user.id).order('created_at', { ascending:false }).limit(25);
+  if (error) { console.error(error); transactionList.innerHTML = `<div class="activity-empty">Unable to load orders.</div>`; return; }
+  window.__smarttradeOrders = data || [];
+  if (transactionStatus) transactionStatus.textContent = `${(data||[]).length} recent`;
+  renderOrderActivity();
+  renderDashboardCommandCenter();
+}
+
+function renderOrderActivity(){
+  const box = document.getElementById('transaction-list');
+  if(!box) return;
+  const data = window.__smarttradeOrders || [];
+  const filter = document.querySelector('#order-filters .filter-btn.active')?.dataset.orderFilter || 'all';
+  const search = (document.getElementById('order-search')?.value || '').trim().toLowerCase();
+  const days = Number(document.getElementById('order-date-filter')?.value || 0);
+  const cutoff = days ? Date.now() - days*86400000 : 0;
+  const filtered = data.filter(tx => {
+    const side = String(tx.transaction_type||'').toLowerCase();
+    const text = `${tx.symbol||''} ${tx.status||''} ${tx.description||''}`.toLowerCase();
+    const timestamp = tx.created_at ? new Date(tx.created_at).getTime() : 0;
+    return (filter==='all' || side===filter) && (!search || text.includes(search)) && (!cutoff || (timestamp && timestamp >= cutoff));
+  });
+  if(!filtered.length){ box.innerHTML='<div class="activity-empty">No orders match this filter.</div>'; return; }
+  box.innerHTML = filtered.map(tx => {
+    const side = String(tx.transaction_type||'').toUpperCase();
+    const status = String(tx.status||'').toLowerCase();
+    const pillClass = status.includes('complete') ? 'completed' : status.includes('fail') ? 'failed' : 'pending';
+    const when = tx.created_at ? new Date(tx.created_at).toLocaleString() : '—';
+    return `<div class="activity-row">
+      <div class="activity-main"><strong class="${side==='BUY'?'up':'down'}">${esc(side)} · ${esc(tx.symbol||'—')}</strong><small>${esc(tx.description||'Investment transaction')}</small></div>
+      <div class="activity-value"><strong>${Number(tx.quantity||0)}</strong><small class="label">Quantity</small></div>
+      <div class="activity-value"><strong>${money(tx.amount,tx.currency||'USD')}</strong><small class="label">Value</small></div>
+      <div class="activity-extra"><span class="status-pill ${pillClass}">${esc(tx.status||'pending')}</span><small class="label" style="display:block;margin-top:5px">${esc(when)}</small><button class="transaction-detail-btn" type="button" data-transaction-detail="${esc(tx.id)}">Details</button></div>
+    </div>`;
+  }).join('');
+}
+
+function openTransactionDetails(id){
+  const tx=(window.__smarttradeOrders||[]).find(x=>String(x.id)===String(id));
+  if(!tx) return;
+  const modal=document.getElementById('transaction-modal');
+  const body=document.getElementById('transaction-detail-body');
+  const title=document.getElementById('transaction-detail-title');
+  const side=String(tx.transaction_type||'').toUpperCase();
+  if(title) title.textContent=`${side==='BUY'?'Buy':'Sell'} · ${tx.symbol||'Transaction'}`;
+  if(body) body.innerHTML=`<div class="settings-row"><div class="settings-label">Status</div><div class="settings-value">${esc(tx.status||'—')}</div></div><div class="settings-row"><div class="settings-label">Quantity</div><div class="settings-value">${esc(Number(tx.quantity||0))}</div></div><div class="settings-row"><div class="settings-label">Value</div><div class="settings-value">${esc(money(tx.amount,tx.currency||'USD'))}</div></div><div class="settings-row"><div class="settings-label">Description</div><div class="settings-value">${esc(tx.description||'Investment transaction')}</div></div><div class="settings-row"><div class="settings-label">Date</div><div class="settings-value">${esc(tx.created_at?new Date(tx.created_at).toLocaleString():'—')}</div></div>`;
+  modal?.classList.add('show'); modal?.setAttribute('aria-hidden','false');
+}
+function closeTransactionDetails(){const modal=document.getElementById('transaction-modal');modal?.classList.remove('show');modal?.setAttribute('aria-hidden','true');}
+document.getElementById('transaction-modal-close')?.addEventListener('click',closeTransactionDetails);
+document.getElementById('transaction-modal')?.addEventListener('click',e=>{if(e.target.id==='transaction-modal')closeTransactionDetails()});
+
+document.querySelectorAll('[data-order-filter]').forEach(btn=>btn.addEventListener('click',()=>{
+  document.querySelectorAll('[data-order-filter]').forEach(x=>x.classList.remove('active'));
+  btn.classList.add('active'); renderOrderActivity();
+}));
+document.getElementById('order-search')?.addEventListener('input',renderOrderActivity);
+document.getElementById('order-date-filter')?.addEventListener('change',renderOrderActivity);
+document.getElementById('order-clear-filters')?.addEventListener('click',()=>{document.getElementById('order-search').value='';document.getElementById('order-date-filter').value='all';document.querySelectorAll('[data-order-filter]').forEach(x=>x.classList.remove('active'));document.querySelector('[data-order-filter=all]')?.classList.add('active');renderOrderActivity();});
+document.getElementById('transaction-list')?.addEventListener('click',e=>{const btn=e.target.closest('[data-transaction-detail]');if(btn)openTransactionDetails(btn.dataset.transactionDetail);});
+
+
+
+function renderPhase58Visuals(positions,trades){
+  const donut=document.getElementById('allocation-donut');
+  const label=document.getElementById('allocation-donut-label');
+  const legend=document.getElementById('allocation-legend');
+  const totalEl=document.getElementById('visual-allocation-total');
+  const heat=document.getElementById('activity-heatmap');
+  const activityTotal=document.getElementById('visual-activity-total');
+  const pos=Array.isArray(positions)?positions:[];
+  const tx=Array.isArray(trades)?trades:[];
+  const total=pos.reduce((sum,p)=>sum+Number(p.value||0),0);
+  const completed=tx.filter(t=>String(t.status||'').toLowerCase()==='completed');
+  if(totalEl) totalEl.textContent=money(total,latestAccountCurrency);
+  if(!pos.length){
+    if(donut){donut.style.background='conic-gradient(var(--line) 0 100%)';donut.classList.add('empty');}
+    if(label)label.textContent='No positions';
+    if(legend)legend.innerHTML='<div class="activity-empty">Open a position to see allocation.</div>';
+  } else {
+    const sorted=[...pos].sort((a,b)=>Number(b.value||0)-Number(a.value||0));
+    const shares=sorted.map(p=>total>0?(Number(p.value||0)/total)*100:0);
+    let cursor=0;
+    const stops=shares.map((pct,i)=>{const start=cursor;cursor+=pct;return `var(--viz-${(i%6)+1}) ${start.toFixed(2)}% ${cursor.toFixed(2)}%`;});
+    if(donut){donut.classList.remove('empty');donut.style.background=`conic-gradient(${stops.join(',')})`;}
+    if(label)label.innerHTML=`<strong>${pos.length}</strong><small>asset${pos.length===1?'':'s'}</small>`;
+    if(legend)legend.innerHTML=sorted.slice(0,6).map((p,i)=>{const pct=total>0?(Number(p.value||0)/total)*100:0;return `<div class="legend-row"><span class="legend-dot viz-${(i%6)+1}"></span><span class="legend-symbol">${esc(p.symbol)}</span><strong>${pct.toFixed(1)}%</strong><small>${money(p.value,latestAccountCurrency)}</small></div>`}).join('');
+  }
+  const days=[]; const now=new Date();
+  for(let i=27;i>=0;i--){const d=new Date(now);d.setHours(0,0,0,0);d.setDate(d.getDate()-i);days.push(d);}
+  const counts=days.map(d=>completed.filter(t=>{const x=new Date(t.created_at||0);x.setHours(0,0,0,0);return x.getTime()===d.getTime()}).length);
+  if(activityTotal) activityTotal.textContent=`${completed.length} completed`;
+  if(heat){heat.innerHTML=counts.map((c,i)=>{const level=c===0?0:c===1?1:c===2?2:c<=4?3:4;return `<span class="heat-cell level-${level}" title="${days[i].toLocaleDateString()}: ${c} trade${c===1?'':'s'}"></span>`}).join('');}
+}
+
+function renderPortfolioAnalytics(positions, trades){
+  renderPhase58Visuals(positions,trades);
+  const list=document.getElementById('analytics-allocation');
+  const chart=document.getElementById('analytics-activity-chart');
+  const axis=document.getElementById('analytics-activity-axis');
+  const status=document.getElementById('analytics-status');
+  const valueEl=document.getElementById('analytics-position-value');
+  const pnlEl=document.getElementById('analytics-pnl');
+  const pnlPctEl=document.getElementById('analytics-pnl-pct');
+  const costEl=document.getElementById('analytics-cost');
+  const countEl=document.getElementById('analytics-trade-count');
+  const mixEl=document.getElementById('analytics-trade-mix');
+  const pos=Array.isArray(positions)?positions:[]; const tx=Array.isArray(trades)?trades:[];
+  const positionValue=pos.reduce((sum,p)=>sum+Number(p.value||0),0);
+  const positionCost=pos.reduce((sum,p)=>sum+Number(p.cost||0),0);
+  const pnl=pos.reduce((sum,p)=>sum+Number(p.pnl||0),0);
+  const pnlPct=positionCost>0?(pnl/positionCost)*100:0;
+  const completed=tx.filter(t=>String(t.status||'').toLowerCase()==='completed');
+  const buys=completed.filter(t=>String(t.transaction_type||'').toLowerCase()==='buy').length;
+  const sells=completed.filter(t=>String(t.transaction_type||'').toLowerCase()==='sell').length;
+  if(status)status.textContent=`${pos.length} asset${pos.length===1?'':'s'} tracked`;
+  if(valueEl)valueEl.textContent=money(positionValue,latestAccountCurrency);
+  if(pnlEl){pnlEl.textContent=`${pnl>=0?'+':''}${money(pnl,latestAccountCurrency)}`;pnlEl.className=pnl>=0?'up':'';}
+  if(pnlPctEl)pnlPctEl.textContent=positionCost>0?`${pnlPct>=0?'+':''}${pnlPct.toFixed(2)}% on open positions`:'No open-position cost basis';
+  if(costEl)costEl.textContent=money(positionCost,latestAccountCurrency);
+  if(countEl)countEl.textContent=String(completed.length);
+  if(mixEl)mixEl.textContent=`${buys} buy${buys===1?'':'s'} · ${sells} sell${sells===1?'':'s'}`;
+  if(list){
+    if(!pos.length){list.innerHTML='<div class="activity-empty">No open positions to allocate yet.</div>';}
+    else {
+      const sorted=[...pos].sort((a,b)=>Number(b.value||0)-Number(a.value||0));
+      list.innerHTML=sorted.map(p=>{const pct=positionValue>0?(Number(p.value||0)/positionValue)*100:0;return `<div class="allocation-row"><div class="allocation-label">${esc(p.symbol)}</div><div class="allocation-track"><div class="allocation-fill" style="width:${Math.min(100,Math.max(0,pct)).toFixed(1)}%"></div></div><div class="allocation-value">${pct.toFixed(1)}% · ${money(p.value,latestAccountCurrency)}</div></div>`}).join('');
+    }
+  }
+  if(chart&&axis){
+    const days=[]; const now=new Date(); for(let i=13;i>=0;i--){const d=new Date(now);d.setHours(0,0,0,0);d.setDate(d.getDate()-i);days.push(d);}
+    const counts=days.map(d=>completed.filter(t=>{const x=new Date(t.created_at||0);x.setHours(0,0,0,0);return x.getTime()===d.getTime()}).length);
+    const max=Math.max(1,...counts); chart.innerHTML=counts.map((c,i)=>`<div class="activity-bar-wrap" title="${days[i].toLocaleDateString()}: ${c} trade${c===1?'':'s'}"><div class="activity-bar" style="height:${Math.max(3,(c/max)*100)}%"></div></div>`).join('');
+    axis.innerHTML=days.filter((_,i)=>i%2===1).map(d=>`<span>${d.toLocaleDateString(undefined,{month:'short',day:'numeric'})}</span>`).join('');
+    axis.style.gridTemplateColumns=`repeat(${Math.max(1,days.filter((_,i)=>i%2===1).length)},1fr)`;
+  }
+}
+
+async function loadPositionsAndHistory(){
+  const {data:{session}}=await supabase.auth.getSession();
+  if(!session){
+    if(positionsStatus) positionsStatus.textContent='Signed out';
+    if(historyStatus) historyStatus.textContent='Signed out';
+    if(positionsList) positionsList.innerHTML='<div class="activity-empty">Sign in to view your open positions.</div>';
+    if(historyList) historyList.innerHTML='<div class="activity-empty">Sign in to view trade history.</div>';
+    return;
+  }
+  const {data:trades,error}=await supabase.from('transactions').select('id,transaction_type,amount,currency,symbol,quantity,status,created_at,description').eq('user_id',session.user.id).order('created_at',{ascending:false}).limit(100);
+  if(error){console.error(error);if(positionsList)positionsList.innerHTML='<div class="activity-empty">Unable to load positions.</div>';if(historyList)historyList.innerHTML='<div class="activity-empty">Unable to load trade history.</div>';return;}
+  const completed=(trades||[]).filter(t=>String(t.status||'').toLowerCase()==='completed');
+  const map=new Map();
+  for(const t of completed){if(!t.symbol)continue;const q=Number(t.quantity||0),a=Number(t.amount||0);if(!(q>0))continue;if(!map.has(t.symbol))map.set(t.symbol,{qty:0,cost:0});const p=map.get(t.symbol);
+    if(String(t.transaction_type).toLowerCase()==='buy'){p.qty+=q;p.cost+=a}
+    else if(String(t.transaction_type).toLowerCase()==='sell'){const avg=p.qty>0?p.cost/p.qty:0,used=Math.min(q,p.qty);p.qty-=used;p.cost=Math.max(0,p.cost-avg*used)}
+  }
+  const positions=[];
+  for(const [symbol,p] of map){if(p.qty<=0)continue;let current=p.cost/p.qty;try{const q=await getMarketData(symbol);if(Number.isFinite(+q.latest))current=+q.latest}catch(e){console.warn('Price unavailable',symbol,e)}const avg=p.cost/p.qty,value=p.qty*current;positions.push({symbol,qty:p.qty,avg,current,value,cost:p.cost,pnl:value-p.cost})}
+  window.__smarttradePositions=positions;
+  const positionValue=positions.reduce((sum,p)=>sum+p.value,0),positionCost=positions.reduce((sum,p)=>sum+p.cost,0),totalPnl=positions.reduce((sum,p)=>sum+p.pnl,0);
+  const portfolioTotal=(Number.isFinite(latestAccountBalance)?latestAccountBalance:0)+positionValue;
+  if(portfolioValue && Number.isFinite(latestAccountBalance)) portfolioValue.textContent=money(portfolioTotal,latestAccountCurrency);
+  if(portfolioSub) portfolioSub.textContent=`${money(positionValue,latestAccountCurrency)} in positions`;
+  if(unrealizedPnl){unrealizedPnl.textContent=`${totalPnl>=0?'+':''}${money(totalPnl,latestAccountCurrency)}`;unrealizedPnl.className=`value ${totalPnl>=0?'up':'down'}`;}
+  if(unrealizedPnlPct){const pct=positionCost>0?(totalPnl/positionCost)*100:0;unrealizedPnlPct.textContent=positionCost>0?`${pct>=0?'+':''}${pct.toFixed(2)}% on open positions`:'No open-position cost basis';unrealizedPnlPct.className=pct>=0?'label up':'label down';}
+  if(openPositionCount) openPositionCount.textContent=String(positions.length);
+  if(openPositionAssets) openPositionAssets.textContent=`Across ${positions.length} asset${positions.length===1?'':'s'}`;
+  if(positionsStatus) positionsStatus.textContent=`${positions.length} open`;
+  if(positionsList) positionsList.innerHTML=positions.length?positions.map(p=>`<article class="position-card"><div class="position-card-head"><div><div class="position-symbol">${esc(p.symbol)}</div><small class="label">Open position</small></div><span class="position-side">Long</span></div><div class="position-metrics"><div class="metric"><span>Quantity</span><strong>${p.qty}</strong></div><div class="metric"><span>Avg price</span><strong>${money(p.avg)}</strong></div><div class="metric"><span>Current</span><strong>${money(p.current)}</strong></div></div><div class="position-footer"><span>Market value ${money(p.value)}</span><strong class="${p.pnl>=0?'up':'down'}">${p.pnl>=0?'+':''}${money(p.pnl)}</strong></div></article>`).join(''):'<div class="activity-empty" style="grid-column:1/-1">No open positions yet.</div>';
+  const history=completed.slice(0,25);
+  if(historyStatus) historyStatus.textContent=`${history.length} trades`;
+  if(historyList) historyList.innerHTML=history.length?history.map(t=>{const side=String(t.transaction_type||'').toUpperCase(),when=t.created_at?new Date(t.created_at).toLocaleString():'—';return `<div class="activity-row"><div class="activity-main"><strong class="${side==='BUY'?'up':'down'}">${esc(side)} · ${esc(t.symbol||'—')}</strong><small>${esc(t.description||'Completed investment order')}</small></div><div class="activity-value"><strong>${Number(t.quantity||0)}</strong><small class="label">Quantity</small></div><div class="activity-value"><strong>${money(t.amount,t.currency||'USD')}</strong><small class="label">Value</small></div><div class="activity-extra"><span class="status-pill completed">Completed</span><small class="label" style="display:block;margin-top:5px">${esc(when)}</small></div></div>`}).join(''):'<div class="activity-empty">No completed trades yet.</div>';
+  renderPortfolioAnalytics(positions, trades);
+  renderDashboardCommandCenter();
+}
+
+function esc(v){return String(v??'').replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]) )}
+
+document.querySelectorAll('#order-side-tabs .tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('#order-side-tabs .tab').forEach(x => x.classList.remove('active'));
+    tab.classList.add('active');
+    orderSide = tab.dataset.side;
+    submitOrder.textContent = `Place ${orderSide === 'buy' ? 'Buy' : 'Sell'} Investment Order`;
+    setOrderMessage('');
+  });
+});
+
+function syncOrderTypeUI() {
+  if (!orderPrice || !orderType) return;
+  const market = orderType.value === 'Market';
+  orderPrice.disabled = market;
+  orderPrice.placeholder = market ? 'Price set by market' : `${orderType.value} price`;
+  orderPrice.setAttribute('aria-label', market ? 'Market price is set automatically' : `${orderType.value} price`);
+  if (market) orderPrice.value = '';
+}
+orderType?.addEventListener('change', () => { syncOrderTypeUI(); scheduleOrderEstimate(); });
+syncOrderTypeUI();
+orderSymbol?.addEventListener('change', scheduleOrderEstimate);
+orderQuantity?.addEventListener('input', scheduleOrderEstimate);
+orderPrice?.addEventListener('input', scheduleOrderEstimate);
+
+document.querySelectorAll('#order-side-tabs .tab').forEach(tab => {
+  tab.addEventListener('click', () => setTimeout(refreshOrderEstimate, 0));
+});
+
+
+async function placePaperOrder() {
+  setOrderMessage('');
+
+  const { data: { session } } = await supabase.auth.getSession();
+
+  if (!session) {
+    setOrderMessage('Please sign in before placing a investment order.', true);
+    openModal();
+    return;
+  }
+
+  const symbol = orderSymbol.value;
+  const quantity = Number(orderQuantity.value);
+  const price = orderType.value === 'Market' ? null : Number(orderPrice.value);
+
+  if (!Number.isFinite(quantity) || quantity <= 0) {
+    setOrderMessage('Enter a valid quantity greater than zero.', true);
+    return;
+  }
+
+  if (orderType.value !== 'Market' && (!Number.isFinite(price) || price <= 0)) {
+    setOrderMessage('Enter a valid limit/stop price.', true);
+    return;
+  }
+
+  // The database function expects the transaction amount in USD.
+  // For a market order we use the latest displayed market price from getMarketData.
+  let executionPrice = price;
+
+  submitOrder.disabled = true;
+  submitOrder.dataset.submitting = 'true';
+  submitOrder.textContent = 'Submitting…';
+
+  try {
+    if (executionPrice === null) {
+      const market = await getMarketData(symbol);
+      executionPrice = Number(market.latest);
+    }
+
+    const amount = quantity * executionPrice;
+
+    if (!Number.isFinite(amount) || amount <= 0) {
+      throw new Error('Unable to calculate a valid order amount.');
+    }
+
+    // Friendly client-side guard. The RPC remains the authoritative server-side check.
+    if (orderSide === 'buy' && Number.isFinite(latestAvailableBalance) && amount > latestAvailableBalance) {
+      throw new Error(
+        `Insufficient available balance. Required: ${money(amount)}. Available: ${money(latestAvailableBalance)}.`
+      );
+    }
+
+    const { data, error } = await supabase.rpc('execute_paper_transaction', {
+      p_transaction_type: orderSide,
+      p_amount: amount,
+      p_symbol: symbol,
+      p_quantity: quantity,
+      p_description: `${orderSide === 'buy' ? 'Buy' : 'Sell'} ${symbol} investment order`
+    });
+
+    if (error) throw error;
+
+    setOrderMessage(
+      `${orderSide === 'buy' ? 'Buy' : 'Sell'} order completed: ${quantity} ${symbol} for ${money(amount)}.`
+    );
+    addNotification('Investment order completed', `${orderSide === 'buy' ? 'Buy' : 'Sell'} ${quantity} ${symbol} completed for ${money(amount)}.`, 'orders');
+
+    orderQuantity.value = '';
+    if (orderPrice) orderPrice.value = '';
+
+    await loadAccount();
+    await loadTransactions();
+    await loadPositionsAndHistory();
+
+    console.log('Investment transaction:', data);
+  } catch (error) {
+    console.error('Paper order failed:', error);
+    setOrderMessage(error.message || 'Investment order failed.', true);
+    if (session) addNotification('Order update', error.message || 'Your investment order could not be completed.', 'orders');
+  } finally {
+    submitOrder.disabled = false;
+    delete submitOrder.dataset.submitting;
+    submitOrder.textContent = `Place ${orderSide === 'buy' ? 'Buy' : 'Sell'} Investment Order`;
+    await refreshOrderEstimate();
+  }
+}
+
+submitOrder?.addEventListener('click', placePaperOrder);
+document.querySelectorAll('#order-side-tabs [data-side]').forEach(tab=>tab.addEventListener('click',()=>{orderSide=tab.dataset.side;document.querySelectorAll('#order-side-tabs [data-side]').forEach(x=>x.classList.toggle('active',x===tab));syncOrderTicketUI();refreshOrderEstimate();}));
+orderSymbol?.addEventListener('change',()=>{syncOrderTicketUI();refreshOrderEstimate();});
+orderType?.addEventListener('change',()=>{syncOrderTicketUI();refreshOrderEstimate();});
+orderQuantity?.addEventListener('input',refreshOrderEstimate);
+orderPrice?.addEventListener('input',refreshOrderEstimate);
+document.getElementById('order-max')?.addEventListener('click',async()=>{
+  try{
+    const q=await getMarketData(orderSymbol.value); const px=Number(q.latest);
+    if(!(px>0)) throw new Error('Current market price unavailable.');
+    if(orderSide==='buy'){
+      const bal=Number(latestAvailableBalance); if(!(bal>0)) throw new Error('Available balance is unavailable.');
+      orderQuantity.value=(bal/px).toPrecision(8).replace(/0+$/,'').replace(/\.$/,'');
+    } else {
+      const rows=window.__smarttradePositions||[]; const p=rows.find(x=>x.symbol===orderSymbol.value);
+      if(!p || !(Number(p.qty)>0)) throw new Error('No open position available for this asset.');
+      orderQuantity.value=String(p.qty);
+    }
+    refreshOrderEstimate();
+  }catch(e){setOrderMessage(e.message||'Unable to calculate maximum quantity.',true);}
+});
+syncOrderTicketUI();
+
+const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
+const mobileNav = document.getElementById('mobile-nav');
+
+function closeMobileNav(){
+  mobileNav?.classList.remove('open');
+  mobileMenuToggle?.setAttribute('aria-expanded','false');
+  if (mobileMenuToggle) mobileMenuToggle.textContent = '☰';
+}
+
+mobileMenuToggle?.addEventListener('click', () => {
+  const open = mobileNav?.classList.toggle('open');
+  mobileMenuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  mobileMenuToggle.textContent = open ? '×' : '☰';
+});
+
+document.querySelectorAll('nav a[data-section]').forEach(a =>
+  a.addEventListener('click', () => {
+    document.querySelectorAll('nav a[data-section]').forEach(x => x.classList.remove('active'));
+    document.querySelectorAll(`nav a[data-section=\"${a.dataset.section}\"]`).forEach(x => x.classList.add('active'));
+    closeMobileNav();
+  })
+);
+
+// Trade quick action is a normal link to trade.html in Phase 77.
+
+
+const marketDetailName=document.getElementById('detail-market-name');
+const dashboardMarketState=document.getElementById('dashboard-market-state');
+const dashboardMarketUpdated=document.getElementById('dashboard-market-updated');
+const marketDetailPrice=document.getElementById('detail-market-price');
+const marketDetailChange=document.getElementById('detail-market-change');
+const marketDetailHigh=document.getElementById('detail-market-high');
+const marketDetailLow=document.getElementById('detail-market-low');
+const marketDetailVolume=document.getElementById('detail-market-volume');
+const detailTradeBtn=document.getElementById('detail-trade-btn');
+const marketTabs=document.querySelectorAll('#market-tabs .tab');
+const WATCH_KEY='smarttrade_watchlist_v1';
+let selectedMarket='BTC/USD';
+
+function getWatchlist(){
+  try{const a=JSON.parse(localStorage.getItem(WATCH_KEY)||'[]');return Array.isArray(a)?a:[]}catch{return []}
+}
+function setWatchlist(a){localStorage.setItem(WATCH_KEY,JSON.stringify(a))}
+let watchlistQuotes={};
+function renderWatchlist(){
+  const box=document.getElementById('watchlist-grid'); if(!box)return;
+  const items=getWatchlist();
+  const query=(document.getElementById('watchlist-search')?.value||'').trim().toLowerCase();
+  const sort=document.getElementById('watchlist-sort')?.value||'default';
+  let visible=items.filter(symbol=>!query||symbol.toLowerCase().includes(query));
+  if(sort==='symbol') visible=[...visible].sort((a,b)=>a.localeCompare(b));
+  if(sort==='change') visible=[...visible].sort((a,b)=>Number(watchlistQuotes[b]?.change||-Infinity)-Number(watchlistQuotes[a]?.change||-Infinity));
+  const count=document.getElementById('watchlist-count');
+  if(count)count.textContent=`${visible.length} of ${items.length} market${items.length===1?'':'s'}`;
+  if(!items.length){box.innerHTML='<div class="workflow-empty" style="grid-column:1/-1">No saved markets yet. Tap + Add to build your watchlist.</div>';return;}
+  if(!visible.length){box.innerHTML='<div class="workflow-empty" style="grid-column:1/-1">No saved markets match your search.</div>';return;}
+  box.innerHTML=visible.map(symbol=>`<div class="watch-item"><div><strong>${esc(symbol)}</strong><div class="watch-price" id="watch-${symbol.replace(/[^A-Za-z0-9]/g,'-')}">Loading…</div></div><div class="watch-actions"><button class="icon-btn" type="button" title="Trade ${esc(symbol)}" aria-label="Trade ${esc(symbol)}" data-watch-trade="${esc(symbol)}">↗</button><button class="icon-btn" type="button" title="Remove ${esc(symbol)}" aria-label="Remove ${esc(symbol)}" data-watch-remove="${esc(symbol)}">×</button></div></div>`).join('');
+  visible.forEach(async symbol=>{try{const q=await getMarketData(symbol);watchlistQuotes[symbol]=q;const el=document.getElementById('watch-'+symbol.replace(/[^A-Za-z0-9]/g,'-'));if(el){const c=Number(q.change||0);el.className='watch-price '+(c>=0?'up':'down');el.innerHTML=`${formatPrice(q.latest,symbol)} <small>${formatChange(c)}</small>`;}}catch(error){const el=document.getElementById('watch-'+symbol.replace(/[^A-Za-z0-9]/g,'-'));if(el){el.className='watch-price unavailable';el.innerHTML='Quote unavailable <small>Tap ↻ to retry</small>';}}});
+}
+function refreshWatchlistView(){renderWatchlist();}
+document.getElementById('watchlist-search')?.addEventListener('input',refreshWatchlistView);
+document.getElementById('watchlist-sort')?.addEventListener('change',refreshWatchlistView);
+
+function escapeChartText(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function renderCandleChart(values=[],compact=false){
+  const data=values.filter(v=>[v.open,v.high,v.low,v.close].every(Number.isFinite)).slice(0,compact?16:45).reverse();
+  if(!data.length)return '<div class="notice">No candle data available.</div>';
+  const W=900,H=compact?90:320,pL=compact?3:52,pR=compact?3:18,pT=compact?4:16,pB=compact?4:28;
+  const highs=data.map(v=>v.high), lows=data.map(v=>v.low); let max=Math.max(...highs),min=Math.min(...lows); if(max===min){max+=1;min-=1;}
+  const plotW=W-pL-pR,plotH=H-pT-pB,step=plotW/Math.max(data.length,1),bodyW=compact?Math.max(2,Math.min(7,step*.62)):Math.max(3,Math.min(12,step*.62));
+  const py=n=>pT+(max-n)/(max-min)*plotH; let svg='';
+  if(!compact){for(let i=0;i<5;i++){const y=pT+i*plotH/4,val=max-i*(max-min)/4;svg+=`<line class="candle-grid" x1="${pL}" x2="${W-pR}" y1="${y}" y2="${y}"/><text class="candle-axis" x="4" y="${y+3}">${formatChartNumber(val)}</text>`;}}
+  data.forEach((v,i)=>{const o=v.open,c=v.close,h=v.high,l=v.low,x=pL+i*step+step/2,top=py(Math.max(o,c)),bottom=py(Math.min(o,c)),bh=Math.max(compact?1.5:2,bottom-top),cls=c>=o?'candle-up':'candle-down';svg+=`<line class="candle-wick ${cls}" x1="${x}" x2="${x}" y1="${py(h)}" y2="${py(l)}" stroke="currentColor"/><rect class="candle-body ${cls}" x="${x-bodyW/2}" y="${top}" width="${bodyW}" height="${bh}" fill="currentColor"/>`;if(!compact&&(i===0||i===data.length-1||i%Math.max(1,Math.floor(data.length/5))===0)){svg+=`<text class="candle-axis" x="${Math.max(pL,x-22)}" y="${H-7}">${escapeChartText(String(v.datetime||'').slice(5,10))}</text>`;}});
+  return `<svg class="${compact?'mini-candle':'dashboard-candles'}" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="${compact?'Mini candlestick chart':'Candlestick price chart'}">${svg}</svg>`;
+}
+function formatChartNumber(v){const n=Number(v);return Math.abs(n)>=1000?n.toLocaleString('en-US',{maximumFractionDigits:0}):n>=1?n.toFixed(2):n.toFixed(4);}
+
+async function selectMarket(symbol){
+  selectedMarket=symbol;
+  marketTabs.forEach(t=>t.classList.toggle('active',t.dataset.symbol===symbol));
+  if(marketDetailName)marketDetailName.textContent=symbol;
+  if(marketDetailPrice)marketDetailPrice.textContent='Loading…';
+  if(dashboardMarketState){dashboardMarketState.className='market-data-state';dashboardMarketState.innerHTML='<span class=\"market-data-dot\"></span><span>Updating quote…</span>';}
+  if(dashboardMarketUpdated)dashboardMarketUpdated.textContent='Fetching latest market data';
+  if(marketDetailChange)marketDetailChange.textContent='—';
+  try{
+    const q=await getMarketData(symbol); const latest=Number(q.latest); const vals=q.values||[];
+    const hi=vals.reduce((m,v)=>Math.max(m,Number(v.high)), -Infinity); const lo=vals.reduce((m,v)=>Math.min(m,Number(v.low)), Infinity);
+    if(marketDetailName){const names={'BTC/USD':'Bitcoin / US Dollar','ETH/USD':'Ethereum / US Dollar','AAPL':'Apple','TSLA':'Tesla'};marketDetailName.textContent=names[symbol]||symbol}
+    if(marketDetailPrice)marketDetailPrice.textContent=formatPrice(latest,symbol);
+    if(marketDetailChange){marketDetailChange.textContent=formatChange(q.change);marketDetailChange.className='market-change '+(q.change>=0?'up':'down')}
+    if(marketDetailHigh)marketDetailHigh.textContent=Number.isFinite(hi)?formatPrice(hi,symbol):'—';
+    if(marketDetailLow)marketDetailLow.textContent=Number.isFinite(lo)?formatPrice(lo,symbol):'—';
+    if(marketDetailVolume)marketDetailVolume.textContent=q.meta?.volume||q.meta?.Volume||'—';
+    if(dashboardMarketState){dashboardMarketState.className='market-data-state live';dashboardMarketState.innerHTML='<span class=\"market-data-dot\"></span><span>Live market data</span>';}
+    if(dashboardMarketUpdated){const stamp=q.fetchedAt?new Date(q.fetchedAt):new Date();dashboardMarketUpdated.textContent=`Updated ${stamp.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',second:'2-digit'})}`;}
+    const chartEl=document.getElementById('dashboard-price-chart');
+    if(chartEl)chartEl.innerHTML=renderCandleChart(q.values||[]);
+    if(orderSymbol)orderSymbol.value=symbol;
+    await refreshOrderEstimate();
+  }catch(e){if(marketDetailPrice)marketDetailPrice.textContent='Unavailable';if(marketDetailChange)marketDetailChange.textContent='Market data unavailable';if(dashboardMarketState){dashboardMarketState.className='market-data-state offline';dashboardMarketState.innerHTML='<span class=\"market-data-dot\"></span><span>Market data unavailable</span>';}if(dashboardMarketUpdated)dashboardMarketUpdated.textContent=e?.message||'Retry by selecting the market again';}
+}
+marketTabs.forEach(tab=>tab.addEventListener('click',()=>selectMarket(tab.dataset.symbol)));
+// Phase 77: Trade this asset opens the dedicated trade page.
+document.getElementById('add-watch-btn')?.addEventListener('click',()=>{
+  const choices=['BTC/USD','ETH/USD','AAPL','TSLA','NVDA','SOL/USD','EUR/USD','GBP/USD','XAU/USD']; const current=getWatchlist();
+  const next=choices.find(x=>!current.includes(x)); if(!next){setOrderMessage('Your watchlist already contains all available markets.');return;}
+  current.push(next);setWatchlist(current);renderWatchlist();setOrderMessage(`${next} added to your watchlist.`);
+});
+document.getElementById('watchlist-grid')?.addEventListener('click',async e=>{
+  const refresh=e.target.closest('[data-watch-refresh]'); const remove=e.target.closest('[data-watch-remove]'); const trade=e.target.closest('[data-watch-trade]'); const current=getWatchlist();
+  if(refresh){const symbol=refresh.dataset.watchRefresh; refresh.disabled=true; try{const q=await getMarketData(symbol,{force:true});watchlistQuotes[symbol]=q;}catch{} finally{refresh.disabled=false;renderWatchlist();} return;}
+  if(remove){const symbol=remove.dataset.watchRemove;setWatchlist(current.filter(x=>x!==symbol));renderWatchlist();return;}
+  if(trade){location.href=`trade.html?symbol=${encodeURIComponent(trade.dataset.watchTrade||'')}`;return;}
+});
+renderWatchlist();selectMarket('BTC/USD');
+
+// Phase 77: primary navigation uses real dedicated HTML pages.
+// Intentionally no preventDefault/scroll interception here.
+// Phase 59 — workflow accessibility: Escape closes transient UI and active navigation follows the viewport.
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){
+    closeMobileNav();
+    document.getElementById('notification-panel')?.classList.remove('show');
+    document.getElementById('notification-panel')?.setAttribute('aria-hidden','true');
+  }
+});
+const navTargetMap={dashboard:'dashboard',markets:'markets-panel',portfolio:'positions-panel',orders:'orders-panel',watchlist:'watchlist-panel',settings:'settings-panel'};
+const navTargets=Object.entries(navTargetMap).map(([key,id])=>({key,el:document.getElementById(id)})).filter(x=>x.el);
+if('IntersectionObserver' in window){
+  const navObserver=new IntersectionObserver(entries=>{
+    const visible=entries.filter(e=>e.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];
+    if(!visible)return;
+    const match=navTargets.find(x=>x.el===visible.target); if(!match)return;
+    document.querySelectorAll('nav a[data-section]').forEach(a=>a.classList.toggle('nav-current',a.dataset.section===match.key));
+    document.querySelectorAll('[data-mobile-section]').forEach(a=>a.classList.toggle('active',a.dataset.mobileSection===match.key));
+  },{rootMargin:'-18% 0px -65% 0px',threshold:[0,.2,.5]});
+  navTargets.forEach(x=>navObserver.observe(x.el));
+}
+
+// Phase 12 mobile navigation: keep every major client function one tap away.
+const mobileBottomNav=document.getElementById('mobile-bottom-nav');
+/* Binance-style mobile faces: each bottom tab shows one full screen, not scroll-to-section */
+const mobileFaceOrder=['dashboard','markets','portfolio','orders'];
+
+/* Explicit roots for each Binance-style face — only these show on that tab */
+const mobileFaceRoots={
+  dashboard:[
+    '.hero[data-face="dashboard"]',
+    '#dashboard-demo-banner',
+    '#phase71-live-panel',
+    '.phase71-mode-grid[data-face="dashboard"]',
+    '.mobile-quick-actions[data-face="dashboard"]',
+    '#workspace-toolbar, .workspace-toolbar[data-face="dashboard"]',
+    '#dashboard-command-center',
+    '#portfolio-panel'
+  ],
+  markets:[
+    '#markets-panel',
+    '#order-card',
+    '#markets-list',
+    '#watchlist-panel'
+  ],
+  portfolio:[
+    '#positions-panel',
+    '#analytics-panel'
+  ],
+  orders:[
+    '#orders-panel',
+    '#history-panel'
+  ]
+};
+
+function collectFaceElements(){
+  const map={};
+  Object.keys(mobileFaceRoots).forEach(face=>{
+    const els=[];
+    mobileFaceRoots[face].forEach(sel=>{
+      document.querySelectorAll(sel).forEach(el=>{
+        if(!els.includes(el)) els.push(el);
+      });
+    });
+    map[face]=els;
+  });
+  return map;
+}
+
+let _faceElCache=null;
+function faceElCache(){
+  if(!_faceElCache) _faceElCache=collectFaceElements();
+  return _faceElCache;
+}
+
+function setMobileFace(face, opts){
+  const isMobile=window.matchMedia('(max-width:700px)').matches;
+  document.body.dataset.responsiveMode=isMobile?'mobile':'desktop';
+  // Desktop and mobile share the same focused dashboard face. Dedicated pages remain the full views for other tabs.
+  // The fixed bottom navigation links to dedicated pages, so no dashboard sections
+  // are hidden behind artificial mobile "faces".
+  document.body.dataset.mobileFace=face||'dashboard';
+
+  // Keep one focused face visible on both desktop and mobile. Elements tagged
+  // with another face are hidden rather than merely scrolled out of view.
+  document.querySelectorAll('[data-face]').forEach(el=>{
+    const matches=el.dataset.face===face;
+    el.hidden=!matches;
+    el.style.removeProperty('display');
+    el.classList.toggle('face-hidden',!matches);
+  });
+
+  const settings=document.getElementById('settings-panel');
+  if(settings){
+    settings.hidden=true;
+    settings.style.removeProperty('display');
+  }
+
+  mobileBottomNav?.querySelectorAll('[data-mobile-section]').forEach(x=>{
+    x.classList.toggle('active', x.dataset.mobileSection===face);
+  });
+
+  // Do not jump the user to the top merely because the viewport resized.
+  if(isMobile && opts?.animate && document.body.dataset.mobileFace!==face){
+    const main=document.querySelector('main');
+    if(main){
+      main.classList.remove('face-slide-left','face-slide-right');
+      void main.offsetWidth;
+      main.classList.add(opts.dir==='left'?'face-slide-left':'face-slide-right');
+      setTimeout(()=>main.classList.remove('face-slide-left','face-slide-right'),280);
+    }
+  }
+}
+
+function goMobileFace(delta){
+  const cur=document.body.dataset.mobileFace||'dashboard';
+  let i=mobileFaceOrder.indexOf(cur);
+  if(i<0) i=0;
+  const next=mobileFaceOrder[Math.max(0,Math.min(mobileFaceOrder.length-1,i+delta))];
+  if(next===cur) return;
+  setMobileFace(next,{animate:true,dir:delta>0?'left':'right'});
+  closeMobileNav();
+}
+
+// Phase 77: mobile bottom navigation is real page navigation; no SPA face interception.
+/* ---- Mobile touch gestures (swipe between faces) ---- */
+(function initMobileGestures(){
+  const THRESH_X=56;
+  const THRESH_Y=40;
+  const EDGE=24;
+  let startX=0, startY=0, startT=0, tracking=false, edgeStart=false;
+
+  function isMobile(){ return window.matchMedia('(max-width:700px)').matches; }
+
+  function ignoreTarget(t){
+    if(!t||!t.closest) return false;
+    return !!t.closest('input,textarea,select,button,.chart,canvas,svg,.tabs,.activity-filters,[contenteditable="true"]');
+  }
+
+  document.addEventListener('touchstart',function(e){
+    if(!isMobile()||e.touches.length!==1) return;
+    if(ignoreTarget(e.target)){ tracking=false; return; }
+    const t=e.touches[0];
+    startX=t.clientX; startY=t.clientY; startT=Date.now();
+    tracking=true;
+    edgeStart=startX<=EDGE;
+  },{passive:true});
+
+  document.addEventListener('touchend',function(e){
+    if(!tracking||!isMobile()) return;
+    tracking=false;
+    const t=e.changedTouches&&e.changedTouches[0];
+    if(!t) return;
+    const dx=t.clientX-startX;
+    const dy=t.clientY-startY;
+    const dt=Date.now()-startT;
+    const absX=Math.abs(dx), absY=Math.abs(dy);
+
+    if(edgeStart&&dx>THRESH_X&&absX>absY&&dt<500){
+      const nav=document.getElementById('mobile-nav');
+      const toggle=document.getElementById('mobile-menu-toggle');
+      if(nav&&!nav.classList.contains('open')){
+        nav.classList.add('open');
+        toggle?.setAttribute('aria-expanded','true');
+        if(toggle) toggle.textContent='✕';
+      }
+      return;
+    }
+
+    if(absX>=THRESH_X&&absX>absY*1.25&&dt<600){
+      return;
+    }
+  },{passive:true});
+})();
+
+// Init face on load / resize
+_faceElCache=null;
+setMobileFace(document.body.dataset.mobileFace||'dashboard');
+window.addEventListener('resize',()=>{
+  _faceElCache=null;
+  setMobileFace(document.body.dataset.mobileFace||'dashboard');
+});
+
+saveProfileBtn?.addEventListener('click',async()=>{
+  const {data:{session}}=await supabase.auth.getSession();
+  if(!session?.user){alert('Please sign in first.');return;}
+  const name=(settingsDisplayName?.value||'').trim();
+  saveProfileBtn.disabled=true;
+  saveProfileBtn.textContent='Saving…';
+  const {error}=await supabase.auth.updateUser({data:{display_name:name||null}});
+  saveProfileBtn.disabled=false;
+  saveProfileBtn.textContent='Save profile';
+  if(error) alert(error.message); else alert('Profile updated successfully.');
+});
+
+document.getElementById('reset-password-btn')?.addEventListener('click',async()=>{
+  const {data:{session}}=await supabase.auth.getSession();
+  if(!session?.user?.email){alert('Please sign in first.');return;}
+  const {error}=await supabase.auth.resetPasswordForEmail(session.user.email,{redirectTo:`${location.origin}/login.html`});
+  if(error)alert(error.message); else alert('Password reset email sent. Check your inbox.');
+});
+document.getElementById('settings-logout-btn')?.addEventListener('click',async()=>{await supabase.auth.signOut();location.href='login.html';});
+
+window.addEventListener('click', e => {
+  if (e.target === modal) closeModal();
+});
+
+supabase.auth.onAuthStateChange(async () => {
+  await loadAccount();
+  await loadTransactions();
+  await loadPositionsAndHistory();
+});
+
+async function renderDashboardCommandCenter(){
+  const total=document.getElementById('dash22-total'), pnl=document.getElementById('dash22-pnl'), cash=document.getElementById('dash22-cash'), pos=document.getElementById('dash22-positions');
+  const portfolio=document.getElementById('portfolio-value')?.textContent||'—';
+  const available=document.getElementById('available-cash')?.textContent||'—';
+  const upnl=document.getElementById('unrealized-pnl')?.textContent||'—';
+  const count=document.getElementById('open-position-count')?.textContent||'—';
+  if(total) total.textContent=portfolio;
+  if(cash) cash.textContent=available;
+  if(pnl){pnl.textContent=upnl;pnl.className=upnl.startsWith('-')?'down':(upnl==='—'?'':'up')}
+  if(pos) pos.textContent=count;
+
+  const accountState=document.getElementById('ai-account-state');
+  if(accountState) accountState.textContent=latestAccountBalance!=null?'Connected':'Awaiting sign-in';
+
+  const tx=Array.isArray(window.__smarttradeOrders)?window.__smarttradeOrders:[];
+  const recent=document.getElementById('dash22-recent');
+  if(recent){
+    if(!tx.length) recent.innerHTML='<div class="ai-empty">No recent investment activity yet.</div>';
+    else recent.innerHTML=tx.slice(0,5).map(t=>{
+      const side=String(t.transaction_type||'').toUpperCase();
+      const cls=side==='BUY'?'ai-change-up':'ai-change-down';
+      const when=t.created_at?new Date(t.created_at).toLocaleDateString():'—';
+      const status=String(t.status||'Pending');
+      return `<div class="ai-activity-row"><div class="ai-activity-main"><strong class="${cls}">${esc(side||'ACTIVITY')} · ${esc(t.symbol||'—')}</strong><small>${esc(status)} · ${esc(when)}</small></div><div class="ai-activity-value">${money(t.amount,t.currency||'USD')}</div><span class="ai-status-pill">${esc(t.quantity||0)} units</span></div>`
+    }).join('');
+  }
+
+  const allocation=document.getElementById('ai-allocation');
+  const positions=Array.isArray(window.__smarttradePositions)?window.__smarttradePositions:[];
+  const positionTotal=positions.reduce((sum,p)=>sum+Number(p.value||0),0);
+  if(allocation){
+    if(!positions.length) allocation.innerHTML='<div class="ai-empty">No open positions to allocate yet. Your verified asset balances remain available above.</div>';
+    else {
+      const sorted=[...positions].sort((a,b)=>Number(b.value||0)-Number(a.value||0));
+      allocation.innerHTML=sorted.slice(0,6).map(p=>{
+        const pct=positionTotal>0?(Number(p.value||0)/positionTotal)*100:0;
+        return `<div class="ai-allocation-row"><div><div class="ai-allocation-name">${esc(p.symbol)}</div><div class="ai-allocation-bar"><i style="width:${Math.min(100,Math.max(0,pct)).toFixed(1)}%"></i></div></div><div class="ai-allocation-value"><strong>${money(p.value,latestAccountCurrency)}</strong><small>${pct.toFixed(1)}%</small></div></div>`
+      }).join('');
+    }
+  }
+}
+
+async function loadDashboard22Movers(){
+  const box=document.getElementById('dash22-movers'); if(!box)return; const symbols=['BTC/USD','ETH/USD','AAPL','TSLA']; const rows=[];
+  await Promise.all(symbols.map(async symbol=>{try{const d=await getMarketData(symbol);rows.push({symbol,d});}catch(e){console.warn('Dashboard market pulse',symbol,e)}}));
+  rows.sort((a,b)=>Number(b.d.change||0)-Number(a.d.change||0));
+  const marketState=document.getElementById('ai-market-state');
+  if(marketState) marketState.textContent=rows.length?`${rows.length} markets connected`:'Unavailable';
+  box.innerHTML=rows.length?rows.map(({symbol,d})=>{const change=Number(d.change||0);return `<div class="ai-list-row"><div><strong>${esc(symbol)}</strong><small>${formatPrice(d.latest,symbol)} · 24h movement</small></div><strong class="${change>=0?'ai-change-up':'ai-change-down'}">${formatChange(change)}</strong></div>`}).join(''):'<div class="ai-empty">Market data unavailable.</div>';
+}
+async function loadDashboardMarkets() {
+  const symbols = ["BTC/USD", "ETH/USD", "AAPL", "TSLA"];
+
+  await Promise.all(symbols.map(async symbol => {
+    try {
+      const d = await getMarketData(symbol);
+      const key = symbol.split("/")[0].toLowerCase();
+      const price = document.getElementById(`dash-${key}-price`);
+      const change = document.getElementById(`dash-${key}-change`);
+      const status = document.getElementById(`dash-${key}-status`);
+
+      if (price) price.textContent = formatPrice(d.latest, symbol);
+      if (change) {
+        change.textContent = formatChange(d.change);
+        change.className = d.change >= 0 ? "up" : "down";
+      }
+      if(status){status.textContent='Live';status.className='market-row-status live';}
+    } catch (error) {
+      const key = symbol.split('/')[0].toLowerCase();
+      const price = document.getElementById(`dash-${key}-price`);
+      const change = document.getElementById(`dash-${key}-change`);
+      const status = document.getElementById(`dash-${key}-status`);
+      if(price)price.textContent='Unavailable';
+      if(change)change.textContent='—';
+      if(status){status.textContent='Unavailable';status.className='market-row-status offline';}
+      console.warn(`Failed to load ${symbol}`, error);
+    }
+  }));
+}
+
+/* Phase 56 — professional workspace controls. Client-side only. */
+const workspaceStatusDot=document.getElementById('workspace-status-dot');
+const workspaceStatusTitle=document.getElementById('workspace-status-title');
+const workspaceStatusDetail=document.getElementById('workspace-status-detail');
+const workspaceRefresh=document.getElementById('workspace-refresh');
+const workspaceFocusTrade=document.getElementById('workspace-focus-trade');
+const workspaceAccountState=document.getElementById('workspace-account-state');
+const workspaceCashState=document.getElementById('workspace-cash-state');
+const workspaceExposureState=document.getElementById('workspace-exposure-state');
+const workspaceExposureDetail=document.getElementById('workspace-exposure-detail');
+const workspaceOrderState=document.getElementById('workspace-order-state');
+const workspaceOrderDetail=document.getElementById('workspace-order-detail');
+const ticketReadiness=document.getElementById('ticket-readiness');
+const ticketQuoteStatus=document.getElementById('ticket-quote-status');
+const ticketQuoteDot=document.getElementById('ticket-quote-dot');
+const ticketQuoteText=document.getElementById('ticket-quote-text');
+const ticketReadinessText=document.getElementById('ticket-readiness-text');
+const chartToolbarCopy=document.getElementById('chart-toolbar-copy');
+let dashboardChartCount=45;
+function setWorkspaceStatus(kind,title,detail){
+  if(workspaceStatusDot)workspaceStatusDot.className=`workspace-status-dot ${kind||''}`;
+  if(workspaceStatusTitle)workspaceStatusTitle.textContent=title;
+  if(workspaceStatusDetail)workspaceStatusDetail.textContent=detail;
+}
+function updateWorkspaceSummary(){
+  const signedIn=!!latestAccountBalance;
+  if(workspaceAccountState)workspaceAccountState.textContent=signedIn?'Signed in':'Guest';
+  if(workspaceCashState)workspaceCashState.textContent=Number.isFinite(latestAvailableBalance)?money(latestAvailableBalance,latestAccountCurrency):'—';
+  const positions=Array.isArray(window.__smarttradePositions)?window.__smarttradePositions:[];
+  const exposure=positions.reduce((sum,p)=>sum+Number(p.value||0),0);
+  if(workspaceExposureState)workspaceExposureState.textContent=positions.length?money(exposure,latestAccountCurrency):'$0.00';
+  if(workspaceExposureDetail)workspaceExposureDetail.textContent=positions.length?`${positions.length} open position${positions.length===1?'':'s'}`:'No open positions';
+  if(workspaceAccountState && signedIn && workspaceCashState)workspaceAccountState.textContent='AI trade account';
+}
+function updateTicketReadiness(){
+  const qty=Number(orderQuantity?.value); const symbol=orderSymbol?.value||selectedMarket||'selected market';
+  const isMarket=orderType?.value==='Market'; const price=isMarket?Number(latestOrderQuote):Number(orderPrice?.value); const estimate=Number.isFinite(qty)&&qty>0&&Number.isFinite(price)&&price>0?qty*price:null;
+  let state='Waiting',detail='Select quantity to calculate',cls='';
+  if(!latestAccountBalance){state='Sign in';detail='Authentication is required before investment activity';cls='warn';}
+  else if(!Number.isFinite(qty)||qty<=0){state='Enter quantity';detail=`Set a quantity for ${symbol}`;cls='';}
+  else if(!Number.isFinite(price)||price<=0){state='Quote needed';detail=isMarket?'Latest market quote is unavailable':'Enter a valid limit/stop price';cls='warn';}
+  else if(orderSide==='buy'&&Number.isFinite(latestAvailableBalance)&&estimate>latestAvailableBalance){state='Insufficient balance';detail=`Need ${money(estimate)} · available ${money(latestAvailableBalance)}`;cls='error';}
+  else {state='Ready';detail=`${orderSide.toUpperCase()} ${qty} ${symbol} · est. ${money(estimate)}`;cls='ready';}
+  if(workspaceOrderState)workspaceOrderState.textContent=state;
+  if(workspaceOrderDetail)workspaceOrderDetail.textContent=detail;
+  if(ticketReadiness){ticketReadiness.className=`ticket-readiness ${cls}`;}
+  if(ticketReadinessText)ticketReadinessText.textContent=detail;
+}
+async function refreshWorkspace(){
+  if(workspaceRefresh)workspaceRefresh.disabled=true;
+  document.body.classList.add('workspace-refreshing');
+  setWorkspaceStatus('busy','Refreshing workspace','Updating account, orders, positions and visible market data…');
+  try{
+    await loadAccount();
+    await loadTransactions();
+    await loadPositionsAndHistory();
+    await loadDashboardMarkets();
+    await loadDashboard22Movers();
+    await selectMarket(selectedMarket||'BTC/USD');
+    updateWorkspaceSummary();
+    setWorkspaceStatus('live','Workspace synchronized',`AI trade workspace and visible market data refreshed at ${new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})}.`);
+  }catch(e){
+    console.warn('Workspace refresh failed',e);
+    setWorkspaceStatus('warn','Partial refresh','Some workspace data could not be refreshed. Individual sections remain available.');
+  }finally{
+    document.body.classList.remove('workspace-refreshing');
+    if(workspaceRefresh)workspaceRefresh.disabled=false;
+    updateTicketReadiness();
+  }
+}
+workspaceRefresh?.addEventListener('click',refreshWorkspace);
+// Phase 77: dedicated Trade page navigation; no dashboard scroll interception.
+
+function renderDashboardChartView(){
+  const chartEl=document.getElementById('dashboard-price-chart');
+  if(!chartEl||!window.__smarttradeSelectedQuote)return;
+  chartEl.innerHTML=renderCandleChart(window.__smarttradeSelectedQuote.values||[]);
+}
+document.querySelectorAll('[data-chart-count]').forEach(btn=>btn.addEventListener('click',()=>{
+  dashboardChartCount=Number(btn.dataset.chartCount)||45;
+  document.querySelectorAll('[data-chart-count]').forEach(x=>x.classList.toggle('active',x===btn));
+  const q=window.__smarttradeSelectedQuote;
+  if(q){const values=(q.values||[]).slice(0,dashboardChartCount);const chartEl=document.getElementById('dashboard-price-chart');if(chartEl)chartEl.innerHTML=renderCandleChart(values);}
+  if(chartToolbarCopy)chartToolbarCopy.textContent=`${dashboardChartCount} recent candles · client-side view`;
+}));
+const originalSelectMarket=selectMarket;
+selectMarket=async function(symbol){
+  const result=await originalSelectMarket(symbol);
+  try{const q=await getMarketData(symbol);window.__smarttradeSelectedQuote=q;const values=(q.values||[]).slice(0,dashboardChartCount);const chartEl=document.getElementById('dashboard-price-chart');if(chartEl)chartEl.innerHTML=renderCandleChart(values);if(chartToolbarCopy)chartToolbarCopy.textContent=`${dashboardChartCount} recent candles · client-side view`;}catch{}
+  updateTicketReadiness();
+  return result;
+};
+const originalRefreshOrderEstimate=refreshOrderEstimate;
+refreshOrderEstimate=async function(){const result=await originalRefreshOrderEstimate();updateTicketReadiness();return result;};
+
+/* Phase 57 — dashboard intelligence. Derived metrics only; no backend writes. */
+function formatIntelMoney(v){return money(Number(v||0),latestAccountCurrency);}
+function renderPositionIntelligence(positions){
+  const pos=Array.isArray(positions)?[...positions]:[];
+  const total=pos.reduce((a,p)=>a+Number(p.value||0),0);
+  const byValue=[...pos].sort((a,b)=>Number(b.value||0)-Number(a.value||0));
+  const byPnl=[...pos].sort((a,b)=>Number(b.pnl||0)-Number(a.pnl||0));
+  const best=byPnl[0], worst=byPnl[byPnl.length-1], largest=byValue[0];
+  const set=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=v;};
+  set('intel-total-exposure',formatIntelMoney(total));
+  set('intel-total-exposure-note',`${pos.length} open asset${pos.length===1?'':'s'} tracked`);
+  set('intel-best-position',best?`${best.symbol} · ${best.pnl>=0?'+':''}${formatIntelMoney(best.pnl)}`:'—');
+  set('intel-best-position-note',best&&best.cost>0?`${((best.pnl/best.cost)*100).toFixed(2)}% unrealized`:'No position data');
+  set('intel-worst-position',worst?`${worst.symbol} · ${worst.pnl>=0?'+':''}${formatIntelMoney(worst.pnl)}`:'—');
+  set('intel-worst-position-note',worst&&worst.cost>0?`${((worst.pnl/worst.cost)*100).toFixed(2)}% unrealized`:'No position data');
+  const largestPct=largest&&total>0?(Number(largest.value||0)/total)*100:0;
+  set('intel-largest-allocation',largest?`${largest.symbol} · ${largestPct.toFixed(1)}%`:'—');
+  set('intel-largest-allocation-note',largest?formatIntelMoney(largest.value):'No open positions');
+  set('positions-snapshot',pos.length?`${pos.length} position${pos.length===1?'':'s'} · latest available quotes`:'No open positions · ready for automated trade activity');
+  set('positions-updated',new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}));
+  return {pos,total,best,worst,largest};
+}
+function sortAndRenderPositions(){
+  const original=Array.isArray(window.__smarttradePositions)?window.__smarttradePositions:[];
+  const sort=document.getElementById('position-sort')?.value||'value';
+  const pos=[...original].sort((a,b)=>{
+    if(sort==='pnl')return Number(b.pnl||0)-Number(a.pnl||0);
+    if(sort==='pnlpct')return (Number(b.cost)>0?Number(b.pnl)/Number(b.cost):0)-(Number(a.cost)>0?Number(a.pnl)/Number(a.cost):0);
+    if(sort==='symbol')return String(a.symbol).localeCompare(String(b.symbol));
+    return Number(b.value||0)-Number(a.value||0);
+  });
+  const box=document.getElementById('positions-list'); if(!box)return;
+  if(!pos.length){box.innerHTML='<div class="activity-empty" style="grid-column:1/-1">No open positions yet.</div>';return;}
+  box.innerHTML=pos.map(p=>{const pct=p.cost>0?(p.pnl/p.cost)*100:0;const distance=p.avg>0?((p.current-p.avg)/p.avg)*100:0;return `<article class="position-card"><div class="position-card-head"><div><div class="position-symbol">${esc(p.symbol)}</div><small class="label">Open position</small></div><span class="position-side">Long</span></div><div class="position-metrics"><div class="metric"><span>Quantity</span><strong>${esc(p.qty)}</strong></div><div class="metric"><span>Avg price</span><strong>${money(p.avg)}</strong></div><div class="metric"><span>Current</span><strong>${money(p.current)}</strong></div></div><div class="position-footer"><span>Market value ${money(p.value)} · <span class="position-distance">${distance>=0?'+':''}${distance.toFixed(2)}% vs avg</span></span><strong class="${p.pnl>=0?'up':'down'}">${p.pnl>=0?'+':''}${money(p.pnl)} · ${pct>=0?'+':''}${pct.toFixed(2)}%</strong></div></article>`}).join('');
+}
+function renderOrderIntelligence(trades){
+  const tx=Array.isArray(trades)?trades:[]; const completed=tx.filter(t=>String(t.status||'').toLowerCase()==='completed');
+  const other=tx.length-completed.length; const buys=completed.filter(t=>String(t.transaction_type||'').toLowerCase()==='buy').length; const sells=completed.filter(t=>String(t.transaction_type||'').toLowerCase()==='sell').length;
+  const totalValue=completed.reduce((a,t)=>a+Number(t.amount||0),0); const avg=completed.length?totalValue/completed.length:0;
+  const set=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=v;};
+  set('order-intel-completed',String(completed.length));set('order-intel-pending',String(other));set('order-intel-mix',`${buys} / ${sells}`);set('order-intel-average',completed.length?money(avg,latestAccountCurrency):'—');set('orders-updated',new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}));
+  return {tx,completed,buys,sells,avg};
+}
+function renderAnalyticsInsights(positions,trades){
+  const pos=Array.isArray(positions)?positions:[],tx=Array.isArray(trades)?trades:[], completed=tx.filter(t=>String(t.status||'').toLowerCase()==='completed');
+  const total=pos.reduce((a,p)=>a+Number(p.value||0),0),largest=[...pos].sort((a,b)=>Number(b.value||0)-Number(a.value||0))[0];
+  const set=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=v;};
+  const concentration=largest&&total>0?(Number(largest.value)/total)*100:0;
+  set('insight-concentration-title',largest?`${largest.symbol} · ${concentration.toFixed(1)}%`:'No open exposure');
+  set('insight-concentration-copy',largest?`Largest open position by current market value (${money(largest.value)}).`:'Open a position to see allocation concentration.');
+  const activeDays=new Set(completed.map(t=>{const d=new Date(t.created_at||0);return isNaN(d.getTime())?'':d.toISOString().slice(0,10)}).filter(Boolean)).size;
+  set('insight-activity-title',completed.length?`${completed.length} completed · ${activeDays} active day${activeDays===1?'':'s'}`:'No completed trades');
+  set('insight-activity-copy',completed.length?`Average completed investment value is ${money(completed.reduce((a,t)=>a+Number(t.amount||0),0)/completed.length,latestAccountCurrency)}.`:'Completed investment activity will appear here after execution.');
+  const buys=completed.filter(t=>String(t.transaction_type||'').toLowerCase()==='buy').length,sells=completed.filter(t=>String(t.transaction_type||'').toLowerCase()==='sell').length;
+  const bias=buys+sells?buys>=sells?`Buy-led · ${buys}:${sells}`:`Sell-led · ${buys}:${sells}`:'Balanced · 0:0';
+  set('insight-bias-title',bias);set('insight-bias-copy',buys+sells?`Completed investment activity mix across ${buys+sells} transactions.`:'No completed buy/sell activity yet.');
+  set('analytics-updated',new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}));
+}
+const originalRenderPortfolioAnalytics=renderPortfolioAnalytics;
+renderPortfolioAnalytics=function(positions,trades){const result=originalRenderPortfolioAnalytics(positions,trades);renderPositionIntelligence(positions);renderOrderIntelligence(trades);renderAnalyticsInsights(positions,trades);return result;};
+document.getElementById('position-sort')?.addEventListener('change',sortAndRenderPositions);
+document.getElementById('positions-refresh')?.addEventListener('click',async()=>{const btn=document.getElementById('positions-refresh');if(btn)btn.disabled=true;try{await loadPositionsAndHistory();}finally{if(btn)btn.disabled=false;}});
+
+updateWorkspaceSummary();
+updateTicketReadiness();
+
+loadDashboardMarkets();
+loadDashboard22Movers();
+document.getElementById('dash22-refresh')?.addEventListener('click',loadDashboard22Movers);
+renderDashboardCommandCenter();
+(async()=>{
+  await loadAccount();
+  await Promise.all([loadPositionsAndHistory(), refreshOrderEstimate()]);
+})();
+</script>
+<script src="assets/phase51-sidebar-fix.js"></script><script src="assets/phase52-ui.js"></script>
+  <script src="assets/phase60-platform-quality.js" defer></script>
+  <script src="assets/phase61-conversion.js" defer></script>
+  <script src="assets/phase62-production-audit.js" defer></script>
+  <script src="assets/phase63-security-hardening.js" defer></script>
+  <script src="assets/phase64-journey-validation.js" defer></script><script src="assets/phase71-client-workspace.js" defer></script><script type="module" src="assets/live-asset-workspace.js"></script>
+<script src="assets/navigation-once.js" defer></script></body>
+</html>

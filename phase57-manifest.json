@@ -1,0 +1,17 @@
+{
+  "phase": 57,
+  "name": "Dashboard Analytics, Positions & Order Intelligence UX",
+  "base": "Phase 56",
+  "backend_changed": false,
+  "files_changed": [
+    "dashboard.html",
+    "assets/phase57-dashboard-intelligence.css",
+    "README_PHASE57.md",
+    "phase57-manifest.json"
+  ],
+  "supabase_schema_changed": false,
+  "rls_changed": false,
+  "rpc_changed": false,
+  "auth_changed": false,
+  "trading_execution_changed": false
+}

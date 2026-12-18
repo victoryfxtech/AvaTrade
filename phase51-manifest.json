@@ -1,0 +1,23 @@
+{
+  "phase": 51,
+  "name": "Client Sidebar Fix",
+  "base": "SmartTrade_Phase50_Functionality_Safe_UI_Repair",
+  "fixes": "Phase 49 sidebar bug: html.st49-integrated class was applied on every client page unconditionally, but the sidebar itself only built when a .app wrapper existed (dashboard.html only). Other five client pages got the reserved-space CSS with no sidebar to fill it.",
+  "new_assets": [
+    "assets/phase51-sidebar-fix.css",
+    "assets/phase51-sidebar-fix.js"
+  ],
+  "patched_pages": [
+    "dashboard.html",
+    "markets.html",
+    "support.html",
+    "client-profile.html",
+    "client-security.html",
+    "client-verification.html"
+  ],
+  "admin_pages_touched": false,
+  "runtime_js_replaced": false,
+  "supabase_logic_changed": false,
+  "sql_changed": false,
+  "service_role_key_added": false
+}

@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#07111f">
+<meta name="description" content="Ava_ai powered automated Trade live market terminal.">
+<title>Ava_ai powered automated Trade — Markets</title>
+<style>
+:root{--bg:#07111f;--panel:#0d1b2d;--panel2:#11243b;--text:#edf5ff;--muted:#8ea3bb;--line:#203650;--green:#25d695;--red:#ff647c;--blue:#5b8cff;--gold:#f4c95d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif}.wrap{max-width:1240px;margin:auto;padding:22px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:24px}.logo{display:flex;align-items:center;color:#fff;text-decoration:none;font-weight:800;font-size:20px}.nav{display:flex;gap:8px;align-items:center}.nav a{color:var(--muted);text-decoration:none;padding:9px 12px;border-radius:9px}.nav a:hover{background:var(--panel2);color:#fff}.hero{display:flex;justify-content:space-between;gap:20px;align-items:end;margin-bottom:18px}.hero h1{margin:0 0 7px;font-size:32px}.hero p{margin:0;color:var(--muted)}.live{font-size:12px;color:var(--green);border:1px solid rgba(37,214,149,.25);background:rgba(37,214,149,.07);padding:8px 10px;border-radius:9px;white-space:nowrap}.controls{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}.search{flex:1;min-width:220px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#091626;color:#fff;outline:none}.search:focus,.filter:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(91,140,255,.12)}.filter,.action{padding:11px 13px;border:1px solid var(--line);border-radius:10px;background:#091626;color:#fff}.action{cursor:pointer}.action:hover{background:var(--panel2)}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.card{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;cursor:pointer;transition:.18s}.card:hover{transform:translateY(-2px);border-color:#35577b}.row{display:flex;justify-content:space-between;gap:12px;align-items:start}.symbol{font-weight:800}.name{font-size:12px;color:var(--muted);margin-top:4px}.price{font-size:24px;font-weight:800;margin:15px 0 4px}.change{font-size:13px;font-weight:700}.up{color:var(--green)}.down{color:var(--red)}.spark{width:100%;height:52px;margin-top:10px}.spark path{fill:none;stroke:currentColor;stroke-width:2}.volume{font-size:11px;color:var(--muted);margin-top:9px}.star{position:absolute;right:12px;top:10px;border:0;background:none;color:#61758d;font-size:19px;cursor:pointer;padding:3px}.star.on{color:var(--gold)}.skeleton{height:190px;animation:pulse 1.2s infinite alternate;background:linear-gradient(90deg,#0d1b2d,#11243b,#0d1b2d);background-size:200% 100%}@keyframes pulse{from{opacity:.5}to{opacity:1}}.state{padding:35px;text-align:center;color:var(--muted);grid-column:1/-1}.retry{margin-top:10px;padding:9px 12px;border-radius:9px;border:1px solid var(--line);background:var(--panel2);color:#fff;cursor:pointer}.modal{position:fixed;inset:0;background:rgba(0,0,0,.78);display:none;align-items:center;justify-content:center;padding:16px;z-index:10}.modal.show{display:flex}.modal-box{width:min(980px,100%);max-height:92vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}.close{float:right;background:none;border:0;color:var(--muted);font-size:27px;cursor:pointer}.detail-head{display:flex;justify-content:space-between;gap:20px;align-items:end;padding-right:28px}.detail-price{font-size:30px;font-weight:800}.detail-tools{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-top:18px}.timeframes{display:flex;gap:6px}.tf{border:1px solid var(--line);background:#091626;color:var(--muted);padding:8px 11px;border-radius:8px;cursor:pointer}.tf.active,.tf:hover{background:var(--panel2);color:#fff;border-color:#35577b}.chart-wrap{height:390px;margin-top:12px;border:1px solid var(--line);border-radius:12px;background:#091626;padding:10px;overflow:hidden}.chart{width:100%;height:100%}.gridline{stroke:#203650;stroke-width:1}.wick{stroke-width:1.2}.body{stroke-width:1}.axis{fill:var(--muted);font-size:10px}.meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px;color:var(--muted);font-size:12px}.detail-error{padding:25px;color:var(--red)}
+.site-footer{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-top:42px;padding:22px 0;border-top:1px solid var(--line);color:var(--muted);font-size:12px}.site-footer a{color:var(--blue);text-decoration:none}@media(max-width:950px){.grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:600px){.wrap{padding:16px}.hero{align-items:flex-start}.hero h1{font-size:26px}.grid{grid-template-columns:1fr}.top{align-items:flex-start}.nav a{padding:8px}.chart-wrap{height:300px}.detail-head{align-items:flex-start}.detail-price{font-size:25px}}
+/* Phase 12 — final mobile navigation polish. UI-only. */
+.mobile-bottom-nav{display:none}
+@media(max-width:600px){
+  body{padding-bottom:70px}
+  .mobile-bottom-nav{position:fixed;display:grid;grid-template-columns:repeat(5,1fr);left:0;right:0;bottom:0;z-index:20;background:rgba(6,16,28,.97);border-top:1px solid var(--line);backdrop-filter:blur(16px);padding:7px 6px max(7px,env(safe-area-inset-bottom));box-shadow:0 -12px 35px rgba(0,0,0,.28)}
+  .mobile-bottom-nav a{min-width:0;color:var(--muted);text-decoration:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:50px;border-radius:10px;font-size:9px;font-weight:800}
+  .mobile-bottom-nav a.active{background:#102b43;color:#fff}.mobile-bottom-nav .nav-icon{font-size:16px;line-height:1}.site-footer{padding-bottom:8px}
+}
+@media(max-width:390px){.mobile-bottom-nav{padding-left:3px;padding-right:3px}.mobile-bottom-nav a{font-size:8px;min-height:48px}.mobile-bottom-nav .nav-icon{font-size:15px}}
+
+
+/* Phase 13 — final visual/UX audit. Presentation-only; market-data logic untouched. */
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+::selection{background:rgba(91,140,255,.24);color:#fff}
+button,.nav a,.action,.market-card{transition:transform .16s ease,background .16s ease,border-color .16s ease,box-shadow .16s ease}
+.action:hover,.nav a:hover{transform:translateY(-1px)}
+.market-card{box-shadow:0 10px 28px rgba(0,0,0,.10)}
+.market-card:hover{border-color:#315170;box-shadow:0 14px 34px rgba(0,0,0,.16);transform:translateY(-1px)}
+.search:focus,.filter:focus{outline:none}
+@media(max-width:700px){
+  .wrap{padding:14px 12px 28px}
+  .top{position:sticky;top:0;z-index:20;padding:8px 0;margin-bottom:16px}
+  .logo{font-size:18px}
+  .nav{gap:4px}
+  .nav a{padding:8px 9px;font-size:12px}
+  .hero{align-items:flex-start;gap:12px}
+  .hero h1{font-size:28px}
+  .controls{gap:8px}
+  .search{min-width:0;flex:1 1 100%;font-size:16px;min-height:46px}
+  .filter,.action{min-height:44px}
+  .market-card{padding:15px;border-radius:14px}
+  .market-card .price{font-size:22px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+
+
+/* Phase 21 — Advanced Market Intelligence. Client-side presentation using existing market-data service. */
+.market-intel{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 18px}
+.intel-card{background:linear-gradient(180deg,#10243a,#0d1b2d);border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0}
+.intel-label{font-size:10px;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);font-weight:800}
+.intel-value{font-size:21px;font-weight:900;margin-top:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.intel-sub{font-size:11px;color:var(--muted);margin-top:4px}
+.intel-up{color:var(--green)}.intel-down{color:var(--red)}
+.movers{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px}
+.mover-panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px}
+.panel-title{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:9px}.panel-title h2{font-size:14px;margin:0}.panel-title span{font-size:10px;color:var(--muted)}
+.mover-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid rgba(32,54,80,.7)}
+.mover-main strong{display:block;font-size:12px}.mover-main small{display:block;color:var(--muted);font-size:10px;margin-top:2px}.mover-price{font-size:11px;font-weight:800}.mover-change{font-size:11px;font-weight:900;min-width:62px;text-align:right}.mover-action{border:1px solid var(--line);background:#10243a;color:#dce9f7;border-radius:8px;padding:7px 9px;font-size:10px;font-weight:800;cursor:pointer}.mover-action:hover{background:#16304b}
+.market-section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:5px 0 10px}.market-section-head h2{font-size:15px;margin:0}.market-section-head span{font-size:11px;color:var(--muted)}
+@media(max-width:950px){.market-intel{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.market-intel{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.intel-card{padding:12px}.intel-value{font-size:17px}.movers{grid-template-columns:1fr;gap:10px}.mover-row{grid-template-columns:minmax(0,1fr) auto}.mover-action{display:none}.market-section-head{margin-top:4px}}
+
+/* Phase 23 — Mobile & Responsive Excellence. UI-only; backend untouched. */
+@media (max-width:700px){
+  html{scroll-padding-top:70px}
+  body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+  .wrap{width:100%;padding:12px 10px 20px}
+  .top{min-height:60px;padding:0 10px;gap:8px}
+  .nav{gap:4px}
+  .nav a{min-height:42px;display:flex;align-items:center;padding:8px 10px}
+  .hero{gap:10px}
+  .hero h1{line-height:1.15}
+  .hero p{font-size:13px;line-height:1.45}
+  .market-intel{grid-template-columns:1fr 1fr;gap:8px}
+  .intel-card{padding:12px;min-height:92px}
+  .intel-value{font-size:18px}
+  .movers{grid-template-columns:1fr!important;gap:10px}
+  .mover-panel{min-width:0}
+  .controls{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+  .controls .search{grid-column:1/-1;width:100%;min-height:48px;font-size:16px}
+  .controls .filter,.controls .action{min-height:46px;width:100%}
+  .grid{grid-template-columns:1fr!important;gap:9px}
+  .market-card{min-width:0}
+  .market-card .actions{flex-wrap:wrap}
+  .market-card button,.market-card a{min-height:44px}
+  .chart-wrap{height:260px}
+  .detail-price{font-size:25px}
+  .watch-item{padding:11px}
+  .watch-actions .icon-btn{width:42px;height:42px}
+  .mobile-bottom-nav{min-height:68px;padding-bottom:max(7px,env(safe-area-inset-bottom))}
+  .mobile-bottom-nav a{min-height:52px}
+}
+@media (max-width:390px){
+  .market-intel{gap:7px}
+  .intel-card{padding:10px}
+  .intel-value{font-size:16px}
+  .controls{grid-template-columns:1fr}
+  .controls .filter,.controls .action{grid-column:1;width:100%}
+  .top .nav a:not(:first-child){display:none}
+}
+
+</style>
+  <link rel="stylesheet" href="assets/phase50-safe-ui.css">
+  <link rel="stylesheet" href="assets/phase51-sidebar-fix.css">
+  <link rel="stylesheet" href="assets/phase52-ui-polish.css">
+  <link rel="stylesheet" href="assets/mobile-complete.css">
+  <link rel="stylesheet" href="assets/phase55-market-ux.css">
+  <link rel="stylesheet" href="assets/phase60-platform-quality.css">
+  <link rel="stylesheet" href="assets/phase61-conversion.css">
+  <link rel="stylesheet" href="assets/phase62-production-audit.css">
+  <link rel="stylesheet" href="assets/phase63-security-hardening.css">
+  <link rel="stylesheet" href="assets/phase64-journey-validation.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><a class="logo" href="index.html" aria-label="Ava_ai powered automated Trade home">Ava_ai powered automated Trade</a><nav class="nav"><a href="dashboard.html">Dashboard</a><a href="trade.html">Trade</a><a href="wallet.html">Assets</a><a href="index.html">Home</a></nav></header>
+<section class="hero"><div><h1>Markets</h1><p>Live market terminal powered by your Ava_ai powered automated Trade market-data service.</p></div><div class="live" id="status">● Live data</div></section>
+<section class="market-intel" aria-label="Market intelligence summary">
+<div class="intel-card"><div class="intel-label">Markets tracked</div><div class="intel-value" id="intelTracked">—</div><div class="intel-sub" id="intelTrackedSub">Waiting for live data</div></div>
+<div class="intel-card"><div class="intel-label">Market breadth</div><div class="intel-value" id="intelBreadth">—</div><div class="intel-sub" id="intelBreadthSub">Gainers vs losers</div></div>
+<div class="intel-card"><div class="intel-label">Top gainer</div><div class="intel-value intel-up" id="intelGainer">—</div><div class="intel-sub" id="intelGainerSub">—</div></div>
+<div class="intel-card"><div class="intel-label">Top loser</div><div class="intel-value intel-down" id="intelLoser">—</div><div class="intel-sub" id="intelLoserSub">—</div></div>
+</section>
+<div class="movers">
+<section class="mover-panel"><div class="panel-title"><h2>Top Gainers</h2><span>24h movement</span></div><div id="gainersList"><div class="state">Loading market intelligence…</div></div></section>
+<section class="mover-panel"><div class="panel-title"><h2>Top Losers</h2><span>24h movement</span></div><div id="losersList"><div class="state">Loading market intelligence…</div></div></section>
+</div>
+<div class="controls"><input class="search" id="search" type="search" placeholder="Search markets…" aria-label="Search markets"><select class="filter" id="category" aria-label="Filter market category"><option value="All">All categories</option><option value="Favorites">Watchlist</option><option value="Crypto">Crypto</option><option value="Stocks">Stocks</option><option value="Forex">Forex</option><option value="Commodities">Commodities</option></select><button class="action" id="refresh">↻ Refresh</button></div>
+<div class="market-section-head"><h2>All Markets</h2><span id="marketCount">—</span></div>
+<section class="grid" id="market-grid" aria-live="polite"></section>
+<nav class="mobile-bottom-nav" aria-label="Primary mobile navigation">
+<a href="dashboard.html"><span class="nav-icon">⌂</span><span>Dashboard</span></a>
+<a href="markets.html" class="active"><span class="nav-icon">◈</span><span>Markets</span></a>
+<a href="dashboard.html#positions-panel"><span class="nav-icon">▣</span><span>Portfolio</span></a>
+<a href="dashboard.html#orders-panel"><span class="nav-icon">≡</span><span>Orders</span></a>
+<a href="deposit.html"><span class="nav-icon">₿</span><span>Deposit</span></a>
+</nav>
+
+<footer class="site-footer"><div>© 2026 Ava_ai powered automated Trade. Precision. Power. Profit.</div><div>Support: </div></footer>
+</div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Market details"><div class="modal-box"><button class="close" id="close" aria-label="Close">×</button><div id="detail"></div></div></div>
+<script type="module">
+import { MARKET_SYMBOLS, getMarketData, formatPrice, formatChange } from "./assets/js/market-data.js";
+const grid=document.getElementById("market-grid"),search=document.getElementById("search"),category=document.getElementById("category"),status=document.getElementById("status"),modal=document.getElementById("modal"),detail=document.getElementById("detail"),trackedEl=document.getElementById("intelTracked"),trackedSubEl=document.getElementById("intelTrackedSub"),breadthEl=document.getElementById("intelBreadth"),breadthSubEl=document.getElementById("intelBreadthSub"),gainerEl=document.getElementById("intelGainer"),gainerSubEl=document.getElementById("intelGainerSub"),loserEl=document.getElementById("intelLoser"),loserSubEl=document.getElementById("intelLoserSub"),gainersList=document.getElementById("gainersList"),losersList=document.getElementById("losersList"),marketCount=document.getElementById("marketCount");
+const cache=new Map();const errors=new Map();let activeSymbol=null,activeRange="1M",refreshTimer=null,lastUpdated=null;const WATCH_KEY="smarttrade.watchlist.v1";
+const getWatch=()=>{try{return new Set(JSON.parse(localStorage.getItem(WATCH_KEY)||"[]"))}catch{return new Set()}};const saveWatch=s=>localStorage.setItem(WATCH_KEY,JSON.stringify([...s]));
+function escapeHtml(s){return String(s).replace(/[&<>'"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","'":"&#39;","\"":"&quot;"}[c]));}
+function marketAge(d){const t=d?.fetchedAt?new Date(d.fetchedAt).getTime():0;if(!t)return "Not available";const sec=Math.max(0,Math.floor((Date.now()-t)/1000));if(sec<60)return `${sec}s ago`;const min=Math.floor(sec/60);return `${min}m ago`;}
+function setStatus(kind,text){status.className=`live ${kind||''}`;status.textContent=`● ${text}`;}
+function skeletons(){grid.innerHTML=MARKET_SYMBOLS.map(()=>'<div class="card skeleton"></div>').join("");}
+function renderIntelligence(){const rows=MARKET_SYMBOLS.map(m=>({m,d:cache.get(m.symbol)})).filter(x=>x.d&&Number.isFinite(x.d.change));const sorted=[...rows].sort((a,b)=>b.d.change-a.d.change),g=sorted.slice(0,3),l=sorted.slice(-3).reverse(),up=rows.filter(x=>x.d.change>0).length,down=rows.filter(x=>x.d.change<0).length,flat=rows.length-up-down;trackedEl.textContent=`${rows.length}/${MARKET_SYMBOLS.length}`;trackedSubEl.textContent=rows.length?`Updated ${new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})}`:'Waiting for live data';breadthEl.textContent=rows.length?`${up} ↑ · ${down} ↓`:'—';breadthSubEl.textContent=flat?`${flat} unchanged`:'No unchanged markets';if(g[0]){gainerEl.textContent=`${g[0].m.symbol} ${formatChange(g[0].d.change)}`;gainerSubEl.textContent=formatPrice(g[0].d.latest,g[0].m.symbol)}else{gainerEl.textContent='—';gainerSubEl.textContent='—'}if(l[0]){loserEl.textContent=`${l[0].m.symbol} ${formatChange(l[0].d.change)}`;loserSubEl.textContent=formatPrice(l[0].d.latest,l[0].m.symbol)}else{loserEl.textContent='—';loserSubEl.textContent='—'}const mover=(x,cls)=>`<div class="mover-row"><div class="mover-main"><strong>${x.m.symbol}</strong><small>${x.m.name}</small></div><div class="mover-price">${formatPrice(x.d.latest,x.m.symbol)}</div><div class="mover-change ${cls}">${formatChange(x.d.change)}</div><button class="mover-action" data-mover="${x.m.symbol}">View</button></div>`;gainersList.innerHTML=g.length?g.map(x=>mover(x,'up')).join(''):'<div class="state">No positive movers.</div>';losersList.innerHTML=l.length?l.map(x=>mover(x,'down')).join(''):'<div class="state">No negative movers.</div>';marketCount.textContent=`${document.querySelectorAll('#market-grid [data-symbol]').length} shown · ${rows.length} live`;}
+function render(){
+ const q=search.value.trim().toLowerCase(),cat=category.value,w=getWatch();
+ const items=MARKET_SYMBOLS.filter(x=>(cat==="All"||x.category===cat||(cat==="Favorites"&&w.has(x.symbol)))&&(!q||`${x.symbol} ${x.name}`.toLowerCase().includes(q)));
+ if(!items.length){grid.innerHTML='<div class="state">No markets match your filters.</div>';renderIntelligence();return}
+ grid.innerHTML=items.map(m=>{
+  const d=cache.get(m.symbol),fav=w.has(m.symbol),err=errors.get(m.symbol);
+  if(err&&!d)return `<article class="card market-error" data-symbol="${m.symbol}"><button class="star ${fav?'on':''}" data-star="${m.symbol}" aria-label="${fav?'Remove from':'Add to'} watchlist">★</button><div class="symbol">${m.symbol}</div><div class="name">${m.name}</div><div class="error-title">Market data unavailable</div><div class="error-copy">${escapeHtml(err.message||'Unable to load this market right now.')}</div><button class="retry-market" data-retry-market="${m.symbol}" type="button">Retry ${m.symbol}</button></article>`;
+  if(!d)return `<article class="card" data-symbol="${m.symbol}"><button class="star ${fav?'on':''}" data-star="${m.symbol}" aria-label="${fav?'Remove from':'Add to'} watchlist">★</button><div class="row"><div><div class="symbol">${m.symbol}</div><div class="name">${m.name}</div></div><div class="name">${m.category}</div></div><div class="price">Loading…</div><div class="name">Fetching live data</div><div class="market-card-meta"><span>High <strong>—</strong></span><span>Low <strong>—</strong></span></div></article>`;
+  const cls=d.change>=0?"up":"down",mini=candleSvg(d.values.slice(0,16).reverse()),high=Math.max(...d.values.map(v=>Number(v.high))),low=Math.min(...d.values.map(v=>Number(v.low)));
+  return `<article class="card" data-symbol="${m.symbol}" tabindex="0"><button class="star ${fav?'on':''}" data-star="${m.symbol}" aria-label="${fav?'Remove from':'Add to'} watchlist">★</button><div class="row"><div><div class="symbol">${m.symbol}</div><div class="name">${m.name}</div></div><div class="name">${m.category}</div></div><div class="price">${formatPrice(d.latest,m.symbol)}</div><div class="change ${cls}">${formatChange(d.change)}</div>${mini}<div class="market-card-meta"><span>High <strong>${formatPrice(high,m.symbol)}</strong></span><span>Low <strong>${formatPrice(low,m.symbol)}</strong></span><span>${marketAge(d)}</span></div></article>`;
+ }).join('');
+ renderIntelligence();
+}
+async function loadOne(symbol,force=false){try{const d=await getMarketData(symbol,{force});cache.set(symbol,d);errors.delete(symbol);return d}catch(e){errors.set(symbol,e);return null}}
+async function loadAll(force=true){
+ const hadData=cache.size>0;if(!hadData)skeletons();setStatus('', 'Updating…');grid.classList.add('market-refreshing');
+ const results=await Promise.all(MARKET_SYMBOLS.map(m=>loadOne(m.symbol,force)));lastUpdated=new Date();
+ const failed=results.filter(x=>!x).length,live=MARKET_SYMBOLS.length-failed;grid.classList.remove('market-refreshing');
+ if(live===MARKET_SYMBOLS.length)setStatus('live',`Live · ${lastUpdated.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})}`);else if(live>0)setStatus('partial',`${live}/${MARKET_SYMBOLS.length} live`);else setStatus('offline','Data unavailable');
+ render();
+ if(failed===MARKET_SYMBOLS.length){trackedEl.textContent='—';trackedSubEl.textContent='Market data unavailable';breadthEl.textContent='—';breadthSubEl.textContent='Retry individual markets above';}
+ if(!refreshTimer)refreshTimer=setInterval(()=>{if(document.visibilityState==='visible')loadAll(true)},30000);
+}
+async function retryMarket(symbol){const btn=document.querySelector(`[data-retry-market="${CSS.escape(symbol)}"]`);if(btn){btn.disabled=true;btn.textContent='Retrying…'}await loadOne(symbol,true);render();}
+function visibleValues(values,range){const n={"1W":7,"1M":30,"3M":90,"6M":180,"1Y":365}[range]||30;return values.slice(0,n).reverse();}
+function candleSvg(values){const W=900,H=350,pL=52,pR=18,pT=18,pB=32;const highs=values.map(v=>Number(v.high)),lows=values.map(v=>Number(v.low));let max=Math.max(...highs),min=Math.min(...lows);if(max===min){max+=1;min-=1}const plotW=W-pL-pR,plotH=H-pT-pB,step=plotW/Math.max(values.length,1),bodyW=Math.max(3,Math.min(12,step*.62));let s="";for(let i=0;i<5;i++){const y=pT+i*(plotH/4),val=max-(i/4)*(max-min);s+=`<line class="gridline" x1="${pL}" x2="${W-pR}" y1="${y}" y2="${y}"/><text class="axis" x="4" y="${y+3}">${val.toFixed(2)}</text>`}values.forEach((v,i)=>{const o=Number(v.open),c=Number(v.close),h=Number(v.high),l=Number(v.low),x=pL+i*step+step/2,py=n=>pT+(max-n)/(max-min)*plotH,top=py(Math.max(o,c)),bottom=py(Math.min(o,c)),bodyH=Math.max(2,bottom-top),up=c>=o,cls=up?"up":"down";s+=`<line class="wick ${cls}" x1="${x}" x2="${x}" y1="${py(h)}" y2="${py(l)}"/><rect class="body ${cls}" x="${x-bodyW/2}" y="${top}" width="${bodyW}" height="${bodyH}" fill="currentColor"/>`;if(i===0||i===values.length-1||i%Math.max(1,Math.floor(values.length/5))===0)s+=`<text class="axis" x="${x-20}" y="${H-8}">${escapeHtml(v.datetime.slice(5))}</text>`});return `<svg class="chart" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${s}</svg>`;}
+function openDetail(symbol,range=activeRange){const d=cache.get(symbol),m=MARKET_SYMBOLS.find(x=>x.symbol===symbol);if(!d)return;activeSymbol=symbol;activeRange=range;const cls=d.change>=0?"up":"down",values=visibleValues(d.values,range),high=Math.max(...values.map(v=>Number(v.high))),low=Math.min(...values.map(v=>Number(v.low))),w=getWatch();detail.innerHTML=`<div class="detail-head"><div><div class="symbol">${escapeHtml(m.name)} · ${escapeHtml(symbol)}</div><div class="name">${escapeHtml(d.meta.exchange||"")} ${escapeHtml(d.meta.type||"")}</div></div><div style="text-align:right"><div class="detail-price">${formatPrice(d.latest,symbol)}</div><div class="change ${cls}">${formatChange(d.change)}</div></div></div><div class="detail-tools"><div class="timeframes">${["1W","1M","3M","6M","1Y"].map(x=>`<button class="tf ${x===range?'active':''}" data-range="${x}">${x}</button>`).join("")}</div><button class="action" id="detailWatch">${w.has(symbol)?"★ In watchlist":"☆ Add to watchlist"}</button></div><div class="chart-wrap">${candleSvg(values)}</div><div class="meta"><span>High: ${formatPrice(high,symbol)}</span><span>Low: ${formatPrice(low,symbol)}</span><span>Latest: ${escapeHtml(d.values[0]?.datetime||"—")}</span><span>${values.length} daily candles</span></div>`;modal.classList.add("show");detail.querySelectorAll("[data-range]").forEach(b=>b.addEventListener("click",()=>openDetail(symbol,b.dataset.range)));detail.querySelector("#detailWatch").addEventListener("click",()=>{const s=getWatch();s.has(symbol)?s.delete(symbol):s.add(symbol);saveWatch(s);openDetail(symbol,range);render();});}
+document.querySelector('.movers').addEventListener('click',e=>{const b=e.target.closest('[data-mover]');if(b)openDetail(b.dataset.mover)});
+grid.addEventListener("click",e=>{const retry=e.target.closest("[data-retry-market]");if(retry){e.stopPropagation();retryMarket(retry.dataset.retryMarket);return}const star=e.target.closest("[data-star]");if(star){e.stopPropagation();const s=getWatch(),sym=star.dataset.star;s.has(sym)?s.delete(sym):s.add(sym);saveWatch(s);render();return}const card=e.target.closest("[data-symbol]");if(card&&!card.classList.contains("market-error"))openDetail(card.dataset.symbol)});grid.addEventListener("keydown",e=>{if(e.key==="Enter"){const card=e.target.closest("[data-symbol]");if(card)openDetail(card.dataset.symbol)}});search.addEventListener("input",render);category.addEventListener("change",render);document.getElementById("refresh").addEventListener("click",()=>loadAll(true));document.addEventListener("click",e=>{if(e.target.id==="retryAll")loadAll();});document.getElementById("close").addEventListener("click",()=>modal.classList.remove("show"));modal.addEventListener("click",e=>{if(e.target===modal)modal.classList.remove("show")});document.addEventListener("keydown",e=>{if(e.key==="Escape")modal.classList.remove("show")});loadAll();
+</script>
+<script src="assets/phase51-sidebar-fix.js"></script><script src="assets/phase52-ui.js"></script>
+  <script src="assets/phase60-platform-quality.js" defer></script>
+  <script src="assets/phase61-conversion.js" defer></script>
+  <script src="assets/phase62-production-audit.js" defer></script>
+  <script src="assets/phase63-security-hardening.js" defer></script>
+  <script src="assets/phase64-journey-validation.js" defer></script>
+<script src="assets/navigation-once.js" defer></script></body></html>

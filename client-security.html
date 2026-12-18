@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ava_ai powered automated Trade — Security Center</title>
+<style>
+:root{--bg:#07111f;--panel:#0d1b2d;--line:#1d334c;--text:#eef5ff;--muted:#91a4b8;--blue:#42adff;--green:#31d39a;--red:#ff6b7a}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#06101d,#091727 45%,#07111f);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif}a{text-decoration:none;color:inherit}
+.wrap{max-width:1080px;margin:auto;padding:24px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:22px}.brand{font-weight:900;font-size:20px}.back{border:1px solid var(--line);background:#0b1929;padding:10px 14px;border-radius:10px;color:#cfe0f2}.hero{padding:24px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(135deg,#0d1d31,#0b1726);margin-bottom:16px}.kicker{font-size:11px;color:var(--blue);font-weight:900;text-transform:uppercase;letter-spacing:.12em}.hero h1{margin:6px 0 7px;font-size:30px}.sub{color:var(--muted);line-height:1.55;font-size:13px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.card{background:rgba(13,27,45,.95);border:1px solid var(--line);border-radius:16px;padding:18px}.card h2{font-size:17px;margin:0 0 5px}.row{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.07)}.row:last-child{border-bottom:0}.label{font-weight:800;font-size:13px}.help{font-size:11px;color:var(--muted);margin-top:3px}.value{text-align:right;font-size:12px;color:#d8e6f4;word-break:break-word}.btn{border:1px solid var(--line);background:#12243a;color:#fff;border-radius:10px;padding:10px 13px;font-weight:800;cursor:pointer}.btn.primary{background:#1679c4;border-color:#2798ee}.btn.danger{background:#4b1822;border-color:#7a2b38}.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:13px}.notice{display:none;margin:12px 0;padding:11px 13px;border-radius:10px;font-size:12px}.notice.show{display:block}.notice.ok{background:rgba(49,211,154,.09);border:1px solid rgba(49,211,154,.25);color:#8ff0ca}.notice.err{background:rgba(255,107,122,.09);border:1px solid rgba(255,107,122,.25);color:#ffadb7}.field{width:100%;background:#091626;border:1px solid var(--line);color:#fff;border-radius:9px;padding:10px;margin-top:6px}.event{padding:12px 0;border-bottom:1px solid rgba(255,255,255,.07)}.event:last-child{border-bottom:0}.event-top{display:flex;justify-content:space-between;gap:12px}.event-type{font-weight:850;font-size:12px}.event-time{font-size:10px;color:var(--muted)}.event-meta{font-size:11px;color:#aabbd0;margin-top:4px;white-space:pre-wrap}.full{grid-column:1/-1}.status{display:inline-flex;padding:5px 8px;border-radius:999px;background:rgba(49,211,154,.1);color:#76e8bd;font-size:10px;font-weight:900}
+@media(max-width:760px){.wrap{padding:15px}.grid{grid-template-columns:1fr}.full{grid-column:auto}.hero h1{font-size:25px}.top{align-items:flex-start}}
+</style>
+  <link rel="stylesheet" href="assets/phase50-safe-ui.css">
+  <link rel="stylesheet" href="assets/phase51-sidebar-fix.css">
+  <link rel="stylesheet" href="assets/phase52-ui-polish.css">
+  <link rel="stylesheet" href="assets/mobile-complete.css">
+  <link rel="stylesheet" href="assets/phase60-platform-quality.css">
+  <link rel="stylesheet" href="assets/phase61-conversion.css">
+  <link rel="stylesheet" href="assets/phase62-production-audit.css">
+  <link rel="stylesheet" href="assets/phase63-security-hardening.css">
+  <link rel="stylesheet" href="assets/phase64-journey-validation.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><div class="brand">Ava_ai powered automated Trade</div><a class="back" href="dashboard.html#settings">← Back to Account</a></div>
+  <section class="hero"><div class="kicker">Account protection</div><h1>Security & Session Center</h1><div class="sub">Review your account security, change your password, and control your active authentication sessions.</div></section>
+  <div id="notice" class="notice"></div>
+  <div id="gate" class="hero"><strong>Verifying your secure session.</strong><div class="sub">Please wait while Ava_ai powered automated Trade verifies your account.</div></div>
+  <main id="app" style="display:none">
+    <div class="grid">
+      <section class="card">
+        <h2>Current account</h2><div class="sub">Your authenticated Ava_ai powered automated Trade account.</div>
+        <div class="row"><div><div class="label">Email</div><div class="help">Primary login identity</div></div><div class="value" id="email">—</div></div>
+        <div class="row"><div><div class="label">Account created</div></div><div class="value" id="created">—</div></div>
+        <div class="row"><div><div class="label">Last sign-in</div></div><div class="value" id="lastSignIn">—</div></div>
+        <div class="row"><div><div class="label">Session status</div></div><div class="status">Authenticated</div></div>
+      </section>
+      <section class="card">
+        <h2>Session controls</h2><div class="sub">Use global sign-out if you suspect another device is signed in.</div>
+        <div class="actions"><button class="btn primary" id="refreshBtn">Refresh security</button><button class="btn danger" id="globalSignOutBtn">Sign out all sessions</button></div>
+        <div class="help" style="margin-top:12px">Global sign-out invalidates the account's active sessions. You will need to sign in again.</div>
+      </section>
+      <section class="card">
+        <h2>Change password</h2><div class="sub">Update your Supabase Auth password. You may be asked to re-authenticate.</div>
+        <label class="help" for="password">New password</label><input id="password" class="field" type="password" minlength="8" autocomplete="new-password" placeholder="At least 8 characters">
+        <div class="actions"><button class="btn primary" id="changePasswordBtn">Update password</button></div>
+      </section>
+      <section class="card">
+        <h2>Security guidance</h2>
+        <div class="row"><div><div class="label">Use a unique password</div><div class="help">Do not reuse your Ava_ai powered automated Trade password elsewhere.</div></div><span>✓</span></div>
+        <div class="row"><div><div class="label">Protect your email</div><div class="help">Your email account is part of your login security.</div></div><span>✓</span></div>
+        <div class="row"><div><div class="label">Review activity</div><div class="help">Investigate unfamiliar security events promptly.</div></div><span>✓</span></div>
+      </section>
+      <section class="card full"><h2>Recent security activity</h2><div class="sub">Security events associated with this account.</div><div id="events" style="margin-top:8px"><div class="sub">Loading…</div></div></section>
+    </div>
+  </main>
+</div>
+<script type="module">
+import {supabase} from './assets/js/supabase-client.js';
+const gate=document.getElementById('gate'),app=document.getElementById('app'),notice=document.getElementById('notice');
+const show=(msg,ok=false)=>{notice.textContent=msg;notice.className='notice show '+(ok?'ok':'err')};
+const fmt=v=>v?new Date(v).toLocaleString(): '—';
+async function record(type,metadata={}){try{await supabase.rpc('client_record_security_event',{p_event_type:type,p_metadata:metadata});}catch(e){console.warn('security event',e)}}
+function renderEvents(events){const el=document.getElementById('events');if(!events?.length){el.innerHTML='<div class="sub">No security events recorded yet.</div>';return}el.innerHTML=events.map(e=>`<div class="event"><div class="event-top"><div class="event-type">${escapeHtml(e.event_type||'Security event')}</div><div class="event-time">${fmt(e.created_at)}</div></div><div class="event-meta">${escapeHtml(JSON.stringify(e.metadata||{},null,2))}</div></div>`).join('')}
+function escapeHtml(s){return String(s).replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]))}
+async function load(){
+  const {data:sessionData,error:sessionError}=await supabase.auth.getSession();
+  if(sessionError||!sessionData.session){location.href='login.html';return}
+  gate.style.display='none';app.style.display='block';
+  const {data,error}=await supabase.rpc('client_get_security_center');
+  if(error){show(error.message);return}
+  const a=data?.account||{};document.getElementById('email').textContent=a.email||'—';document.getElementById('created').textContent=fmt(a.created_at);document.getElementById('lastSignIn').textContent=fmt(a.last_sign_in_at);renderEvents(data?.events||[]);
+  await record('security_center_view',{page:'client-security'});
+  const again=await supabase.rpc('client_get_security_center');if(!again.error)renderEvents(again.data?.events||[]);
+}
+document.getElementById('refreshBtn').onclick=load;
+document.getElementById('changePasswordBtn').onclick=async()=>{const p=document.getElementById('password').value.trim();if(p.length<8){show('Password must be at least 8 characters.');return}const {error}=await supabase.auth.updateUser({password:p});if(error){show(error.message);return}document.getElementById('password').value='';await record('password_changed',{method:'client_security_center'});show('Password updated successfully.',true);await load()};
+document.getElementById('globalSignOutBtn').onclick=async()=>{if(!confirm('Sign out of all active sessions? You will need to sign in again.'))return;await record('global_sign_out_requested',{page:'client-security'});const {error}=await supabase.auth.signOut({scope:'global'});if(error){show(error.message);return}location.href='login.html'};
+load();
+</script>
+<script src="assets/phase51-sidebar-fix.js"></script><script src="assets/phase52-ui.js"></script>
+  <script src="assets/phase60-platform-quality.js" defer></script>
+  <script src="assets/phase61-conversion.js" defer></script>
+  <script src="assets/phase62-production-audit.js" defer></script>
+  <script src="assets/phase63-security-hardening.js" defer></script>
+  <script src="assets/phase64-journey-validation.js" defer></script>
+<script src="assets/navigation-once.js" defer></script></body></html>

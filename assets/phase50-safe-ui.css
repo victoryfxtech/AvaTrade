@@ -1,0 +1,57 @@
+/* Ava_ai powered automated Trade Phase 50 — Dark theme restoration
+   Restores the original Ava_ai powered automated Trade dark visual system while preserving Phase 50 layout/UI improvements. */
+:root{
+  --st50-bg:#07111f;--st50-surface:#0d1b2d;--st50-border:#203650;
+  --st50-text:#edf5ff;--st50-muted:#8ea3bb;--st50-accent:#5b8cff;
+  --st50-shadow:0 12px 30px rgba(0,0,0,.22);--st50-radius:16px;
+}
+html,body{background:var(--st50-bg);color:var(--st50-text)}
+body{color:var(--st50-text)}
+button,input,select,textarea{font:inherit}
+.app{min-height:100vh;background:var(--st50-bg)}
+.top{position:sticky;top:0;z-index:40;min-height:64px;background:#091626;
+  border-bottom:1px solid var(--st50-border);backdrop-filter:blur(14px);box-shadow:0 3px 16px rgba(0,0,0,.18)}
+.top .logo{font-weight:800;letter-spacing:-.02em}.top-right{gap:10px}
+/* Only style .layout as a padded shell when the Phase 51 fixed sidebar is
+   NOT active. With st51-integrated, phase51-sidebar-fix.css owns layout. */
+html:not(.st51-integrated) .layout{max-width:1440px;margin:0 auto;padding:22px 24px 34px}
+html:not(.st51-integrated) aside{border:1px solid var(--st50-border)!important;border-radius:18px!important;
+  background:#091626!important;box-shadow:var(--st50-shadow)}
+main{min-width:0}
+.hero{border:1px solid var(--st50-border);border-radius:20px;
+  background:linear-gradient(135deg,#10243a 0%,#0b192a 100%);box-shadow:var(--st50-shadow)}
+.card{border:1px solid var(--st50-border)!important;border-radius:var(--st50-radius)!important;
+  background:var(--st50-surface)!important;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.card:hover{box-shadow:0 14px 34px rgba(0,0,0,.25)}
+.chart-card{overflow:hidden}.order-card{background:var(--st50-surface)!important}
+.notice{border-radius:12px}.btn{border-radius:11px!important}
+.btn.primary{box-shadow:0 7px 16px rgba(37,214,149,.12)}
+.input-wrap input,.input-wrap select,.field input,.field select,.field textarea,.search input{
+  border:1px solid var(--st50-border)!important;border-radius:10px!important;background:#091626!important;color:#edf5ff!important}
+.dashboard22{gap:18px}
+.dashboard22-card{border:1px solid var(--st50-border)!important;border-radius:16px!important;
+  background:linear-gradient(145deg,#10243a,#0b192a)!important;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.dashboard22-card:hover{transform:translateY(-1px);box-shadow:0 14px 30px rgba(0,0,0,.25)}
+.dashboard22-value{letter-spacing:-.035em}.metric,.metric22{border-color:var(--st50-border)!important}
+.mobile-nav,.mobile-bottom-nav{background:rgba(9,22,38,.98)!important;
+  border-color:var(--st50-border)!important;box-shadow:0 -8px 24px rgba(0,0,0,.28)!important}
+.wrap{max-width:1180px;margin:0 auto;padding:22px 20px 40px}
+.site-footer{border-top:1px solid var(--st50-border);background:transparent;color:var(--st50-muted)}
+.chat{border:1px solid var(--st50-border);border-radius:18px;background:var(--st50-surface);
+  box-shadow:var(--st50-shadow);overflow:hidden}
+.chat .head{background:#0d1b2d;border-bottom:1px solid var(--st50-border)}
+.messages{background:#091626}.composer{border-top:1px solid var(--st50-border);background:#0d1b2d}
+.composer-box{border:1px solid var(--st50-border)!important;border-radius:13px!important;background:#091626!important;color:#edf5ff!important}
+.welcome-card{border:1px solid var(--st50-border);border-radius:16px;box-shadow:var(--st50-shadow);background:#0d1b2d}
+.mover-panel,.intel-card,.market-section-head,.detail-head{border-color:var(--st50-border)!important}
+.mover-panel,.intel-card{background:#0d1b2d!important;border-radius:14px!important}
+.market-intel{gap:12px}.chart-wrap,.chart{border-radius:14px;overflow:hidden}
+.controls,.timeframes{gap:8px}.tf,.filter{border-radius:9px!important}
+.tf.active,.filter.active{box-shadow:0 4px 12px rgba(91,140,255,.16)}
+.row,.field,.event,.request{border-color:var(--st50-border)!important}
+.status,.badge{border-radius:999px!important}
+@media (max-width:900px){html:not(.st51-integrated) .layout{padding:14px 14px 88px}.wrap{padding:14px 14px 88px}
+  .hero{border-radius:16px}.card{border-radius:14px!important}.top{min-height:58px}}
+@media (max-width:640px){html:not(.st51-integrated) .layout{padding-left:10px;padding-right:10px}.wrap{padding-left:10px;padding-right:10px}
+  .dashboard22-grid{grid-template-columns:1fr!important}.dashboard22-card{min-width:0}
+  .card{box-shadow:0 5px 16px rgba(0,0,0,.18)}}

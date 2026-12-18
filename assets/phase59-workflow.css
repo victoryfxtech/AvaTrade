@@ -1,0 +1,11 @@
+/* Phase 59 — client workflow and usability refinement; UI-only. */
+.workflow-toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px}
+.workflow-search{flex:1;min-width:180px;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:#091626;color:#fff;outline:none}
+.workflow-search:focus,.workflow-select:focus,.filter-btn:focus,.icon-btn:focus,.btn:focus{outline:2px solid rgba(66,173,255,.45);outline-offset:2px}
+.workflow-select{padding:10px 11px;border:1px solid var(--line);border-radius:9px;background:#0b192a;color:#dce9f7;min-width:145px}
+.workflow-count{font-size:11px;color:var(--muted);margin-left:auto;white-space:nowrap}
+.watch-item{transition:transform .16s ease,border-color .16s ease,background .16s ease}.watch-item:hover{transform:translateY(-1px);border-color:#28516f;background:#0d1d30}
+.watch-price{font-weight:800;margin-top:4px}.watch-price.up{color:var(--green)}.watch-price.down{color:var(--red)}.watch-price small{font-weight:600;color:var(--muted);margin-left:5px}
+.workflow-empty{padding:22px 10px;text-align:center;border:1px dashed var(--line);border-radius:12px;color:var(--muted)}
+.nav-current{position:relative}.nav-current::after{content:'';position:absolute;right:10px;top:50%;width:5px;height:5px;border-radius:50%;background:var(--green);transform:translateY(-50%)}
+@media(max-width:620px){.workflow-toolbar{display:grid;grid-template-columns:1fr 1fr}.workflow-search{grid-column:1/-1;width:100%;min-width:0}.workflow-select{width:100%;min-width:0}.workflow-count{margin:0;align-self:center}.watch-price{font-size:13px}}

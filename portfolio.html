@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Portfolio — Ava_ai powered automated Trade</title>
+<link rel="stylesheet" href="assets/phase74-client-pages.css">
+<style>
+.portfolio-face{display:block}
+.portfolio-summary{margin-bottom:16px}
+.portfolio-total{font-size:clamp(34px,6vw,52px);font-weight:800;letter-spacing:-.04em;margin:8px 0}
+.portfolio-summary .asset-meta{grid-template-columns:repeat(2,minmax(0,1fr))}
+.asset-list{display:grid;gap:12px}
+.asset-card{border:1px solid rgba(120,170,210,.16);background:rgba(7,23,39,.72);border-radius:16px;padding:16px}
+.asset-head{display:flex;justify-content:space-between;gap:16px;align-items:center}
+.asset-identity{display:flex;align-items:center;gap:12px;min-width:0}
+.asset-name{font-weight:800;font-size:18px}
+.asset-value{font-weight:800;font-size:18px;white-space:nowrap}
+.asset-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.asset-meta div{padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.025);border:1px solid rgba(120,170,210,.10)}
+.asset-meta small{display:block;color:#91a5b9;font-size:11px;margin-bottom:4px}
+.asset-meta strong{font-size:13px}
+.asset-coin{--coin:#8fa4b8;width:48px;height:48px;flex:0 0 48px;border-radius:50%;display:grid;place-items:center;position:relative;font-weight:900;font-size:16px;letter-spacing:-.04em;color:#fff;background:radial-gradient(circle at 34% 28%,#fff 0 7%,var(--coin) 24%,#334a5d 72%,#162735 100%);border:2px solid rgba(255,255,255,.28);box-shadow:inset -5px -6px 9px rgba(0,0,0,.42),inset 4px 4px 8px rgba(255,255,255,.28),0 4px 10px rgba(0,0,0,.28);transform:perspective(90px) rotateX(5deg)}
+.asset-coin:after{content:"";position:absolute;inset:5px;border:1px solid rgba(255,255,255,.22);border-radius:50%}
+.asset-coin[data-asset="BTC"]{--coin:#f7931a}
+.asset-coin[data-asset="ETH"]{--coin:#627eea}
+.asset-coin[data-asset="SOL"]{--coin:#14b8a6}
+.asset-coin[data-asset="USDT"]{--coin:#26a17b}
+.asset-coin[data-asset="USDC"]{--coin:#2775ca}
+@media(max-width:700px){
+ .portfolio-summary .asset-meta{grid-template-columns:1fr 1fr}
+ .asset-meta{grid-template-columns:1fr 1fr}
+ .asset-card{padding:14px}
+ .asset-value{font-size:16px}
+ .asset-coin{width:44px;height:44px;flex-basis:44px;font-size:14px}
+}
+</style>
+</head>
+<body class="st74">
+<div class="wrap">
+<header class="top"><a class="brand" href="dashboard.html">Ava_ai powered automated Trade</a><nav><a href="dashboard.html">Dashboard</a><a class="active" href="portfolio.html">Portfolio</a><a href="settings.html">Settings</a></nav></header>
+<section class="hero"><div class="kicker">AI trade workspace</div><h1>Portfolio</h1><div class="sub">Track total assets in USD and crypto availability with current USD rates.</div></section>
+<div id="message" class="message" aria-live="polite">Loading live portfolio balances…</div>
+<main class="grid portfolio-face" id="portfolio-face" aria-label="Client portfolio">
+<section class="card wide portfolio-summary"><h2>Total Assets (USD)</h2><div id="total-assets-usd" class="portfolio-total">—</div><div class="asset-meta" style="margin-top:12px">
+<div><small>Crypto Assets</small><strong id="asset-count">—</strong></div>
+</div><small>Portfolio value is calculated from the authenticated client wallet balances and current USD market rates.</small></section>
+<section class="card wide"><h2>Crypto Assets</h2><div id="assets" class="asset-list">Loading assets…</div></section>
+</main>
+</div>
+<script type="module">
+import {supabase,getStableSession} from './assets/js/supabase-client.js';
+import {getMarketData} from './assets/js/market-data.js';
+
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>Number.isFinite(n)?new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:2}).format(n):'—';
+const qty=n=>Number.isFinite(n)?new Intl.NumberFormat('en-US',{maximumFractionDigits:8}).format(n):'—';
+const symbols={BTC:'BTC/USD',ETH:'ETH/USD',SOL:'SOL/USD',USDT:'USDT/USD',USDC:'USDC/USD'};
+let loading=false;
+let disposed=false;
+
+function coinLabel(asset){
+ const labels={BTC:'₿',ETH:'◆',SOL:'S',USDT:'₮',USDC:'$',};
+ return labels[asset]||asset.slice(0,2);
+}
+
+async function load(){
+ if(loading||disposed)return;
+ loading=true;
+ try{
+  const session=await getStableSession();
+  if(!session){location.href='login.html';return;}
+  const walletResult=await Promise.race([
+   supabase.rpc('client_list_live_wallets'),
+   new Promise((_,reject)=>setTimeout(()=>reject(new Error('Wallet request timed out')),12000))
+  ]);
+  const {data,error}=walletResult;
+  if(error)throw error;
+  const ws=Array.isArray(data)?data:[];
+  const assets=[...new Set(ws.map(x=>String(x.asset||'').toUpperCase()).filter(Boolean))];
+  const quotes={USDT:1};
+  await Promise.all(assets.filter(a=>a!=='USDT'&&symbols[a]).map(async a=>{
+   try{
+    const q=await getMarketData(symbols[a],{force:true,timeoutMs:9000});
+    const price=Number(q?.latest);
+    if(Number.isFinite(price)&&price>0)quotes[a]=price;
+   }catch(e){console.warn('Portfolio quote unavailable',a,e);}
+  }));
+
+  let total=0,quoted=0;
+  const valued=ws.map(x=>{
+   const a=String(x.asset||'').toUpperCase();
+   const balance=Number(x.balance||0);
+   const rate=quotes[a];
+   const value=Number.isFinite(rate)?balance*rate:null;
+   if(Number.isFinite(value)){total+=value;quoted++;}
+   return {a,balance,rate,value};
+  });
+
+  $('total-assets-usd').textContent=money(total);
+  $('asset-count').textContent=String(valued.length);
+  $('message').textContent=quoted<valued.length
+    ?'Portfolio loaded. Some crypto rates are temporarily unavailable.'
+    :'Portfolio loaded with current wallet balances and USD market rates.';
+
+  $('assets').innerHTML=valued.length
+   ?valued.map(x=>`<article class="asset-card">
+      <div class="asset-head">
+       <div class="asset-identity">
+        <div class="asset-coin" data-asset="${esc(x.a)}" aria-hidden="true">${esc(coinLabel(x.a))}</div>
+        <div><div class="asset-name">${esc(x.a)}</div><small>Wallet balance</small></div>
+       </div>
+       <div class="asset-value">${Number.isFinite(x.value)?money(x.value):'Quote unavailable'}</div>
+      </div>
+      <div class="asset-meta">
+       <div><small>Balance</small><strong>${qty(x.balance)} ${esc(x.a)}</strong></div>
+       <div><small>USD rate</small><strong>${Number.isFinite(x.rate)?money(x.rate):'Unavailable'}</strong></div>
+      </div>
+     </article>`).join('')
+   :'<div class="note">No verified crypto assets yet. Total Assets is $0.00 until a wallet balance exists.</div>';
+ }catch(error){
+  console.error('Portfolio load error',error);
+  $('message').textContent='Portfolio data is taking longer than expected. Tap Portfolio again or retry shortly.';
+  $('total-assets-usd').textContent='—';
+  $('asset-count').textContent='—';
+  $('assets').innerHTML='<div class="note">Please refresh and try again.</div>';
+ }finally{loading=false;}
+}
+
+load();
+const timer=setInterval(load,20000);
+let focusRetry;
+window.addEventListener('focus',()=>{clearTimeout(focusRetry);focusRetry=setTimeout(load,250);});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){clearTimeout(focusRetry);focusRetry=setTimeout(load,250);}});
+window.addEventListener('pagehide',()=>{disposed=true;clearInterval(timer);},{once:true});
+</script>
+<script src="assets/navigation-once.js" defer></script><nav class="ava-fixed-bottom-nav" aria-label="Primary navigation">
+<a href="dashboard.html" data-ava-page="dashboard"><span aria-hidden="true">⌂</span><b>Dashboard</b></a>
+<a href="markets.html" data-ava-page="markets"><span aria-hidden="true">◈</span><b>Markets</b></a>
+<a href="portfolio.html" data-ava-page="portfolio"><span aria-hidden="true">▣</span><b>Portfolio</b></a>
+<a href="orders.html" data-ava-page="orders"><span aria-hidden="true">≡</span><b>Orders</b></a>
+<a href="deposit.html" data-ava-page="deposit"><span aria-hidden="true">₿</span><b>Deposit</b></a>
+</nav>
+<style id="ava-fixed-bottom-nav-style">
+.ava-fixed-bottom-nav{position:fixed!important;left:0;right:0;bottom:0;z-index:2147483000;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;padding:7px 5px calc(7px + env(safe-area-inset-bottom));background:rgba(6,16,28,.98);border-top:1px solid #24415a;box-shadow:0 -8px 28px rgba(0,0,0,.28);backdrop-filter:blur(14px)}
+.ava-fixed-bottom-nav a{box-sizing:border-box;min-width:0;min-height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#8da2b8;text-decoration:none;border-radius:12px;font-size:clamp(9px,1.5vw,12px);line-height:1.15;white-space:nowrap;overflow:hidden}
+.ava-fixed-bottom-nav a span{font-size:clamp(17px,2.2vw,23px);line-height:1}
+.ava-fixed-bottom-nav a b{font-weight:750;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.ava-fixed-bottom-nav a.active{background:#12304a;color:#fff}.ava-fixed-bottom-nav a.active span{color:#25d695}
+body{padding-bottom:calc(84px + env(safe-area-inset-bottom))!important}
+@media(min-width:701px){.ava-fixed-bottom-nav{padding-left:max(12px,calc((100vw - 1000px)/2));padding-right:max(12px,calc((100vw - 1000px)/2))}.ava-fixed-bottom-nav a{min-height:60px}}
+</style>
+<script>
+(function(){
+ const file=(location.pathname.split('/').pop()||'dashboard.html').toLowerCase();
+ const current=file.replace(/\.html$/,'');
+ document.querySelectorAll('.ava-fixed-bottom-nav a').forEach(a=>{
+   const active=a.dataset.avaPage===current;
+   a.classList.toggle('active',active);
+   if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+ });
+})();
+</script>
+</body></html>

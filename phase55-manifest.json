@@ -1,0 +1,17 @@
+{
+  "phase": 55,
+  "name": "Market Terminal & Live-Data UX",
+  "backend_changed": false,
+  "supabase_changed": false,
+  "auth_changed": false,
+  "trading_logic_changed": false,
+  "features": [
+    "live-partial-offline status",
+    "per-market retry",
+    "market request timeout",
+    "30-second visible-tab refresh",
+    "last-updated metadata",
+    "mobile market detail preservation",
+    "dashboard quote status"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "addition": "Public broker site pages",
+  "base": "Phase 51 (Client Sidebar Fix) on top of Phase 50",
+  "new_pages": [
+    "about.html",
+    "platforms.html",
+    "trading-accounts.html",
+    "pricing.html",
+    "education.html"
+  ],
+  "note": "Completes the 'Public' tier from the original Phase 43 roadmap (Home, Markets, Platforms, Trading Accounts, Pricing & Fees, Education, About, Support, Login, Register), which was planned but never delivered in any prior phase.",
+  "styling": "Self-contained, uses new .p-prefixed classes to avoid collision with assets/phase50-safe-ui.css and assets/phase51-sidebar-fix.css, neither of which is loaded on these pages.",
+  "backend_changed": false,
+  "supabase_logic_changed": false,
+  "client_portal_or_admin_touched": false,
+  "index_html_change": "Homepage nav expanded to link to the 5 new pages plus existing Markets/Support/Login. No other change to index.html."
+}

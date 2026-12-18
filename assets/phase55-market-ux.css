@@ -1,0 +1,17 @@
+/* Ava_ai powered automated Trade Phase 55 — Market Terminal & Live-Data UX
+   Presentation/resilience only. No backend, Supabase, RLS, RPC or trading-rule changes. */
+.market-data-strip{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:10px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:rgba(9,22,38,.72);font-size:11px;color:var(--muted)}
+.market-data-state{display:inline-flex;align-items:center;gap:7px;font-weight:800}
+.market-data-dot{width:7px;height:7px;border-radius:50%;background:#6b7d91;box-shadow:0 0 0 4px rgba(107,125,145,.08)}
+.market-data-state.live{color:var(--green)}.market-data-state.live .market-data-dot{background:var(--green);box-shadow:0 0 0 4px rgba(37,214,149,.08)}
+.market-data-state.partial{color:#f4c95d}.market-data-state.partial .market-data-dot{background:#f4c95d;box-shadow:0 0 0 4px rgba(244,201,93,.08)}
+.market-data-state.offline{color:var(--red)}.market-data-state.offline .market-data-dot{background:var(--red);box-shadow:0 0 0 4px rgba(255,100,124,.08)}
+.market-card-meta{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:9px;font-size:10px;color:var(--muted)}
+.market-card-meta strong{color:var(--text)}
+.market-error{padding:16px!important;cursor:default!important;border-color:rgba(255,100,124,.25)!important}
+.market-error .error-title{font-weight:800;color:#fff}.market-error .error-copy{font-size:11px;color:var(--muted);margin-top:5px;line-height:1.45}
+.market-error .retry-market{margin-top:10px;border:1px solid var(--line);background:#10243a;color:#fff;border-radius:8px;padding:8px 10px;cursor:pointer;font-weight:700}
+.market-refreshing{opacity:.72;pointer-events:none}.refresh-indicator{font-size:10px;color:var(--muted)}
+.detail-data-note{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;font-size:11px;color:var(--muted)}
+.detail-data-note span{padding:5px 8px;border:1px solid var(--line);border-radius:7px;background:#091626}
+@media(max-width:600px){.market-data-strip{align-items:flex-start}.market-card-meta{font-size:10px}.detail-data-note{display:grid;grid-template-columns:1fr 1fr}.detail-data-note span{min-width:0}.refresh-indicator{width:100%}}

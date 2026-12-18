@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#07111f">
+<meta name="description" content="Ava_ai powered automated Trade Support Administration">
+<title>Ava_ai powered automated Trade — Support Admin</title>
+<style>
+:root{--bg:#050a12;--surface:#0a1422;--surface2:#0d1929;--surface3:#101f31;--line:#1b3047;--line2:#29445f;--text:#f4f7fb;--muted:#879bb0;--soft:#b9c8d8;--green:#26d79a;--green2:#18b982;--blue:#42adff;--red:#ff667d;--amber:#f3c95f;--shadow:0 18px 60px rgba(0,0,0,.24)}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:radial-gradient(900px 500px at 85% -15%,rgba(66,173,255,.11),transparent 60%),radial-gradient(700px 400px at -10% 30%,rgba(38,215,154,.045),transparent 60%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}.app{min-height:100vh}.top{height:74px;display:flex;align-items:center;justify-content:space-between;padding:0 28px;border-bottom:1px solid rgba(27,48,71,.85);background:rgba(5,11,20,.86);backdrop-filter:blur(18px);position:sticky;top:0;z-index:50}.brand{display:flex;align-items:center;gap:12px}.brand-mark{width:38px;height:38px;border:1px solid var(--line2);border-radius:11px;display:grid;place-items:center;background:linear-gradient(145deg,#10263b,#0a1523);box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}.brand-mark span{font-size:17px;font-weight:900;color:var(--green)}.brand-title{font-size:16px;font-weight:850;letter-spacing:-.3px}.brand-sub{font-size:11px;color:var(--muted);margin-top:2px}.top-right{display:flex;align-items:center;gap:9px}.admin-pill{display:flex;align-items:center;gap:8px;padding:8px 11px;border:1px solid var(--line);border-radius:10px;background:#0a1726;color:var(--soft);font-size:12px}.dot,.live-dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(38,215,154,.07)}.btn{border:1px solid transparent;border-radius:9px;padding:9px 13px;font-weight:750;font-size:12px;transition:background .16s ease,border-color .16s ease,transform .16s ease,opacity .16s ease}.btn:hover:not(:disabled){transform:translateY(-1px)}.btn:disabled{opacity:.48;cursor:not-allowed}.secondary{background:#102238;color:#eaf2f9;border-color:var(--line2)}.secondary:hover:not(:disabled){background:#15304b}.danger{background:#35151e;color:#ffdbe1;border-color:#5e2633}.danger:hover:not(:disabled){background:#4a1a27}.primary{background:var(--green);color:#03150e;box-shadow:0 7px 20px rgba(38,215,154,.12)}.primary:hover:not(:disabled){background:var(--green2)}
+.wrap{width:min(1480px,calc(100vw - 40px));margin:22px auto 26px}.access{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 15px;border:1px solid var(--line);background:linear-gradient(90deg,rgba(10,23,38,.98),rgba(9,20,34,.92));border-radius:12px;margin-bottom:15px;color:var(--muted);font-size:12px}.access strong{color:var(--soft)}.access-right{display:flex;align-items:center;gap:8px;white-space:nowrap}.hero{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin:0 2px 15px}.eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:1.1px;color:var(--green);font-weight:850}.hero h1{font-size:25px;letter-spacing:-.8px;margin:5px 0 4px}.hero p{margin:0;color:var(--muted);font-size:12px}.hero-actions{display:flex;gap:8px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}.stat{position:relative;overflow:hidden;background:linear-gradient(145deg,rgba(13,28,45,.98),rgba(8,18,30,.98));border:1px solid var(--line);border-radius:14px;padding:16px 17px;box-shadow:0 10px 30px rgba(0,0,0,.12)}.stat:after{content:"";position:absolute;right:-25px;top:-35px;width:110px;height:110px;border-radius:50%;background:rgba(66,173,255,.045)}.stat-label{font-size:10px;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);font-weight:800}.stat-row{display:flex;align-items:end;justify-content:space-between;gap:10px}.stat-value{font-size:25px;font-weight:850;margin-top:5px;letter-spacing:-.6px}.stat-note{font-size:10px;color:#71869b;margin-top:4px}.stat-icon{width:32px;height:32px;border-radius:9px;border:1px solid var(--line);display:grid;place-items:center;background:#0b1b2d;color:var(--blue);font-weight:900}.toolbar{display:flex;align-items:center;gap:9px;margin-bottom:12px}.search{position:relative;flex:1}.search input{width:100%;height:42px;padding:0 14px 0 39px;background:#081522;border:1px solid var(--line);border-radius:10px;color:#fff;outline:none}.search input::placeholder{color:#657b91}.search input:focus{border-color:#3c6f92;box-shadow:0 0 0 3px rgba(66,173,255,.07)}.search-icon{position:absolute;left:13px;top:11px;color:#70869c;font-size:17px}.select{height:42px;padding:0 34px 0 12px;background:#081522;border:1px solid var(--line);border-radius:10px;color:#dce8f4;outline:none}.refresh{height:42px}.layout{display:grid;grid-template-columns:370px minmax(0,1fr);gap:14px}.panel{background:rgba(8,19,32,.96);border:1px solid var(--line);border-radius:15px;overflow:hidden;box-shadow:var(--shadow)}.panel-head{min-height:69px;padding:13px 15px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px}.panel-title{font-size:14px;font-weight:850}.panel-meta{font-size:10px;color:var(--muted);margin-top:3px}.count{font-size:10px;color:#9fb1c3;padding:5px 8px;border-radius:8px;background:#0b1c2e;border:1px solid var(--line)}.conversations{height:calc(100vh - 365px);min-height:470px;overflow:auto}.conv{position:relative;padding:14px 15px;border-bottom:1px solid rgba(27,48,71,.7);cursor:pointer;transition:.15s ease}.conv:hover{background:#0b1d30}.conv.active{background:linear-gradient(90deg,#102b45,#0d2034)}.conv.active:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--green)}.conv-row{display:flex;align-items:flex-start;gap:11px}.avatar{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:#12304a;color:#8ed0ff;font-weight:850;font-size:12px;flex:0 0 auto}.conv-main{min-width:0;flex:1}.email{font-size:12px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.preview{font-size:10px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:4px}.conv-bottom{display:flex;align-items:center;gap:7px;margin-top:8px}.status-chip{font-size:9px;font-weight:800;padding:4px 7px;border-radius:999px;background:#0c2b24;color:#78e5bd;border:1px solid #154a3b;text-transform:capitalize}.status-chip.closed{background:#27151a;color:#ff9eaa;border-color:#542630}.time{font-size:9px;color:#6f859a}.empty{padding:38px 20px;text-align:center;color:var(--muted);font-size:12px}.empty strong{display:block;color:#dce7f2;margin-bottom:5px;font-size:13px}.chat{height:calc(100vh - 365px);min-height:560px;display:flex;flex-direction:column}.chat-head{padding:13px 15px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;background:rgba(10,22,36,.8)}.client-info{display:flex;align-items:center;gap:10px;min-width:0}.client-info .avatar{width:38px;height:38px}.client-name{font-size:13px;font-weight:850;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.client-sub{font-size:10px;color:var(--muted);margin-top:3px}.chat-actions{display:flex;align-items:center;gap:8px}.status-live{font-size:10px;color:#79e4bd;display:flex;align-items:center;gap:5px;white-space:nowrap}.status-live.closed{color:#ff9eaa}.messages{flex:1;overflow:auto;padding:20px 21px;background:radial-gradient(circle at 50% 0,rgba(66,173,255,.035),transparent 35%),#06101c}.msg{max-width:min(72%,720px);padding:11px 13px;border-radius:13px;margin:9px 0;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;border:1px solid transparent;box-shadow:0 5px 18px rgba(0,0,0,.1)}.mine{margin-left:auto;background:#0a5680;border-color:#126b99}.client{margin-right:auto;background:#112b43;border-color:#1b3d5b}.body{font-size:12px}.meta{font-size:9px;color:#a1b5c8;margin-top:5px}.composer{display:flex;gap:9px;padding:12px;border-top:1px solid var(--line);background:#091523}.composer textarea{flex:1;resize:none;min-height:49px;max-height:140px;padding:12px;border-radius:10px;border:1px solid var(--line2);background:#07121f;color:#fff;outline:none;line-height:1.4;font-size:12px}.composer textarea::placeholder{color:#657b91}.composer textarea:focus{border-color:#3b6d90;box-shadow:0 0 0 3px rgba(66,173,255,.07)}.composer button{min-width:90px}.composer-note{font-size:9px;color:#6e8498;padding:0 3px;margin-top:5px}.typing{display:none;align-items:center;gap:7px;width:max-content;margin:5px 0 0;padding:7px 10px;border:1px solid var(--line);border-radius:10px;background:#10263c;color:#8fa6ba;font-size:9px}.typing.show{display:flex}.typing-dots{display:flex;gap:3px}.typing-dots i{width:4px;height:4px;border-radius:50%;background:#7e98ad;animation:adminBounce 1s infinite ease-in-out}.typing-dots i:nth-child(2){animation-delay:.12s}.typing-dots i:nth-child(3){animation-delay:.24s}@keyframes adminBounce{0%,70%,100%{transform:translateY(0);opacity:.5}35%{transform:translateY(-3px);opacity:1}}.footer{text-align:center;color:#5f758a;font-size:10px;padding:19px}.mobile-back{display:none}
+.unread-badge{margin-left:auto;min-width:20px;height:20px;padding:0 6px;border-radius:999px;display:inline-grid;place-items:center;background:var(--green);color:#03150e;font-size:9px;font-weight:900;box-shadow:0 0 0 3px rgba(38,215,154,.06)}.conv.unread{background:linear-gradient(90deg,rgba(25,57,72,.95),rgba(10,29,42,.96))}.conv.unread .email{color:#fff}.conv.unread .preview{color:#c8d9e8;font-weight:700}.new-dot{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(38,215,154,.08);display:inline-block}.toast-wrap{position:fixed;right:18px;bottom:18px;z-index:100;display:flex;flex-direction:column;gap:8px;max-width:min(360px,calc(100vw - 36px))}.toast{padding:12px 14px;border:1px solid #29516c;border-radius:12px;background:rgba(8,22,36,.97);box-shadow:0 16px 42px rgba(0,0,0,.32);font-size:11px;color:#dceaf6;animation:toastIn .2s ease}.toast strong{display:block;color:#fff;margin-bottom:3px}.toast button{float:right;border:0;background:transparent;color:#8ca4b8;font-size:16px;margin:-3px -5px 0 8px}@keyframes toastIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:#1a3046;border-radius:99px}::-webkit-scrollbar-thumb:hover{background:#28445f}
+@media(max-width:1050px){.layout{grid-template-columns:330px minmax(0,1fr)}.msg{max-width:80%}}
+@media(max-width:900px){.top{padding:0 14px}.admin-pill{display:none}.wrap{width:calc(100vw - 24px);margin-top:14px}.hero{align-items:flex-start;flex-direction:column;gap:10px}.stats{grid-template-columns:repeat(3,1fr);gap:8px}.layout{grid-template-columns:1fr}.conversations{height:280px;min-height:0}.chat{height:70vh;min-height:520px}.toolbar{flex-wrap:wrap}.search{min-width:100%}}
+@media(max-width:560px){.top{height:64px}.brand-mark{width:34px;height:34px}.brand-sub{display:none}.brand-title{font-size:14px}.top-right .secondary{display:none}.hero h1{font-size:22px}.hero-actions{width:100%}.hero-actions .btn{flex:1}.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{grid-column:1/-1}.stat{padding:12px}.stat-value{font-size:20px}.stat-note{font-size:9px}.select{flex:1}.refresh{width:42px;font-size:0}.refresh:after{content:'↻';font-size:18px}.panel-head{padding:12px}.chat-head{align-items:flex-start}.chat-actions{flex-wrap:wrap;justify-content:flex-end}.status-live{display:none}.msg{max-width:90%}.composer{padding:9px}.composer button{min-width:74px}.footer{padding-bottom:14px}}
+
+/* Phase 2 professional UX */
+.panel-title{letter-spacing:-.15px}.conv{min-height:82px}.conv:hover{transform:translateX(1px)}.conv.active{box-shadow:inset 0 0 0 1px rgba(66,173,255,.06)}.chat-head{box-shadow:0 4px 18px rgba(0,0,0,.08)}.messages{scroll-behavior:smooth}.composer button{font-weight:900}.panel-meta{letter-spacing:.05px}
+@media(max-width:700px){
+  html,body{min-height:100%;overflow-x:hidden}
+  .app{min-height:100dvh}
+  .wrap{width:calc(100vw - 16px);margin:10px auto 0}
+  .access{margin-bottom:10px}
+  .hero{margin-bottom:10px}
+  .hero p{line-height:1.4}
+  .stats{margin-bottom:10px}
+  .toolbar{gap:7px;margin-bottom:9px}
+  .layout{display:block;position:relative}
+  .list-panel,.chat-panel{width:100%}
+  .list-panel{display:block}
+  .chat-panel{display:none}
+  .layout.mobile-chat .list-panel{display:none}
+  .layout.mobile-chat .chat-panel{display:block}
+  .conversations{height:calc(100dvh - 355px);min-height:260px;max-height:none}
+  .chat{height:calc(100dvh - 118px);min-height:0}
+  .chat-head{position:relative;min-height:61px;padding:10px 11px}
+  .mobile-back{display:inline-flex;padding:7px 10px;margin-right:1px;font-size:18px;line-height:1}
+  .chat-head .client-info{gap:7px;min-width:0}
+  .chat-head .client-info .avatar{width:35px;height:35px}
+  .client-name{max-width:45vw}
+  .chat-actions{flex:0 0 auto}
+  .chat-actions .status-live{display:none}
+  .chat-actions .secondary{padding:8px 9px}
+  .messages{padding:12px;overscroll-behavior:contain}
+  .msg{max-width:89%;padding:10px 11px}
+  .composer{padding:8px;gap:7px;position:relative;padding-bottom:max(8px,env(safe-area-inset-bottom))}
+  .composer textarea{min-height:45px;max-height:120px;font-size:13px}
+  .composer button{min-width:76px}
+  .composer-note{display:none}
+  .footer{padding-bottom:max(14px,env(safe-area-inset-bottom))}
+}
+@media(max-width:420px){
+  .top{padding:0 10px}
+  .brand-title{font-size:13px}
+  .wrap{width:calc(100vw - 12px)}
+  .access{font-size:10px;padding:10px 11px}
+  .hero h1{font-size:20px}
+  .hero p{font-size:10px}
+  .stats .stat{padding:10px}
+  .stat-label{font-size:9px}
+  .stat-value{font-size:19px}
+  .stat-note{font-size:8px}
+  .toolbar .select{min-width:0}
+  .chat-head{gap:6px}
+  .chat-head .client-info{max-width:68%}
+  .chat-actions .secondary{font-size:10px;padding:8px}
+  .composer textarea{font-size:12px}
+}
+@media(max-width:700px){
+  .layout.mobile-chat .chat-panel{min-height:0}
+}
+
+
+/* Ava_ai powered automated Trade Support Admin — Phase 5 visual-only polish. No backend changes. */
+:root{--bg:#040913;--surface:#071322;--surface2:#0a1828;--surface3:#0e2033;--line:#183049;--line2:#2a4b67;--text:#f5f8fc;--muted:#8297ad;--soft:#c6d3df;--green:#28d99a;--green2:#16b77e;--blue:#49b5ff;--red:#ff667d;--shadow:0 20px 60px rgba(0,0,0,.28)}
+body{letter-spacing:-.01em}.top{height:68px;padding:0 22px;background:rgba(3,9,17,.9);border-bottom-color:#14283e}.brand-title{font-size:15px}.wrap{width:min(1540px,calc(100vw - 32px));margin:18px auto 22px}.access{margin-bottom:12px;padding:10px 13px;border-radius:10px;background:linear-gradient(90deg,#081523,#07111e);font-size:11px}.hero{margin:0 1px 13px;align-items:center}.hero h1{font-size:24px;margin:4px 0}.hero p{font-size:11px}.stats{gap:10px;margin-bottom:11px}.stat{padding:13px 14px;border-radius:12px;background:linear-gradient(145deg,#0a1a2a,#071321);box-shadow:none}.stat-value{font-size:23px}.stat-icon{width:30px;height:30px}.toolbar{padding:7px;background:#06111e;border:1px solid #142a40;border-radius:12px;margin-bottom:10px}.search input,.select{height:40px;background:#071522;border-color:#18324a}.layout{grid-template-columns:350px minmax(0,1fr);gap:10px}.panel{border-radius:13px;box-shadow:0 15px 45px rgba(0,0,0,.18)}.panel-head{min-height:62px;padding:11px 13px;background:linear-gradient(180deg,#091827,#081421)}.panel-title{font-size:13px}.panel-meta{font-size:9px}.conversations{height:calc(100vh - 340px);min-height:500px}.conv{padding:12px 13px;min-height:78px}.conv-row{gap:9px}.avatar{width:34px;height:34px;border-radius:9px}.email{font-size:11px}.preview{font-size:9px}.conv-bottom{margin-top:6px}.chat{height:calc(100vh - 340px);min-height:580px}.chat-head{min-height:62px;padding:11px 13px}.client-name{font-size:12px}.client-sub{font-size:9px}.messages{padding:18px 19px}.msg{max-width:min(70%,700px);padding:10px 12px;border-radius:12px;margin:7px 0}.body{font-size:11px}.meta{font-size:8px}.composer{padding:10px;background:#07121f}.composer textarea{min-height:46px;font-size:11px}.composer button{min-width:86px}.footer{padding:14px;font-size:9px}
+/* Clearer selected/admin state */
+.conv.active{background:linear-gradient(90deg,#12334e,#0d253a);box-shadow:inset 0 0 0 1px rgba(73,181,255,.08)}
+.conv.unread{background:linear-gradient(90deg,#0f2b3b,#0a1d2b)}
+.chat-head{background:linear-gradient(180deg,#0a1929,#081522)}
+.status-live{font-weight:750}.status-live .live-dot{box-shadow:0 0 0 4px rgba(40,217,154,.06)}
+/* Tablet/mobile: preserve the working one-panel navigation */
+@media(max-width:900px){.wrap{width:calc(100vw - 20px);margin-top:10px}.top{padding:0 10px}.hero{margin-bottom:10px}.hero h1{font-size:21px}.hero p{font-size:10px}.stats{gap:7px}.stat{padding:10px}.stat-label{font-size:8px}.stat-value{font-size:19px}.stat-note{font-size:8px}.toolbar{padding:6px;gap:6px}.layout{gap:8px}.conversations{height:calc(100dvh - 335px)}.chat{height:calc(100dvh - 105px)}.panel{border-radius:11px}}
+@media(max-width:560px){.top{height:58px}.brand-title{font-size:13px}.top-right{gap:5px}.top-right .btn{padding:7px 9px;font-size:10px}.wrap{width:calc(100vw - 12px);margin:8px auto}.access{display:none}.hero{padding:0 3px}.hero h1{font-size:19px}.hero p{font-size:9px}.hero-actions{width:auto}.hero-actions .btn{flex:0 0 auto;padding:7px 9px}.stats{grid-template-columns:repeat(2,1fr)}.stats .stat:last-child{grid-column:auto}.stat{min-height:72px}.stat-icon{width:27px;height:27px;font-size:11px}.toolbar{background:transparent;border:0;padding:0;flex-wrap:wrap}.search{min-width:100%}.search input{height:38px}.select{height:38px;min-width:0}.refresh{height:38px}.layout{display:block}.conversations{height:calc(100dvh - 292px);min-height:250px}.chat{height:calc(100dvh - 58px);min-height:0}.chat-head{min-height:57px;padding:8px}.chat-head .client-info{max-width:66%}.chat-actions .secondary{font-size:9px;padding:7px 8px}.messages{padding:12px 10px}.msg{max-width:91%;padding:9px 10px}.composer{padding:7px}.composer textarea{min-height:43px;max-height:105px}.composer button{min-width:70px;padding:8px}.footer{padding:10px 4px}}
+@media(max-width:380px){.stats{gap:5px}.stat-label{letter-spacing:.4px}.stat-value{font-size:18px}.hero-actions{display:none}.chat-head .client-info{max-width:62%}.chat-actions .secondary{font-size:8px}}
+
+
+/* Ava_ai powered automated Trade Phase 6 — dedicated mobile conversation workspace. UI-only. */
+@media (max-width:700px){
+  body.chat-open{overflow:hidden}
+  .layout.mobile-chat{position:fixed;inset:58px 6px 0 6px;z-index:60;display:block;margin:0;min-height:0}
+  .layout.mobile-chat .chat-panel{height:100%;min-height:0;border-radius:14px 14px 0 0;box-shadow:0 -10px 45px rgba(0,0,0,.28)}
+  .layout.mobile-chat .chat{height:100%;min-height:0;height:100%;}
+  .layout.mobile-chat .chat-head{position:sticky;top:0;z-index:3;background:rgba(8,20,33,.97);backdrop-filter:blur(14px);border-bottom-color:#1b3852;box-shadow:0 6px 20px rgba(0,0,0,.2)}
+  .layout.mobile-chat .messages{min-height:0;padding:14px 10px 16px;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+  .layout.mobile-chat .composer{position:sticky;bottom:0;z-index:4;background:rgba(7,18,31,.98);backdrop-filter:blur(14px);border-top-color:#1b3852;padding:8px 8px max(8px,env(safe-area-inset-bottom));}
+  .layout.mobile-chat .composer textarea{min-height:44px;max-height:120px;font-size:13px}
+  .layout.mobile-chat .composer button{min-height:44px;min-width:72px}
+  .layout.mobile-chat .mobile-back{border-radius:10px;font-weight:900;min-width:40px;min-height:38px;padding:6px 9px}
+  .layout.mobile-chat .client-name{font-size:12px;max-width:48vw}
+  .layout.mobile-chat .client-sub{font-size:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .layout.mobile-chat .chat-actions .secondary{min-height:38px}
+  .layout.mobile-chat .empty{padding:28px 16px}
+  .mobile-chat-hint{display:none}
+}
+@media (min-width:701px){.mobile-chat-hint{display:none}}
+
+
+/* Phase 13 — final visual/UX audit. Presentation-only; admin/support backend untouched. */
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+::selection{background:rgba(66,173,255,.22);color:#fff}
+button,.conversation-item,.filter,.refresh,.close-chat{transition:transform .16s ease,background .16s ease,border-color .16s ease,box-shadow .16s ease,opacity .16s ease}
+button:not(:disabled):hover,.refresh:hover,.conversation-item:hover{transform:translateY(-1px)}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--blue)!important;box-shadow:0 0 0 3px rgba(66,173,255,.10)}
+.stat-card,.workspace,.conversation-list,.chat-panel{box-shadow:0 12px 34px rgba(0,0,0,.14)}
+@media(max-width:700px){
+  .top{padding-left:14px;padding-right:14px}
+  .brand-title{font-size:15px}
+  .brand-sub{font-size:9px}
+  .top-right .badge{max-width:150px}
+  main{padding-left:10px;padding-right:10px}
+  .stat-grid{gap:9px}
+  .stat-card{border-radius:13px}
+  .conversation-list,.chat-panel,.workspace{border-radius:14px}
+  input,textarea,select{font-size:16px!important}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+
+
+/* Phase 17.1: fail-closed admin route. The admin console remains hidden until the server-side admin check succeeds. */
+body:not(.admin-authorized) .app{display:none!important}
+.admin-gate{min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(700px 400px at 50% 0,rgba(66,173,255,.08),transparent 65%),var(--bg)}
+.admin-gate-card{width:min(460px,100%);padding:28px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,rgba(13,28,45,.98),rgba(8,18,30,.98));box-shadow:var(--shadow);text-align:center}
+.admin-gate-icon{width:52px;height:52px;margin:0 auto 16px;border-radius:14px;display:grid;place-items:center;background:#10263b;border:1px solid var(--line2);color:var(--blue);font-size:22px;font-weight:900}
+.admin-gate-card h1{font-size:22px;margin:0 0 8px;letter-spacing:-.5px}
+.admin-gate-card p{margin:0;color:var(--muted);font-size:12px;line-height:1.6}
+.admin-gate-card .gate-status{margin-top:18px;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:#081522;color:var(--soft);font-size:11px}
+.admin-gate-card .gate-status.denied{border-color:#5e2633;background:#27151a;color:#ffdbe1}
+.admin-gate-actions{display:flex;justify-content:center;gap:8px;margin-top:16px}
+
+/* Phase 23 — Mobile & Responsive Excellence. UI-only; admin authorization/backend untouched. */
+@media(max-width:700px){
+  html{scroll-padding-top:64px}
+  body{min-width:0;overflow-x:hidden}
+  .top{min-height:58px;height:58px;padding:0 10px;gap:7px}
+  .wrap{width:100%;max-width:none;margin:0;padding:8px}
+  .layout{grid-template-columns:1fr!important;width:100%}
+  .conversation-list{max-height:34svh;overflow:auto}
+  .chat-panel{min-height:58svh;min-width:0}
+  .messages{min-width:0;overscroll-behavior:contain}
+  .message{max-width:92%;word-break:break-word}
+  .composer textarea,input{font-size:16px!important}
+  .composer button,.send-btn{min-height:48px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:390px){
+  .stats{gap:6px}
+  .stat{padding:9px}
+  .stat strong{font-size:15px}
+}
+
+<style>
+.attach-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:7px}.attach-btn{min-height:46px;min-width:48px;padding:0 12px;border:1px solid #29445e;border-radius:10px;background:#0c2033;color:#dcecf8;font-weight:800;font-size:11px}.attach-btn:hover:not(:disabled){background:#12304a}.attach-btn input{display:none}.attach-chip{display:flex;align-items:center;gap:7px;padding:6px 8px;border:1px solid #29445e;border-radius:8px;background:#081827;color:#cfe0ed;font-size:9px;max-width:100%}.attach-chip button{border:0;background:transparent;color:#8da4b7;font-size:14px;padding:0 2px}.attach-preview{margin-top:7px;border-radius:9px;overflow:hidden;border:1px solid #25435b;background:#061321}.attach-preview img{display:block;max-width:100%;max-height:280px;object-fit:contain}.attach-file{display:flex;align-items:center;gap:8px;padding:9px 10px}.attach-file-icon{width:28px;height:28px;border-radius:7px;display:grid;place-items:center;background:#10283d;color:#7ed9ff;font-weight:900;font-size:9px}.attach-file-meta{min-width:0;flex:1}.attach-file-name{font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.attach-file-size{font-size:8px;color:#7f96a9;margin-top:2px}.attach-download{display:inline-flex;padding:6px 8px;border:1px solid #29445e;border-radius:7px;color:#b9e2ff;font-size:8px}.upload-progress{display:none;margin-top:4px;font-size:8px;color:#8fa8bb}.upload-progress.show{display:block}
+</style>
+</style>
+  <link rel="stylesheet" href="assets/phase50-safe-ui.css">
+  <link rel="stylesheet" href="assets/phase52-ui-polish.css">
+  <link rel="stylesheet" href="assets/mobile-complete.css">
+  <link rel="stylesheet" href="assets/phase60-platform-quality.css">
+  <link rel="stylesheet" href="assets/phase61-conversion.css">
+  <link rel="stylesheet" href="assets/phase62-production-audit.css">
+  <link rel="stylesheet" href="assets/phase63-security-hardening.css">
+  <link rel="stylesheet" href="assets/phase64-journey-validation.css">
+</head>
+<body class="admin-pending">
+<div id="admin-gate" class="admin-gate" role="status" aria-live="polite">
+  <div class="admin-gate-card">
+    <div class="admin-gate-icon">✓</div>
+    <h1 id="gate-title">Verifying administrator access</h1>
+    <p id="gate-copy">Please wait while Ava_ai powered automated Trade verifies your secure session.</p>
+    <div id="gate-status" class="gate-status">Checking authorization…</div>
+    <div class="admin-gate-actions">
+      <button id="gate-login" class="btn secondary" type="button" style="display:none">Return to Login</button>
+      <button id="gate-dashboard" class="btn secondary" type="button">Return to Dashboard</button>
+    </div>
+  </div>
+</div>
+<div class="app">
+<header class="top">
+  <a class="brand" href="dashboard.html" aria-label="Ava_ai powered automated Trade Dashboard">
+    <div><div class="brand-title">Ava_ai powered automated Trade Support</div><div class="brand-sub">Administrator console</div></div>
+  </a>
+  <div class="top-right">
+    <div class="admin-pill"><span class="dot"></span><span id="admin-email">Checking access…</span></div>
+    <a class="btn secondary" href="admin-dashboard.html">Operations</a><button id="dashboard" class="btn secondary">Dashboard</button>
+    <button id="logout" class="btn danger">Sign Out</button>
+  </div>
+</header>
+<main class="wrap">
+  <div id="access" class="access"><span>Checking administrator access…</span><div class="access-right"><span class="live-dot"></span><span>Secure session</span></div></div>
+  <div class="hero"><div><div class="eyebrow">Support operations</div><h1>Support command center</h1><p>Manage client conversations and respond in real time from one secure workspace.</p></div><div class="hero-actions"><button id="refresh-hero" class="btn secondary" type="button">↻ Refresh</button></div></div>
+  <section class="stats" aria-label="Support overview">
+    <div class="stat"><div class="stat-label">Total conversations</div><div class="stat-row"><div><div id="stat-total" class="stat-value">—</div><div class="stat-note">Client support threads</div></div><div class="stat-icon">#</div></div></div>
+    <div class="stat"><div class="stat-label">Open conversations</div><div class="stat-row"><div><div id="stat-open" class="stat-value">—</div><div class="stat-note">Currently available for replies</div></div><div class="stat-icon">●</div></div></div>
+    <div class="stat"><div class="stat-label">Unread</div><div class="stat-row"><div><div id="stat-unread" class="stat-value">0</div><div class="stat-note">New client messages</div></div><div class="stat-icon">●</div></div></div>
+    <div class="stat"><div class="stat-label">Connection</div><div class="stat-row"><div><div id="stat-live" class="stat-value">Live</div><div class="stat-note">Realtime synchronization</div></div><div class="stat-icon">↯</div></div></div>
+  </section>
+  <div class="toolbar">
+    <div class="search"><span class="search-icon">⌕</span><input id="search" type="search" placeholder="Search by client email or conversation…" autocomplete="off" aria-label="Search"></div>
+    <select id="filter" class="select" aria-label="Filter conversations"><option value="all">All chats</option><option value="open">Open</option><option value="closed">Closed</option></select>
+    <button id="refresh" class="btn secondary refresh" title="Refresh conversations">Refresh</button>
+  </div>
+  <div class="layout">
+    <section class="panel list-panel">
+      <div class="panel-head"><div><div class="panel-title">Client conversations</div><div class="panel-meta">Select a conversation to view and respond</div></div><span id="count" class="count">—</span></div>
+      <div id="conversations" class="conversations"><div class="empty"><strong>Loading conversations</strong>Please wait…</div></div>
+    </section>
+    <section class="panel chat-panel">
+      <div class="chat">
+        <div class="chat-head">
+          <div class="client-info"><button id="mobile-back" class="btn secondary mobile-back" aria-label="Back to conversations" title="Back to conversations">‹</button><div id="client-avatar" class="avatar">?</div><div style="min-width:0"><div id="client-title" class="client-name">Select a client</div><div id="client-sub" class="client-sub">Choose a conversation from the list</div></div></div>
+          <div class="chat-actions"><span id="chat-status" class="status-live">● Waiting</span><button id="toggle-status" class="btn secondary" disabled>Close chat</button></div>
+        </div>
+        <div id="messages" class="messages"><div class="empty"><strong>No conversation selected</strong>Choose a client to view the live support thread.</div></div><div id="typing" class="typing" aria-live="polite"><span>Client is typing</span><span class="typing-dots"><i></i><i></i><i></i></span></div>
+        <form id="composer" class="composer"><div style="flex:1;min-width:0"><textarea id="message" maxlength="4000" placeholder="Reply to the client…" disabled></textarea><div class="attach-row"><label class="attach-btn" title="Attach image or document">📎 <span>Attach</span><input id="attachment" type="file" accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.csv" multiple disabled aria-label="Attach a file"></label><div id="selected-files"></div></div><div id="upload-progress" class="upload-progress"></div><div class="composer-note">Press Ctrl + Enter to send · Images & documents up to 10 MB each</div></div><button class="btn primary" type="submit" disabled>Send</button></form>
+      </div>
+    </section>
+  </div>
+<div id="toast-wrap" class="toast-wrap" aria-live="polite" aria-atomic="true"></div>
+</main>
+<footer class="footer">Ava_ai powered automated Trade Support Admin · Secure realtime support workspace</footer>
+</div>
+<script type="module">
+import { supabase } from './assets/js/supabase-client.js';
+
+const convEl=document.getElementById('conversations'),countEl=document.getElementById('count'),messagesEl=document.getElementById('messages');
+const titleEl=document.getElementById('client-title'),subEl=document.getElementById('client-sub'),avatarEl=document.getElementById('client-avatar'),statusEl=document.getElementById('chat-status');
+const form=document.getElementById('composer'),input=document.getElementById('message'),send=form.querySelector('button[type="submit"]');
+const attachmentInput=document.getElementById('attachment'),selectedFilesEl=document.getElementById('selected-files'),uploadProgress=document.getElementById('upload-progress');
+const accessEl=document.getElementById('access'),adminEmail=document.getElementById('admin-email'),searchEl=document.getElementById('search'),filterEl=document.getElementById('filter');
+const refreshBtn=document.getElementById('refresh'),toggleBtn=document.getElementById('toggle-status'),toastWrap=document.getElementById('toast-wrap');
+const statUnread=document.getElementById('stat-unread'),layout=document.querySelector('.layout'),backBtn=document.getElementById('mobile-back'),typingEl=document.getElementById('typing');
+const gate=document.getElementById('admin-gate'),gateTitle=document.getElementById('gate-title'),gateCopy=document.getElementById('gate-copy'),gateStatus=document.getElementById('gate-status'),gateLogin=document.getElementById('gate-login'),gateDashboard=document.getElementById('gate-dashboard');
+let session=null,current=null,conversations=[],chatChannel=null,listChannel=null,presenceChannel=null,messageRows=[],typingTimer=null,typingActive=false;
+const READ_KEY='smarttrade_support_admin_read_v1';
+const readMap=()=>{try{return JSON.parse(localStorage.getItem(READ_KEY)||'{}')}catch{return {}}};
+const saveRead=m=>localStorage.setItem(READ_KEY,JSON.stringify(m));
+const esc=v=>String(v??'').replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));
+const initials=v=>{const s=String(v||'?').trim();return s.slice(0,1).toUpperCase()};
+const when=v=>{try{return new Date(v).toLocaleString(undefined,{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'})}catch{return ''}};
+const relative=v=>{const d=new Date(v),s=Math.max(0,Math.floor((Date.now()-d.getTime())/1000));if(s<60)return 'just now';if(s<3600)return Math.floor(s/60)+'m ago';if(s<86400)return Math.floor(s/3600)+'h ago';if(s<604800)return Math.floor(s/86400)+'d ago';return d.toLocaleDateString(undefined,{month:'short',day:'numeric'})};
+const lastMessage=c=>{const rows=messageRows.filter(m=>m.conversation_id===c.id);return rows[rows.length-1]};
+function gateMessage(title,copy,status,denied=false,showLogin=false){gateTitle.textContent=title;gateCopy.textContent=copy;gateStatus.textContent=status;gateStatus.classList.toggle('denied',denied);gateLogin.style.display=showLogin?'inline-flex':'none';gate.style.display='grid'}
+function authorizeAdmin(){document.body.classList.add('admin-authorized');gate.style.display='none'}
+function setAccess(text,ok=true){accessEl.querySelector('span').innerHTML=esc(text);accessEl.querySelector('.live-dot').style.background=ok?'var(--green)':'var(--red)'}
+function toast(title,body){const el=document.createElement('div');el.className='toast';el.innerHTML=`<button aria-label="Dismiss">×</button><strong>${esc(title)}</strong><span>${esc(body)}</span>`;el.querySelector('button').onclick=()=>el.remove();toastWrap.appendChild(el);setTimeout(()=>el.remove(),6500)}
+function ping(){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const c=new C(),o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=740;g.gain.setValueAtTime(.0001,c.currentTime);g.gain.exponentialRampToValueAtTime(.055,c.currentTime+.01);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+.16);o.connect(g).connect(c.destination);o.start();o.stop(c.currentTime+.17)}catch{}}
+function unreadFor(c){const last=readMap()[c.id];return messageRows.filter(m=>m.conversation_id===c.id&&m.sender_id!==session?.user.id&&(!last||new Date(m.created_at)>new Date(last))).length}
+function totalUnread(){return conversations.reduce((n,c)=>n+unreadFor(c),0)}
+function markRead(id,at){const m=readMap();m[id]=at||new Date().toISOString();saveRead(m);renderConversations();updateStats()}
+function formatBytes(n){if(n<1024)return `${n} B`;if(n<1024*1024)return `${(n/1024).toFixed(1)} KB`;return `${(n/1024/1024).toFixed(1)} MB`}
+function attachmentHtml(a){const image=a.mime_type?.startsWith('image/');if(image)return `<div class="attach-preview"><img src="${esc(a.url||'')}" alt="${esc(a.file_name)}" loading="lazy"></div>`;return `<div class="attach-preview"><div class="attach-file"><div class="attach-file-icon">DOC</div><div class="attach-file-meta"><div class="attach-file-name">${esc(a.file_name)}</div><div class="attach-file-size">${formatBytes(Number(a.file_size||0))}</div></div>${a.url?`<a class="attach-download" href="${esc(a.url)}" target="_blank" rel="noopener">Open</a>`:''}</div></div>`}
+function renderMessage(m){if(!session)return;const mine=m.sender_id===session.user.id;const row=document.createElement('div');row.className=`msg ${mine?'mine':'client'}`;row.dataset.messageId=m.id;row.innerHTML=`<div class="body">${esc(m.body||'')}</div><div class="attachments" data-attachment-message="${esc(m.id)}"></div><div class="meta">${mine?'You':'Client'} · ${when(m.created_at)}</div>`;messagesEl.appendChild(row);loadAttachmentsForMessage(m.id,row);messagesEl.scrollTop=messagesEl.scrollHeight}
+async function loadAttachmentsForMessage(messageId,row){const r=await supabase.from('support_attachments').select('id,file_name,mime_type,file_size,storage_path').eq('message_id',messageId).order('created_at',{ascending:true});if(r.error)return;const host=row.querySelector('.attachments');for(const a of (r.data||[])){const signed=await supabase.storage.from('support-attachments').createSignedUrl(a.storage_path,3600);host.insertAdjacentHTML('beforeend',attachmentHtml({...a,url:signed.data?.signedUrl||''}))}}
+
+function updateStats(){const total=conversations.length,open=conversations.filter(c=>c.status==='open').length,unread=totalUnread();document.getElementById('stat-total').textContent=total;document.getElementById('stat-open').textContent=open;statUnread.textContent=unread;countEl.textContent=`${filtered().length} shown`;document.title=unread?`(${unread}) Ava_ai powered automated Trade — Support Admin`:'Ava_ai powered automated Trade — Support Admin'}
+function filtered(){const q=searchEl.value.trim().toLowerCase(),f=filterEl.value;return conversations.filter(c=>(f==='all'||c.status===f)&&(!q||String(c.client_email||c.client_id).toLowerCase().includes(q)||String(c.id).toLowerCase().includes(q))).sort((a,b)=>{const ua=unreadFor(a),ub=unreadFor(b);if(ua!==ub)return ub-ua;return new Date(b.updated_at||0)-new Date(a.updated_at||0)})}
+function renderConversations(){const rows=filtered();convEl.innerHTML='';if(!rows.length){convEl.innerHTML='<div class="empty"><strong>No matching conversations</strong>Try another search or filter.</div>';updateStats();return}rows.forEach(c=>{const unread=unreadFor(c);const last=lastMessage(c),preview=last?.body||`Conversation ${c.id.slice(0,8)}`;const el=document.createElement('div');el.className=`conv ${current?.id===c.id?'active ':''}${unread?'unread':''}`;el.dataset.id=c.id;el.innerHTML=`<div class="conv-row"><div class="avatar">${esc(initials(c.client_email||c.client_id))}</div><div class="conv-main"><div class="email">${esc(c.client_email||c.client_id)}</div><div class="preview">${unread?'<span class="new-dot"></span> New client message · ':''}${esc(preview)}</div><div class="conv-bottom"><span class="status-chip ${c.status==='closed'?'closed':''}">${esc(c.status)}</span><span class="time" title="${esc(when(c.updated_at))}">${esc(relative(c.updated_at))}</span>${unread?`<span class="unread-badge" title="${unread} unread">${unread>99?'99+':unread}</span>`:''}</div></div></div>`;el.onclick=()=>openConversation(c);convEl.appendChild(el)});updateStats()}
+async function loadMessageRows(){const r=await supabase.from('support_messages').select('id,conversation_id,sender_id,created_at,body').order('created_at',{ascending:true});if(r.error)throw r.error;messageRows=r.data||[]}
+async function checkAdmin(){
+  gateMessage('Verifying administrator access','Please wait while Ava_ai powered automated Trade verifies your secure session.','Checking authorization…');
+  const {data:{session:s}}=await supabase.auth.getSession();
+  session=s;
+  if(!session){
+    gateMessage('Sign-in required','You must sign in before accessing Ava_ai powered automated Trade Support Administration.','No authenticated session.',true,true);
+    setTimeout(()=>{location.href='login.html'},900);
+    return false;
+  }
+  adminEmail.textContent=session.user.email||'Administrator';
+  const r=await supabase.rpc('support_is_admin');
+  if(r.error)throw r.error;
+  if(!r.data){
+    // Normal clients must never enter the admin console. Send them to their
+    // protected client Support Center instead of leaving them on an admin
+    // access-denied screen. The database/RLS protection remains unchanged.
+    setAccess('Client account · opening Support Center',false);
+    form.style.display='none';
+    toggleBtn.style.display='none';
+    location.replace('support.html');
+    return false;
+  }
+  authorizeAdmin();
+  setAccess(`Administrator access · ${session.user.email||''}`);
+  return true;
+}
+async function loadConversations(){refreshBtn.disabled=true;try{const r=await supabase.rpc('support_list_conversations');if(r.error)throw r.error;conversations=r.data||[];await loadMessageRows();renderConversations()}catch(e){toast('Unable to refresh',e.message)}finally{refreshBtn.disabled=false}}
+async function openConversation(c){current=c;layout?.classList.add('mobile-chat');document.body.classList.add('chat-open');renderConversations();markRead(c.id);titleEl.textContent=c.client_email||c.client_id;subEl.textContent=`Conversation ${c.id.slice(0,8)}… · ${c.status}`;avatarEl.textContent=initials(c.client_email||c.client_id);toggleBtn.disabled=false;toggleBtn.textContent=c.status==='closed'?'Reopen chat':'Close chat';input.disabled=c.status==='closed';send.disabled=c.status==='closed';attachmentInput.disabled=c.status==='closed';selectedFiles=[];renderSelectedFiles();uploadProgress.classList.remove('show');statusEl.textContent=c.status==='closed'?'● Closed':'● Live';statusEl.classList.toggle('closed',c.status==='closed');messagesEl.innerHTML='<div class="empty"><strong>Loading messages</strong>Opening live conversation…</div>';if(chatChannel){supabase.removeChannel(chatChannel);chatChannel=null}if(presenceChannel){supabase.removeChannel(presenceChannel);presenceChannel=null}typingEl.classList.remove('show');typingActive=false;const r=await supabase.from('support_messages').select('id,conversation_id,sender_id,body,created_at').eq('conversation_id',c.id).order('created_at',{ascending:true});if(r.error){messagesEl.innerHTML=`<div class="empty"><strong>Unable to load messages</strong>${esc(r.error.message)}</div>`;return}messagesEl.innerHTML='';(r.data||[]).forEach(renderMessage);if(r.data?.length)markRead(c.id,r.data[r.data.length-1].created_at);input.focus();statusEl.textContent=c.status==='closed'?'● Closed · Realtime connected':'● Live · Realtime connected';chatChannel=supabase.channel(`support-admin-${c.id}`).on('postgres_changes',{event:'INSERT',schema:'public',table:'support_messages',filter:`conversation_id=eq.${c.id}`},payload=>{const m=payload.new;if(messageRows.some(x=>x.id===m.id))return;messageRows.push(m);if(m.sender_id===session.user.id||current?.id===m.conversation_id){renderMessage(m);if(m.sender_id!==session.user.id)markRead(m.conversation_id,m.created_at)}else{renderConversations();updateStats();ping();toast('New client message',`${c.client_email||c.client_id} sent a new message.`)} });chatChannel.subscribe(state=>{if(state==='SUBSCRIBED')statusEl.textContent=current?.status==='closed'?'● Closed · Live':'● Live · Connected'});presenceChannel=supabase.channel(`support-presence-${c.id}`,{config:{presence:{key:session.user.id}}}).on('presence',{event:'sync'},()=>{const state=presenceChannel.presenceState();const clients=Object.values(state).flat().some(p=>p.role==='client'&&p.typing);typingEl.classList.toggle('show',clients);if(clients)messagesEl.scrollTop=messagesEl.scrollHeight}).subscribe();}
+const MAX_FILE_SIZE=10*1024*1024;const ALLOWED_EXT=/\.(jpg|jpeg|png|gif|webp|pdf|doc|docx|xls|xlsx|ppt|pptx|txt|csv)$/i;let selectedFiles=[];
+function renderSelectedFiles(){selectedFilesEl.innerHTML=selectedFiles.map((f,i)=>`<span class="attach-chip">📎 ${esc(f.name)} <button type="button" data-remove="${i}" aria-label="Remove ${esc(f.name)}">×</button></span>`).join('');selectedFilesEl.querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{selectedFiles.splice(Number(b.dataset.remove),1);renderSelectedFiles()})}
+attachmentInput.addEventListener('change',()=>{for(const f of Array.from(attachmentInput.files||[])){if(f.size>MAX_FILE_SIZE){toast('Attachment rejected',`${f.name} is larger than 10 MB.`);continue}if(!ALLOWED_EXT.test(f.name)){toast('Attachment rejected',`${f.name} is not a supported image or document.`);continue}if(!selectedFiles.some(x=>x.name===f.name&&x.size===f.size))selectedFiles.push(f)}attachmentInput.value='';renderSelectedFiles()});
+async function sendAdminMessage(body,files){const messageBody=body||(files.length===1?`Attachment: ${files[0].name}`:`Attachments: ${files.map(f=>f.name).join(', ')}`);const ins=await supabase.from('support_messages').insert({conversation_id:current.id,sender_id:session.user.id,body:messageBody}).select('id').single();if(ins.error)throw ins.error;const messageId=ins.data.id;for(let i=0;i<files.length;i++){const f=files[i];uploadProgress.textContent=`Uploading ${i+1} of ${files.length}: ${f.name}`;const safe=f.name.replace(/[^a-zA-Z0-9._-]/g,'_');const path=`${current.id}/${session.user.id}/${crypto.randomUUID()}-${safe}`;const up=await supabase.storage.from('support-attachments').upload(path,f,{cacheControl:'3600',upsert:false,contentType:f.type||undefined});if(up.error)throw up.error;const meta=await supabase.from('support_attachments').insert({conversation_id:current.id,message_id:messageId,uploader_id:session.user.id,storage_path:path,file_name:f.name,mime_type:f.type||'application/octet-stream',file_size:f.size}).select('id').single();if(meta.error)throw meta.error}return messageId}
+
+toggleBtn.addEventListener('click',async()=>{if(!current)return;toggleBtn.disabled=true;const next=current.status==='closed'?'open':'closed';const r=await supabase.from('support_conversations').update({status:next}).eq('id',current.id);if(r.error){toast('Could not update chat',r.error.message);toggleBtn.disabled=false;return}current.status=next;conversations=conversations.map(c=>c.id===current.id?{...c,status:next,updated_at:new Date().toISOString()}:c);renderConversations();subEl.textContent=`Conversation ${current.id.slice(0,8)}… · ${next}`;input.disabled=next==='closed';send.disabled=next==='closed';attachmentInput.disabled=next==='closed';if(next==='closed'){selectedFiles=[];renderSelectedFiles();}toggleBtn.textContent=next==='closed'?'Reopen chat':'Close chat';statusEl.textContent=next==='closed'?'● Closed':'● Live';statusEl.classList.toggle('closed',next==='closed');toggleBtn.disabled=false});
+form.addEventListener('submit',async e=>{e.preventDefault();const body=input.value.trim();if((!body&&!selectedFiles.length)||!current||!session||current.status==='closed')return;send.disabled=true;clearTimeout(typingTimer);if(presenceChannel){typingActive=false;presenceChannel.track({role:'admin',typing:false}).catch(()=>{})}uploadProgress.classList.add('show');try{await sendAdminMessage(body,selectedFiles);input.value='';selectedFiles=[];renderSelectedFiles();autoSize();uploadProgress.textContent='Sent securely.';setTimeout(()=>uploadProgress.classList.remove('show'),900)}catch(err){console.error(err);toast('Message or attachment failed',err.message||'Please try again.')}finally{send.disabled=current.status==='closed';input.focus()}});
+function autoSize(){input.style.height='auto';input.style.height=Math.min(input.scrollHeight,140)+'px'}
+input.addEventListener('input',()=>{autoSize();if(!presenceChannel)return;clearTimeout(typingTimer);if(!input.value.trim()){if(typingActive){typingActive=false;presenceChannel.track({role:'admin',typing:false}).catch(()=>{})}return}if(!typingActive){typingActive=true;presenceChannel.track({role:'admin',typing:true}).catch(()=>{})}typingTimer=setTimeout(()=>{typingActive=false;presenceChannel?.track({role:'admin',typing:false}).catch(()=>{})},1800)});
+backBtn?.addEventListener('click',()=>{layout?.classList.remove('mobile-chat');document.body.classList.remove('chat-open');current=null;input.value='';selectedFiles=[];renderSelectedFiles();uploadProgress.classList.remove('show');autoSize();typingEl.classList.remove('show');clearTimeout(typingTimer);if(presenceChannel){presenceChannel.untrack().catch(()=>{});supabase.removeChannel(presenceChannel);presenceChannel=null}renderConversations()});
+input.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();form.requestSubmit()}});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&layout?.classList.contains('mobile-chat'))backBtn?.click()});
+searchEl.addEventListener('input',renderConversations);filterEl.addEventListener('change',renderConversations);refreshBtn.addEventListener('click',loadConversations);document.getElementById('refresh-hero').addEventListener('click',()=>refreshBtn.click());
+document.getElementById('logout').onclick=async()=>{await supabase.auth.signOut();location.href='login.html'};document.getElementById('dashboard').onclick=()=>location.href='dashboard.html';gateDashboard.onclick=()=>location.href='dashboard.html';gateLogin.onclick=()=>location.href='login.html';
+try{if(await checkAdmin()){await loadConversations();listChannel=supabase.channel('support-admin-list').on('postgres_changes',{event:'*',schema:'public',table:'support_conversations'},async()=>{await loadConversations()}).subscribe();}}catch(e){console.error(e);gateMessage('Support access unavailable','Ava_ai powered automated Trade could not complete the administrator verification. No support data has been loaded.','Verification error: '+e.message,true,true);setAccess('Support admin setup error: '+e.message,false);toast('Support admin setup error',e.message)}
+window.addEventListener('beforeunload',()=>{clearTimeout(typingTimer);if(presenceChannel){presenceChannel.untrack().catch(()=>{});supabase.removeChannel(presenceChannel)}if(chatChannel)supabase.removeChannel(chatChannel);if(listChannel)supabase.removeChannel(listChannel)});
+</script>
+<script src="assets/phase52-ui.js"></script>
+  <script src="assets/phase60-platform-quality.js" defer></script>
+  <script src="assets/phase61-conversion.js" defer></script>
+  <script src="assets/phase62-production-audit.js" defer></script>
+  <script src="assets/phase63-security-hardening.js" defer></script>
+  <script src="assets/phase64-journey-validation.js" defer></script>
+<script src="assets/navigation-once.js" defer></script></body>
+</html>

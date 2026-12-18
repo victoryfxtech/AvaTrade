@@ -1,0 +1,15 @@
+/* Phase 60 — platform-wide quality, reliability, accessibility and responsive polish. UI-only. */
+:root{--quality-accent:#42adff}
+.quality-skip-link{position:fixed;left:12px;top:10px;z-index:100000;transform:translateY(-160%);padding:10px 14px;border-radius:9px;background:#10243a;color:#fff;border:1px solid rgba(66,173,255,.45);font-weight:800;text-decoration:none;transition:transform .18s ease}.quality-skip-link:focus{transform:translateY(0);outline:2px solid var(--quality-accent);outline-offset:2px}
+.quality-offline{position:fixed;left:50%;top:10px;transform:translate(-50%,-150%);z-index:99999;padding:9px 14px;border:1px solid rgba(255,193,87,.35);border-radius:999px;background:#241d0f;color:#ffd98a;font-size:12px;font-weight:800;box-shadow:0 10px 30px rgba(0,0,0,.25);transition:transform .2s ease;pointer-events:none}.quality-offline.show{transform:translate(-50%,0)}
+.quality-page-progress{position:fixed;left:0;right:0;top:0;height:2px;z-index:100001;opacity:0;transform:scaleX(0);transform-origin:left;background:var(--quality-accent);transition:transform .2s ease,opacity .15s ease}.quality-page-progress.show{opacity:1;transform:scaleX(.72)}
+.quality-nav-pending{cursor:progress!important}.quality-nav-pending .pnav,.quality-nav-pending .top,.quality-nav-pending .nav{opacity:.96}
+.quality-broken-image{display:block;min-height:44px;border:1px dashed var(--line,#24384d);border-radius:10px;object-fit:contain;padding:8px;box-sizing:border-box}
+:focus-visible{outline:2px solid var(--quality-accent);outline-offset:2px}
+button:disabled,[role="button"][aria-disabled="true"]{cursor:not-allowed}
+input,select,textarea,button{font:inherit}
+@media(max-width:700px){.quality-offline{width:max-content;max-width:calc(100vw - 24px);text-align:center}.quality-skip-link{left:8px;top:8px}}
+@media(prefers-reduced-motion:reduce){.quality-skip-link,.quality-offline,.quality-page-progress{transition:none!important}}
+.market-row-status{font-size:11px;color:var(--muted,#8da1b5);font-weight:700}.market-row-status.live{color:var(--green,#25d695)}.market-row-status.offline{color:var(--red,#ff647c)}
+.ticket-live.busy{color:var(--blue,#42adff)}.ticket-live.unavailable{color:var(--red,#ff647c)}.watch-price.unavailable{color:var(--muted,#8da1b5)}
+@media(max-width:620px){.watch-actions{flex-wrap:wrap;justify-content:flex-end}.watch-actions .icon-btn{flex:0 0 40px}}

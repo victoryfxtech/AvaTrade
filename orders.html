@@ -1,0 +1,66 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Orders — Ava_ai powered automated Trade</title><link rel="stylesheet" href="assets/phase74-client-pages.css"></head><body class="st74"><div class="wrap"><header class="top"><a class="brand" href="dashboard.html">Ava_ai powered automated Trade</a><nav><a href="dashboard.html">Dashboard</a><a href="portfolio.html">Portfolio</a><a class="active" href="orders.html">Orders</a><a href="watchlist.html">Watchlist</a><a href="settings.html">Settings</a><a href="wallet.html">Assets</a></nav></header><section class="hero"><div class="kicker">Execution workspace</div><h1>Orders</h1><div class="sub">Monitor live order intents, status changes, reservations and completed executions.</div></section><div id="message" class="message">Loading orders…</div><main class="grid"><section class="card wide"><h2>Live Orders</h2><div id="orders">Loading…</div></section><section class="card wide"><h2>Execution Fills</h2><div id="fills">Loading…</div></section></main></div><script type="module">
+import {supabase,getStableSession} from './assets/js/supabase-client.js';
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let busy=false;
+let disposed=false;
+let session=null;
+async function load(){
+ if(busy||disposed)return; busy=true;
+ try{
+  $('message').textContent='Restoring secure session…';
+  session=await getStableSession();
+  if(!session){
+   $('message').innerHTML='Your session could not be restored. <a href="login.html">Sign in again</a> to view orders.';
+   $('orders').innerHTML='<div class="note">Sign in to view your orders.</div>';$('fills').innerHTML='<div class="note">Sign in to view your execution history.</div>';
+   return;
+  }
+  $('message').textContent='Loading orders…';
+  const result=await Promise.race([
+   Promise.all([supabase.rpc('client_list_live_orders',{p_limit:100}),supabase.rpc('client_list_live_trade_fills',{p_limit:100})]),
+   new Promise((_,reject)=>setTimeout(()=>reject(new Error('Orders request timed out')),12000))
+  ]);
+  const [o,f]=result;
+  if(o.error||f.error)throw (o.error||f.error);
+  const os=o.data||[], fs=f.data||[];
+  $('message').textContent=`${os.length} live order record(s) loaded.`;
+  $('orders').innerHTML=os.length?`<div class="table-wrap"><table class="table"><thead><tr><th>Time</th><th>Symbol</th><th>Side</th><th>Type</th><th>Qty</th><th>Status</th><th>Action</th></tr></thead><tbody>${os.map(x=>`<tr><td>${esc(x.created_at||x.createdAt||'—')}</td><td>${esc(x.symbol||'—')}</td><td>${esc(x.side||'—')}</td><td>${esc(x.order_type||x.type||'—')}</td><td>${esc(x.quantity??x.qty??'—')}</td><td>${esc(x.status||'—')}</td><td>${['pending','open','queued'].includes(String(x.status||'').toLowerCase())?`<button type="button" data-cancel="${esc(x.id)}">Cancel</button>`:'—'}</td></tr>`).join('')}</tbody></table></div>`:'<div class="note">No live orders found.</div>';
+  $('fills').innerHTML=fs.length?`<div class="table-wrap"><table class="table"><thead><tr><th>Time</th><th>Symbol</th><th>Side</th><th>Qty</th><th>Price</th><th>Status</th></tr></thead><tbody>${fs.map(x=>`<tr><td>${esc(x.created_at||x.executed_at||'—')}</td><td>${esc(x.symbol||'—')}</td><td>${esc(x.side||'—')}</td><td>${esc(x.quantity??x.qty??'—')}</td><td>${esc(x.price??'—')}</td><td>${esc(x.status||'Completed')}</td></tr>`).join('')}</tbody></table></div>`:'<div class="note">No execution fills yet.</div>';
+  $('orders').querySelectorAll('[data-cancel]').forEach(b=>b.addEventListener('click',async()=>{if(!confirm('Cancel this order intent?'))return;b.disabled=true;try{const r=await supabase.rpc('client_cancel_live_order',{p_order_id:b.dataset.cancel});if(r.error)throw r.error;await load();}catch(e){console.error(e);$('message').textContent='Unable to cancel this order. Please try again.';b.disabled=false;}}));
+ }catch(e){console.error('Orders load error',e);$('message').textContent='Orders are temporarily unavailable. Check your connection and try again.';$('orders').innerHTML='<div class="note">Unable to load orders right now.</div>';$('fills').innerHTML='<div class="note">Execution history could not be loaded.</div>';}
+ finally{busy=false;}
+}
+load();
+const timer=setInterval(()=>{if(document.visibilityState==='visible')load();},20000);
+let resumeTimer;
+window.addEventListener('focus',()=>{clearTimeout(resumeTimer);resumeTimer=setTimeout(load,300);});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){clearTimeout(resumeTimer);resumeTimer=setTimeout(load,300);}});
+window.addEventListener('pagehide',()=>{disposed=true;clearInterval(timer);clearTimeout(resumeTimer);},{once:true});
+</script><script src="assets/navigation-once.js" defer></script><nav class="ava-fixed-bottom-nav" aria-label="Primary navigation">
+<a href="dashboard.html" data-ava-page="dashboard"><span aria-hidden="true">⌂</span><b>Dashboard</b></a>
+<a href="markets.html" data-ava-page="markets"><span aria-hidden="true">◈</span><b>Markets</b></a>
+<a href="portfolio.html" data-ava-page="portfolio"><span aria-hidden="true">▣</span><b>Portfolio</b></a>
+<a href="orders.html" data-ava-page="orders"><span aria-hidden="true">≡</span><b>Orders</b></a>
+<a href="deposit.html" data-ava-page="deposit"><span aria-hidden="true">₿</span><b>Deposit</b></a>
+</nav>
+<style id="ava-fixed-bottom-nav-style">
+.ava-fixed-bottom-nav{position:fixed!important;left:0;right:0;bottom:0;z-index:2147483000;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;padding:7px 5px calc(7px + env(safe-area-inset-bottom));background:rgba(6,16,28,.98);border-top:1px solid #24415a;box-shadow:0 -8px 28px rgba(0,0,0,.28);backdrop-filter:blur(14px)}
+.ava-fixed-bottom-nav a{box-sizing:border-box;min-width:0;min-height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#8da2b8;text-decoration:none;border-radius:12px;font-size:clamp(9px,1.5vw,12px);line-height:1.15;white-space:nowrap;overflow:hidden}
+.ava-fixed-bottom-nav a span{font-size:clamp(17px,2.2vw,23px);line-height:1}
+.ava-fixed-bottom-nav a b{font-weight:750;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.ava-fixed-bottom-nav a.active{background:#12304a;color:#fff}.ava-fixed-bottom-nav a.active span{color:#25d695}
+body{padding-bottom:calc(84px + env(safe-area-inset-bottom))!important}
+@media(min-width:701px){.ava-fixed-bottom-nav{padding-left:max(12px,calc((100vw - 1000px)/2));padding-right:max(12px,calc((100vw - 1000px)/2))}.ava-fixed-bottom-nav a{min-height:60px}}
+</style>
+<script>
+(function(){
+ const file=(location.pathname.split('/').pop()||'dashboard.html').toLowerCase();
+ const current=file.replace(/\.html$/,'');
+ document.querySelectorAll('.ava-fixed-bottom-nav a').forEach(a=>{
+   const active=a.dataset.avaPage===current;
+   a.classList.toggle('active',active);
+   if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+ });
+})();
+</script>
+</body></html>

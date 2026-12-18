@@ -1,0 +1,26 @@
+{
+  "phase": "63",
+  "pages": 25,
+  "sql_files": 14,
+  "issues": [],
+  "issue_count": 0,
+  "service_role_sql_files": [],
+  "dynamic_execute_sql_files": [
+    "admin-compliance-ops.sql",
+    "client-profile.sql",
+    "admin-analytics.sql",
+    "admin-trading.sql",
+    "admin-client-management.sql",
+    "admin-compliance-cases.sql",
+    "support-chat.sql",
+    "admin-notifications.sql",
+    "admin-risk-audit.sql",
+    "notification-preferences.sql",
+    "admin-security.sql",
+    "client-verification.sql",
+    "admin-verification.sql"
+  ],
+  "supabase_sdk": "2.115.0",
+  "vercel_headers": "vercel.json",
+  "sha256_zip_input": null
+}

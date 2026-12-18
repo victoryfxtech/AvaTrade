@@ -1,0 +1,9 @@
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+service-account*.json
+node_modules/
+.vercel/
+.DS_Store

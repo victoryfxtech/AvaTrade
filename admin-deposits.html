@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Deposit Verification · Ava_ai powered automated Trade Admin</title><link rel="stylesheet" href="assets/phase67-deposits.css"></head><body class="admin"><header class="top"><a href="admin-dashboard.html" class="brand">Ava_ai powered automated Trade <span>Admin · Deposits</span></a><div class="actions"><a class="btn secondary" href="admin-dashboard.html">Admin Dashboard</a><button id="logout" class="btn danger" type="button">Sign Out</button></div></header><main class="wrap"><div id="gate" class="panel gate"><strong>Checking administrator authorization…</strong><span>Secure session verification in progress.</span></div><section id="content" hidden><div class="hero"><div><div class="eyebrow">Funding Operations</div><h1>Deposit Verification</h1><p>Review manually submitted crypto deposits. Verify the transaction independently on the appropriate blockchain explorer before approving.</p></div><div class="notice"><strong>Credit boundary</strong><span>Approval credits the verified crypto amount to the client's separate live asset wallet and creates an accounting ledger entry atomically. It does not alter the demo/paper account.</span></div></div><div class="warning"><strong>Never approve from the submitted form alone.</strong><span>Confirm network, destination address, transaction finality/confirmations and received amount independently before approval.</span></div><section class="panel"><div class="panel-head"><div><h2>Deposit Queue</h2><p id="count">Loading…</p></div><button id="refresh" class="btn secondary" type="button">↻ Refresh</button></div><div class="filters"><input id="search" type="search" placeholder="Search client, TxID or deposit ID" aria-label="Search deposits"><select id="filter"><option value="all">All statuses</option><option value="pending">Pending</option><option value="under_review">Under review</option><option value="approved">Approved</option><option value="rejected">Rejected</option></select></div><div id="queue" class="queue"><div class="empty">Loading…</div></div></section></section></main><footer>Ava_ai powered automated Trade Admin · Manual crypto deposit verification · No client-side service role</footer>
+<div id="modal" class="modal" hidden><div class="modal-box"><button id="close" class="close" type="button" aria-label="Close">×</button><div class="eyebrow">Review deposit</div><h2 id="modal-title">Deposit</h2><div id="details" class="details"></div><div id="proof" class="proof" hidden></div><form id="review"><input id="deposit-id" type="hidden"><div class="form-status">Workflow: <b>Pending → Under Review → Approved</b>. Approval credits the client wallet atomically.</div><label>Decision<select id="decision"><option value="under_review">Under review</option><option value="approved">Approve verification</option><option value="rejected">Reject</option></select></label><label>Verified received amount<input id="verified" type="number" min="0" step="any" placeholder="Required for approval"></label><label>Confirmations<input id="confirmations" type="number" min="0" step="1" placeholder="Optional"></label><label>Review note<textarea id="note" maxlength="1000" rows="4" placeholder="Record what you verified"></textarea></label><button class="btn primary submit" type="submit">Save Review</button><div id="review-status" class="form-status" role="status"></div></form></div></div>
+<script type="module">
+import {supabase} from './assets/js/supabase-client.js';const $=id=>document.getElementById(id);let rows=[],session=null;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function init(){const {data:{session:s}}=await supabase.auth.getSession();session=s;if(!s){deny('Sign in required','Return to login.');return;}const {data:isAdmin,error}=await supabase.rpc('support_is_admin');if(error||isAdmin!==true){deny('Administrator access denied','This workspace is restricted to authorized administrators.');return;}$('gate').hidden=true;$('content').hidden=false;load();}
+function deny(a,b){$('gate').innerHTML=`<strong>${a}</strong><span>${b}</span><a class="btn primary" href="login.html">Sign In</a>`}
+async function load(){const {data,error}=await supabase.rpc('admin_list_crypto_deposits');if(error){$('queue').innerHTML='<div class="empty error">Unable to load deposit queue. Ensure manual-deposits.sql has been deployed.</div>';return;}rows=data||[];render();}
+function render(){const q=($('search').value||'').toLowerCase().trim(),f=$('filter').value;const out=rows.filter(r=>(f==='all'||r.status===f)&&(!q||`${r.client_email} ${r.client_id} ${r.id} ${r.txid}`.toLowerCase().includes(q)));$('count').textContent=`${out.length} shown · ${rows.length} total`;$('queue').innerHTML=out.map(r=>`<article class="deposit-row"><div><strong>${esc(r.client_email||r.client_id)}</strong><small>${esc(r.asset)} · ${esc(r.network)} · ${new Date(r.submitted_at).toLocaleString()}</small><small>TxID: <code>${esc(r.txid)}</code></small></div><div class="amount"><b>${esc(r.amount)}</b><span class="status ${esc(r.status)}">${esc(r.status.replace('_',' '))}</span></div><button class="btn secondary review-btn" data-id="${esc(r.id)}" type="button">Review</button></article>`).join('')||'<div class="empty">No matching deposits.</div>';document.querySelectorAll('.review-btn').forEach(b=>b.addEventListener('click',()=>openReview(b.dataset.id)));}
+async function openReview(id){const r=rows.find(x=>x.id===id);if(!r)return;$('deposit-id').value=r.id;$('modal-title').textContent=`${r.asset} · ${r.network}`;$('details').innerHTML=`<div><span>Client</span><b>${esc(r.client_email||r.client_id)}</b></div><div><span>Amount submitted</span><b>${esc(r.amount)}</b></div><div><span>Date &amp; Time Sent</span><b>${esc(r.sent_at?new Date(r.sent_at).toLocaleString():'Not provided')}</b></div><div><span>Destination</span><code>${esc(r.deposit_address)}</code></div><div><span>TxID</span><code>${esc(r.txid)}</code></div><div><span>Sender</span><code>${esc(r.sender_address||'Not provided')}</code></div><div><span>Current status</span><b>${esc(r.status)}</b></div>`;const proof=$('proof');proof.hidden=true;proof.innerHTML='';if(r.screenshot_path){const signed=await supabase.storage.from('deposit-proofs').createSignedUrl(r.screenshot_path,3600);if(signed.data?.signedUrl){proof.innerHTML=`<span>Transaction screenshot</span><a class="btn secondary" href="${esc(signed.data.signedUrl)}" target="_blank" rel="noopener noreferrer">View screenshot</a>`;proof.hidden=false;}}$('decision').value=r.status==='approved'?'approved':r.status==='rejected'?'rejected':'under_review';$('verified').value=r.verified_amount||'';$('confirmations').value=r.verified_confirmations??'';$('note').value=r.review_note||'';$('review-status').textContent='';$('modal').hidden=false;}
+$('review').addEventListener('submit',async e=>{
+e.preventDefault();
+const decision=$('decision').value;
+const depositId=$('deposit-id').value;
+const verified=$('verified').value?Number($('verified').value):null;
+const conf=$('confirmations').value?Number($('confirmations').value):null;
+const note=$('note').value.trim()||null;
+const current=rows.find(x=>x.id===depositId);
+
+if(!depositId||!current){$('review-status').textContent='Deposit record is no longer available. Refresh the queue.';return;}
+if(current.status==='approved'){ $('review-status').textContent='This deposit is already approved and cannot be credited again.';return;}
+if(decision==='approved'&&!(verified>0)){ $('review-status').textContent='Verified received amount is required for approval.';return;}
+if(decision==='approved'&&conf===null){ $('review-status').textContent='Confirmation count is required for approval.';return;}
+if(decision==='approved'&&!note){ $('review-status').textContent='A verification note is required for approval.';return;}
+if(decision==='rejected'&&!note){ $('review-status').textContent='A rejection note is required.';return;}
+if(decision==='under_review'&&!['pending','rejected'].includes(current.status)){ $('review-status').textContent='Only pending or rejected deposits can be moved to Under Review.';return;}
+if(decision==='approved'&&current.status!=='under_review'){ $('review-status').textContent='Move this deposit to Under Review first, then approve it.';return;}
+if(decision==='rejected'&&!['pending','under_review'].includes(current.status)){ $('review-status').textContent='Only pending or under-review deposits can be rejected.';return;}
+
+$('review-status').textContent='Saving review…';
+const {data:sessionData,error:sessionError}=await supabase.auth.getSession();
+if(sessionError||!sessionData?.session){$('review-status').textContent='Your admin session has expired. Please sign in again.';return;}
+
+const {data:updated,error}=await supabase.rpc('admin_review_crypto_deposit',{
+p_deposit_id:depositId,
+p_status:decision,
+p_verified_amount:verified,
+p_confirmations:conf,
+p_note:note
+});
+if(error){
+$('review-status').textContent=`Review failed: ${error.message||'Unable to save review.'}`;
+return;
+}
+if(!updated||updated.status!==decision){
+$('review-status').textContent='The server did not return the expected deposit status. Refresh the queue and verify the record.';
+return;
+}
+$('review-status').textContent=decision==='approved'?'Approved and credited to the live asset wallet.':decision==='under_review'?'Moved to Under Review successfully.':'Rejected successfully.';
+await load();
+setTimeout(()=>{$('modal').hidden=true},700);
+});
+$('search').addEventListener('input',render);$('filter').addEventListener('change',render);$('refresh').addEventListener('click',load);$('close').addEventListener('click',()=>$('modal').hidden=true);$('modal').addEventListener('click',e=>{if(e.target===$('modal'))$('modal').hidden=true});$('logout').addEventListener('click',async()=>{await supabase.auth.signOut();location.href='login.html'});init();
+</script><script src="assets/navigation-once.js" defer></script></body></html>

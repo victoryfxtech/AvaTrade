@@ -1,0 +1,10 @@
+/* Ava_ai powered automated Trade Phase 64 — end-to-end journey validation polish. */
+.st-journey-panel{
+  position:fixed;right:14px;bottom:14px;z-index:99999;max-width:min(390px,calc(100vw - 28px));
+  padding:14px 16px;border:1px solid rgba(82,145,255,.35);border-radius:12px;
+  background:#081321;color:#eaf2ff;box-shadow:0 14px 40px rgba(0,0,0,.35);font:13px/1.45 system-ui,sans-serif;
+}
+.st-journey-panel strong{display:block;margin-bottom:8px;font-size:14px}
+.st-journey-panel .ok{margin-top:4px}
+.st-journey-panel .warn{margin-top:4px}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.001ms!important;transition-duration:.001ms!important}}

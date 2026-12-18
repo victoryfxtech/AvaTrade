@@ -1,0 +1,11 @@
+/* Ava_ai powered automated Trade Phase 54 — Authentication UX polish. Front-end only. */
+.auth-note{margin-top:12px;padding:10px 12px;border:1px solid rgba(112,183,255,.16);border-radius:10px;background:rgba(9,22,38,.7);color:#8ea3bb;font-size:12px;line-height:1.5;text-align:center}
+.auth-message{min-height:24px;margin-top:14px;padding:0 2px;font-size:13px;line-height:1.45;text-align:center}
+.auth-message.error{color:#ff9f9f}.auth-message.success{color:#6ee7b7}.auth-message.info{color:#8fb7ff}
+.forgot{display:flex;justify-content:flex-end;margin-top:8px}.forgot a{font-size:12px;color:#70b7ff;text-decoration:none}.forgot a:hover{text-decoration:underline}
+.password-wrap{position:relative;display:flex;align-items:stretch}.password-wrap input{padding-right:76px}.password-toggle{position:absolute;right:5px;top:5px;width:auto!important;min-width:62px!important;min-height:38px!important;height:38px!important;margin:0!important;padding:6px 10px!important;background:rgba(32,54,80,.9)!important;color:#d9e8f7!important;border:1px solid rgba(112,183,255,.14)!important;border-radius:7px!important;box-shadow:none!important;font-size:12px!important;transform:none!important}.password-toggle:hover:not(:disabled){filter:brightness(1.08)!important;transform:none!important}
+.password-strength{height:5px;margin-top:8px;background:#13253a;border-radius:999px;overflow:hidden}.password-strength i{display:block;width:0;height:100%;background:#25d695;border-radius:999px;transition:width .2s ease}
+.auth-trust{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:16px 0 18px}.auth-trust span{padding:5px 8px;border:1px solid rgba(112,183,255,.12);border-radius:999px;background:rgba(9,22,38,.62);color:#9db0c5;font-size:11px}
+.auth-demo{margin-top:14px;padding:11px 12px;border-left:3px solid #5b8cff;background:rgba(9,22,38,.65);color:#8ea3bb;font-size:11px;line-height:1.5}
+button.loading{position:relative}.form-actions{display:grid;gap:10px}.secondary-action{display:flex;align-items:center;justify-content:center;min-height:44px;border:1px solid #203650;border-radius:10px;color:#cfe0f1;text-decoration:none;font-size:13px;background:rgba(13,27,45,.7)}
+@media(max-width:520px){.auth-trust{gap:5px}.auth-trust span{font-size:10px}.forgot{justify-content:center}.secondary-action{min-height:46px}}

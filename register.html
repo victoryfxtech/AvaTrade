@@ -1,0 +1,45 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#07111f"><title>Ava_ai powered automated Trade — Create Account</title><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0f172a;color:#f8fafc;font-family:Segoe UI,Arial}.card{width:min(460px,92vw);background:#1e293b;border:1px solid #334155;border-radius:14px;padding:30px}.site-footer{width:min(460px,92vw);margin-top:18px;color:#94a3b8;text-align:center;font-size:12px}.site-footer a{color:#38bdf8;text-decoration:none}h1{text-align:center;color:#38bdf8}.muted{color:#94a3b8;text-align:center}.field{margin:14px 0}label{display:block;margin-bottom:7px;color:#cbd5e1}input{width:100%;padding:13px;border-radius:7px;border:1px solid #475569;background:#0f172a;color:white}button{width:100%;padding:13px;margin-top:18px;border:0;border-radius:7px;background:#0284c7;color:white;font-weight:700;cursor:pointer}.link{text-align:center;margin-top:18px}.link a{color:#38bdf8}
+/* Phase 13 — consistent Ava_ai powered automated Trade authentication experience. */
+:root{--bg:#07111f;--panel:#0d1b2d;--line:#203650;--text:#edf5ff;--muted:#8ea3bb;--green:#25d695;--blue:#5b8cff}
+body{padding:20px;background:radial-gradient(650px 420px at 50% -10%,rgba(91,140,255,.12),transparent 60%),var(--bg);font-family:Inter,Segoe UI,Arial,sans-serif}
+.card{background:rgba(13,27,45,.94);border-color:var(--line);box-shadow:0 24px 70px rgba(0,0,0,.28);backdrop-filter:blur(12px)}
+h1{color:var(--text);letter-spacing:-.5px}.muted{color:var(--muted)}
+label{color:#c7d6e5;font-size:14px;font-weight:600}input{border-color:var(--line);background:#091626;min-height:48px;font-size:16px}input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(91,140,255,.12)}
+button{background:var(--green);color:#04130e;min-height:48px;box-shadow:0 8px 20px rgba(37,214,149,.12);transition:transform .16s ease,filter .16s ease}
+button:hover:not(:disabled){filter:brightness(1.04);transform:translateY(-1px)}
+.link a,.site-footer a{color:#70b7ff}.site-footer{color:var(--muted)}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+@media(max-width:520px){body{padding:16px}.card{padding:24px 20px;border-radius:16px}.site-footer{font-size:11px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+
+
+/* Phase 23 — Mobile & Responsive Excellence. UI-only. */
+@media(max-width:700px){
+  html{min-height:100%;overflow-x:hidden}
+  body{min-height:100svh;padding:12px!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0}
+  .card,.panel,.auth-card{width:min(100%,500px);max-height:calc(100svh - 24px);overflow:auto}
+  input,select,button{min-height:48px;font-size:16px!important}
+}
+
+</style>  <link rel="stylesheet" href="assets/phase50-safe-ui.css">
+  <link rel="stylesheet" href="assets/phase52-ui-polish.css">
+  <link rel="stylesheet" href="assets/mobile-complete.css">
+<link rel="stylesheet" href="assets/phase54-auth.css">
+  <link rel="stylesheet" href="assets/phase60-platform-quality.css">
+  <link rel="stylesheet" href="assets/phase61-conversion.css">
+  <link rel="stylesheet" href="assets/phase62-production-audit.css">
+  <link rel="stylesheet" href="assets/phase63-security-hardening.css">
+  <link rel="stylesheet" href="assets/phase64-journey-validation.css">
+</head><body><main class="card"><h1>Create a Ava_ai powered automated Trade account</h1><p class="muted">Create an AI automated trade account and access your Ava_ai powered automated Trade portfolio workspace.</p><div class="auth-trust"><span>AI automated investing</span><span>Portfolio insights</span><span>Secure account</span></div><form id="register-form" novalidate><div class="field"><label for="email">Email</label><input id="email" type="email" autocomplete="email" inputmode="email" required aria-label="Email address"></div><div class="field"><label for="password">Password</label><div class="password-wrap"><input id="password" type="password" autocomplete="new-password" minlength="8" required><button class="password-toggle" type="button" data-toggle-password="password">Show</button></div><div class="password-strength" aria-hidden="true"><i id="strength-bar"></i></div><div id="strength-text" class="muted" style="font-size:11px;margin-top:6px">Use at least 8 characters.</div></div><div class="field"><label for="confirm-password">Confirm password</label><div class="password-wrap"><input id="confirm-password" type="password" autocomplete="new-password" minlength="8" required><button class="password-toggle" type="button" data-toggle-password="confirm-password">Show</button></div></div><div class="form-actions"><button id="register" type="submit">Create a Ava_ai powered automated Trade account</button></div><div id="register-message" class="auth-message info" aria-live="polite"></div></form><div class="link"><a href="login.html">Already have an account? Sign in</a></div><div class="auth-note">Your email is used for account access and security notifications.</div></main><footer class="site-footer"><div>© 2026 Ava_ai powered automated Trade. Precision. Power. Profit.</div><div>Support: <a href="mailto:"></a></div></footer><script type="module">
+import { supabase } from './assets/js/supabase-client.js';
+const form=document.getElementById('register-form'),button=document.getElementById('register'),email=document.getElementById('email'),password=document.getElementById('password'),confirm=document.getElementById('confirm-password'),msg=document.getElementById('register-message'),bar=document.getElementById('strength-bar'),strengthText=document.getElementById('strength-text');
+const setMsg=(t,c='info')=>{msg.textContent=t;msg.className=`auth-message ${c}`};
+document.querySelectorAll('[data-toggle-password]').forEach(b=>b.addEventListener('click',e=>{const i=document.getElementById(e.currentTarget.dataset.togglePassword),show=i.type==='password';i.type=show?'text':'password';e.currentTarget.textContent=show?'Hide':'Show';}));
+password.addEventListener('input',()=>{const v=password.value;let score=0;if(v.length>=8)score++;if(/[A-Z]/.test(v)&&/[a-z]/.test(v))score++;if(/\d/.test(v))score++;if(/[^A-Za-z0-9]/.test(v))score++;bar.style.width=`${score*25}%`;strengthText.textContent=['Use at least 8 characters.','Weak','Fair','Good','Strong'][score];});
+form.addEventListener('submit',async e=>{e.preventDefault();const em=email.value.trim().toLowerCase(),p=password.value,c=confirm.value;if(!em||!p||!c){setMsg('Complete all required fields.','error');return}if(!email.checkValidity()){setMsg('Enter a valid email address.','error');email.focus();return}if(p.length<8){setMsg('Password must be at least 8 characters.','error');password.focus();return}if(p!==c){setMsg('Passwords do not match.','error');confirm.focus();return}button.disabled=true;button.textContent='Creating account…';setMsg('Creating your secure Ava_ai powered automated Trade account…');try{const {data,error}=await supabase.auth.signUp({email:em,password:p});if(error) throw error;if(data.session){setMsg('Account created. Opening your workspace…','success');location.href='dashboard.html';}else{setMsg('Account created. Check your email to confirm your account, then sign in.','success');form.reset();bar.style.width='0';strengthText.textContent='Use at least 8 characters.';}}catch(err){console.error(err);setMsg(err?.message||'Unable to create your account. Please try again.','error')}finally{button.disabled=false;button.textContent='Create a Ava_ai powered automated Trade account';}});
+</script><script src="assets/phase52-ui.js"></script>  <script src="assets/phase60-platform-quality.js" defer></script>
+  <script src="assets/phase61-conversion.js" defer></script>
+  <script src="assets/phase62-production-audit.js" defer></script>
+  <script src="assets/phase63-security-hardening.js" defer></script>
+  <script src="assets/phase64-journey-validation.js" defer></script>
+<script src="assets/navigation-once.js" defer></script></body></html>

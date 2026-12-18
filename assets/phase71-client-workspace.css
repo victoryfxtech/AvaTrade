@@ -1,0 +1,87 @@
+/* Phase 71 — clear separation between paper trading and live assets */
+.phase71-live-panel{margin:18px 0;background:linear-gradient(135deg,rgba(37,214,149,.08),rgba(91,140,255,.06));border:1px solid rgba(37,214,149,.28);border-radius:16px;padding:18px;box-shadow:0 12px 34px rgba(0,0,0,.12)}
+.phase71-live-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.phase71-kicker{font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:800;color:#25d695}
+.phase71-live-head h2{margin:4px 0 5px;font-size:20px}.phase71-live-head p{margin:0;color:#94a3b8;font-size:13px;line-height:1.5}
+.phase71-live-actions{display:flex;gap:8px;flex-wrap:wrap}.phase71-live-actions a{display:inline-flex;align-items:center;justify-content:center;padding:9px 13px;border-radius:9px;text-decoration:none;font-weight:700;font-size:13px;background:#17263a;color:#fff;border:1px solid #29405b}.phase71-live-actions a.primary{background:#25d695;color:#04130e;border-color:#25d695}
+.phase71-wallet-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.phase71-wallet-card{background:rgba(7,17,31,.68);border:1px solid #203249;border-radius:12px;padding:14px;min-width:0}.phase71-wallet-card span{display:block;color:#8ea3bb;font-size:11px;text-transform:uppercase;letter-spacing:.04em}.phase71-wallet-card strong{display:block;color:#edf5ff;font-size:20px;margin-top:5px;word-break:break-word}.phase71-wallet-card small{display:block;color:#94a3b8;margin-top:4px}.phase71-wallet-empty{margin-top:12px;padding:12px;border-radius:10px;background:rgba(255,255,255,.025);color:#cbd5e1;font-size:13px}.phase71-mode-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}.phase71-mode-card{display:block;text-decoration:none;background:#0f1c2d;border:1px solid #203249;border-radius:14px;padding:16px;color:#edf5ff}.phase71-mode-card:hover{border-color:#315170;transform:translateY(-1px)}.phase71-mode-card .mode-title{font-weight:800;margin-bottom:4px}.phase71-mode-card .mode-copy{color:#94a3b8;font-size:12px;line-height:1.5}.phase71-mode-card.live{border-color:rgba(37,214,149,.32)}
+@media(max-width:720px){.phase71-wallet-grid,.phase71-mode-grid{grid-template-columns:1fr}.phase71-live-actions a{flex:1 1 140px}.phase71-live-panel{padding:14px}}
+
+/* Live account workspace / USD valuation */
+.live-account-summary{margin:18px 0;background:linear-gradient(135deg,rgba(37,214,149,.10),rgba(91,140,255,.08));border:1px solid rgba(37,214,149,.30);border-radius:16px;padding:18px;box-shadow:0 12px 34px rgba(0,0,0,.12)}
+.live-account-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}.live-account-kicker{font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:800;color:#25d695}.live-account-head h2{margin:4px 0 5px;font-size:21px}.live-account-head p{margin:0;color:#94a3b8;font-size:13px;line-height:1.5}.live-account-actions{display:flex;gap:8px;flex-wrap:wrap}.live-account-actions a{display:inline-flex;padding:9px 13px;border-radius:9px;text-decoration:none;font-weight:800;font-size:13px;background:#17263a;color:#fff;border:1px solid #29405b}.live-account-actions a.primary{background:#25d695;color:#04130e;border-color:#25d695}
+.live-account-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}.live-account-stat{background:rgba(7,17,31,.70);border:1px solid #203249;border-radius:12px;padding:13px}.live-account-stat span{display:block;color:#8ea3bb;font-size:11px;text-transform:uppercase;letter-spacing:.04em}.live-account-stat strong{display:block;color:#edf5ff;font-size:20px;margin-top:5px}.live-account-stat small{display:block;color:#94a3b8;margin-top:4px}
+.live-asset-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}.live-asset-card{background:rgba(7,17,31,.68);border:1px solid #203249;border-radius:12px;padding:14px;min-width:0}.live-asset-card-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.live-asset-card-head strong{display:block;font-size:16px}.live-asset-card-head small{display:block;color:#94a3b8;margin-top:4px}.live-asset-usd{font-weight:900;color:#25d695;text-align:right}.live-asset-row{display:flex;justify-content:space-between;gap:10px;margin-top:10px;padding-top:9px;border-top:1px solid rgba(255,255,255,.06);font-size:12px}.live-asset-row span{color:#8ea3bb}.live-asset-row strong{color:#edf5ff;text-align:right}.live-asset-empty{padding:14px;border-radius:10px;background:rgba(255,255,255,.025);color:#cbd5e1;font-size:13px;margin-top:12px}.live-asset-meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px;color:#8ea3bb;font-size:11px}
+#dashboard-demo-banner,#phase71-live-panel,.phase71-mode-grid,#order-card,#positions-panel,#orders-panel,#history-panel,#analytics-panel,#dashboard-command-center,#workspace-toolbar,.mobile-quick-actions{display:none!important}
+@media(max-width:820px){.live-account-stats,.live-asset-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.live-account-summary{padding:14px}.live-account-stats,.live-asset-grid{grid-template-columns:1fr}.live-account-actions a{flex:1 1 130px}}
+
+/* Client portfolio asset symbols: dimensional coin treatment using the existing workspace palette. */
+.live-asset-identity{display:flex;align-items:center;gap:10px;min-width:0}
+.live-asset-coin{--coin:#8fa4b8;width:40px;height:40px;flex:0 0 40px;border-radius:50%;display:grid;place-items:center;position:relative;font-weight:900;font-size:14px;color:#fff;background:radial-gradient(circle at 34% 28%,#fff 0 7%,var(--coin) 24%,#334a5d 72%,#162735 100%);border:2px solid rgba(255,255,255,.28);box-shadow:inset -4px -5px 8px rgba(0,0,0,.42),inset 3px 3px 6px rgba(255,255,255,.28),0 3px 8px rgba(0,0,0,.28);transform:perspective(80px) rotateX(5deg)}
+.live-asset-coin:after{content:"";position:absolute;inset:4px;border:1px solid rgba(255,255,255,.22);border-radius:50%}
+.live-asset-coin[data-asset="BTC"]{--coin:#f7931a}
+.live-asset-coin[data-asset="ETH"]{--coin:#627eea}
+.live-asset-coin[data-asset="SOL"]{--coin:#14b8a6}
+.live-asset-coin[data-asset="USDT"]{--coin:#26a17b}
+.live-asset-coin[data-asset="USDC"]{--coin:#2775ca}
+@media(max-width:700px){.live-asset-coin{width:38px;height:38px;flex-basis:38px;font-size:13px}}
+
+/* Mobile: prevent cut-off of live asset workspace and action buttons */
+@media (max-width:700px){
+  .live-account-summary,
+  .phase71-live-panel{
+    margin-left:0;
+    margin-right:0;
+    max-width:100%;
+    box-sizing:border-box;
+    overflow:hidden;
+  }
+  .live-account-head,
+  .phase71-live-head{
+    flex-direction:column;
+    align-items:stretch;
+  }
+  .live-account-actions,
+  .phase71-live-actions{
+    width:100%;
+    display:grid;
+    grid-template-columns:1fr;
+    gap:8px;
+  }
+  .live-account-actions a,
+  .phase71-live-actions a{
+    width:100%;
+    text-align:center;
+    justify-content:center;
+  }
+  .live-account-stats{
+    grid-template-columns:1fr 1fr;
+  }
+  .live-account-head h2,
+  .phase71-live-head h2{
+    font-size:18px;
+    overflow-wrap:anywhere;
+  }
+  .phase71-mode-grid{
+    grid-template-columns:1fr;
+  }
+  .mobile-quick-actions{
+    grid-template-columns:1fr;
+    gap:8px;
+  }
+  .mobile-quick-actions .quick-action{
+    width:100%;
+  }
+}
+
+@media (max-width:420px){
+  .live-account-stats,
+  .live-asset-grid{
+    grid-template-columns:1fr;
+  }
+  .live-account-stat strong{
+    font-size:18px;
+  }
+}
